@@ -2,12 +2,13 @@
 export type PageKey = keyof typeof pages;
 export const pages = {
   home: { path: '/', label: 'Home', live: true },
+  what: { path: '/prodentim/', label: 'What is ProDentim', live: true },
   review: { path: '/prodentim-review/', label: 'ProDentim review', live: true },
   ingredients: { path: '/prodentim-ingredients/', label: 'ProDentim ingredients', live: true },
   benefits: { path: '/prodentim-benefits/', label: 'ProDentim benefits', live: true },
   price: { path: '/prodentim-price/', label: 'ProDentim price and packages', live: false },
   safety: { path: '/prodentim-side-effects/', label: 'ProDentim side effects and safety', live: true },
-  faq: { path: '/prodentim-faq/', label: 'ProDentim FAQ', live: false },
+  faq: { path: '/prodentim-faq/', label: 'ProDentim FAQ', live: true },
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: false },
   oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: false },
   about: { path: '/about/', label: 'About', live: true },

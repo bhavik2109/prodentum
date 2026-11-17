@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import Disclosure from '../components/Disclosure.astro';
+import PageLink from '../components/PageLink.astro';
+import Refs from '../components/Refs.astro';
+import { product, checkedOnLabel } from '../data/product';
+---
+<Base
+  title="ProDentim FAQ: Dosage, Use, Refunds and Safety Answered"
+  description="ProDentim FAQ: how to take it, what is in it, whether it works, side effects, refunds and shipping, with plain answers and notes on what we could not verify."
+  path="/prodentim-faq/"
+  type="article"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="ProDentim FAQ: dosage, use, refunds and safety answered"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'FAQ', path: '/prodentim-faq/' }]}
+>
+  <article class="prose">
+    <h1>ProDentim FAQ: dosage, use, refunds and safety answered</h1>
+    <p class="meta">By the Prodentum Editorial Team · Published 17 November 2026 · Facts checked {checkedOnLabel}</p>
+    <Disclosure />
+
+    <p>Quick answers to common questions, grouped by topic. Where we could not confirm something, we say so instead of guessing. Details and sources are in the <PageLink to="review" text="full ProDentim review" />.</p>
+
+    <nav aria-label="FAQ sections"><ul>
+      <li><a href="#use">Using ProDentim</a></li>
+      <li><a href="#what">What it is and what is in it</a></li>
+      <li><a href="#works">Does it work?</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#buying">Buying, shipping and refunds</a></li>
+    </ul></nav>
+
+    <h2 id="use">Using ProDentim</h2>
+    <h3>How do you take ProDentim?</h3>
+    <p>The seller recommends slowly chewing one tablet every morning <span class="tag">Seller claim</span>. Follow the directions printed on the bottle you receive.</p>
+    <h3>How many tablets are in a bottle, and what is the dose?</h3>
+    <p>The sales page we read did not state the number of tablets or a serving size, so we cannot give one. Check the Supplement Facts panel on the bottle.</p>
+    <h3>Should I take it with food, or what if I miss a day?</h3>
+    <p>We found no guidance on either. Ask the vendor or follow the label, and do not take extra to make up for a missed day unless the label says so.</p>
+    <h3>Can I use it with toothpaste, mouthwash or other supplements?</h3>
+    <p>We found no information on combining it with other products. It is not a replacement for brushing, flossing or dental visits. If you take other supplements or medicine, ask a pharmacist.</p>
+    <h3>How long until I notice a difference?</h3>
+    <p>No timeline exists for ProDentim, because no study of it exists. The breath trials we found ran about four weeks and the gum trials about three months, with other products. See <PageLink to="benefits" text="ProDentim benefits" />.</p>
+
+    <h2 id="what">What it is and what is in it</h2>
+    <h3>What is ProDentim?</h3>
+    <p>A dietary supplement sold as a chewable tablet that dissolves in the mouth, marketed for gum, tooth and breath support. It is not a medicine and is not approved by the FDA to treat any condition.</p>
+    <h3>What are the ingredients?</h3>
+    <p>The seller lists three probiotic strains, <em>Lactobacillus paracasei</em>, <em>Lactobacillus reuteri</em> and <em>Bifidobacterium lactis</em> BL-04, plus inulin, malic acid, tricalcium phosphate and peppermint. The seller quotes {product.strainTotal.split(' (')[0]} live organisms in total, which we have not seen on a label. See <PageLink to="ingredients" text="ProDentim ingredients" /> for each one.</p>
+    <h3>Who makes it?</h3>
+    <p>The pages we read do not name a manufacturer. The vendor sells through the ClickBank retailer. We could not verify the seller's statement that it is made in an "FDA-approved" facility.</p>
+
+    <h2 id="works">Does it work?</h2>
+    <h3>Is ProDentim clinically proven?</h3>
+    <p>We found no clinical trial of ProDentim itself. Some probiotic strains have been studied for gum health and breath, mostly as an add-on to dental treatment, and those results do not transfer automatically to this product.</p>
+    <h3>Will it whiten teeth, cure gum disease or fix cavities?</h3>
+    <p>No evidence supports any of these for ProDentim. Bleeding gums, tooth pain and lasting bad breath need a dentist.</p>
+
+    <h2 id="safety">Safety</h2>
+    <h3>Does ProDentim have side effects?</h3>
+    <p>We found no product-specific safety study and no verified side-effect list. General probiotic guidance says they are usually well tolerated in healthy people and carry more risk for those who are seriously ill or immunocompromised. Read <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
+    <h3>Is it safe for children, in pregnancy, or with medicine?</h3>
+    <p>We found no age, pregnancy, breastfeeding or interaction information. Ask a doctor or pharmacist first. See our <PageLink to="medical" text="medical disclaimer" />.</p>
+    <h3>Where do I report a bad reaction?</h3>
+    <p>Stop using it, get medical help if it is serious, tell the vendor, and in the US report it to the FDA through MedWatch (link on the safety page).</p>
+
+    <h2 id="buying">Buying, shipping and refunds</h2>
+    <h3>How much does it cost?</h3>
+    <p>We do not list prices, because the vendor's page did not show readable figures when we checked and third-party listings disagree. Check the current packages at checkout.</p>
+    <h3>Where should I buy it?</h3>
+    <p>From the vendor's own sales page. Resellers can sell product that does not match the label, and the vendor's guarantee may not cover them. Our button below is an affiliate link to that page.</p>
+    <h3>How long does shipping take?</h3>
+    <p>The seller states: US {product.shipping.us.replace(' (seller page)', '')}; {product.shipping.intl.replace(' (seller page)', '')}. Terms can change.</p>
+    <h3>Is there a money-back guarantee?</h3>
+    <p>The vendor states a {product.guaranteeDays}-day guarantee. You email support, return all bottles with the packing slip and pay return postage, and the refund is processed 5 to 10 days after receipt. The vendor's pages conflict on whether opened bottles qualify, so confirm before you buy.</p>
+
+    <p><AffiliateButton text="See official product information" placement="faq" /></p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+
+    <Refs ids={['nccih', 'medwatch']} />
+  </article>
+</Base>
