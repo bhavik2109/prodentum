@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/prodentim", "destination": "/", "permanent": true },
+    { "source": "/prodentim/", "destination": "/", "permanent": true }
+  ]
+}

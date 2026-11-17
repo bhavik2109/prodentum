@@ -16,7 +16,7 @@ const warn = (p, m) => warns.push(`${p}: ${m}`);
 
 function walk(d) { return readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; }); }
 const files = walk(dist);
-const htmlFiles = files.filter((f) => f.endsWith('.html'));
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !readFileSync(f, 'utf8').includes('http-equiv="refresh"')); // redirect stubs are not pages
 const urlOf = (f) => '/' + relative(dist, f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\.html$/, '');
 const known = new Set(htmlFiles.map(urlOf));
 const idsByUrl = {};
