@@ -2,7 +2,7 @@
 footer.site{background:var(--teal-900);color:#dbe9e5;padding:3.5rem 0 2rem;font-size:.93rem}
 footer.site a{color:#d4ebe5;text-decoration:none}footer.site a:hover{color:#fff;text-decoration:underline}
 footer.site .brand{color:#fff;font-size:1.3rem}
-footer.site h2{font:600 .74rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 1rem}
+footer.site h2{font:600 .74rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin:0 0 1rem}
 footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:.5rem 0}
 footer.site p{max-width:62rem}
 .foot-grid{display:grid;gap:2rem;grid-template-columns:1fr}
@@ -43,7 +43,7 @@ main.bleed{padding:0}
 .split{display:grid;gap:2.5rem;align-items:start}
 @media(min-width:60rem){.split{grid-template-columns:1fr 1fr;gap:3.5rem}}
 .prodcard{background:linear-gradient(160deg,var(--teal-900),#1a5a5c);color:#fff;border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.25rem);box-shadow:var(--shadow)}
-.prodcard .eyebrow{color:var(--gold)}
+.prodcard .eyebrow{color:var(--gold-l)}
 .prodcard h2,.prodcard h3{color:#fff;margin:0 0 .25rem}
 .prodcard .cat{color:#cfe3dd;margin:0 0 1.25rem}
 .prodcard dl{margin:0 0 1.25rem}
@@ -82,7 +82,7 @@ main.bleed{padding:0}
 
 /* evidence */
 .finding{background:var(--teal-900);color:#fff;border-radius:var(--r-lg);padding:clamp(1.5rem,3vw,2.25rem);margin-bottom:1.5rem}
-.finding .eyebrow{color:var(--gold)}
+.finding .eyebrow{color:var(--gold-l)}
 .finding p{margin:0;font-size:1.15rem;line-height:1.55}
 .finding a{color:#d4ebe5}
 .ev-card{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r-sm);padding:1.2rem 1.35rem}

@@ -66,6 +66,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     </div></main>
   )}
   <Footer />
+  <script is:inline>(function(){function f(){document.querySelectorAll('.tbl').forEach(function(t){if(t.scrollWidth>t.clientWidth+1){t.setAttribute('tabindex','0');t.setAttribute('role','region');t.setAttribute('aria-label','Scrollable table')}else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}})}f();window.addEventListener('resize',f)})();</script>
   <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&typeof window.gtag==='function'){window.gtag('event','affiliate_click',{placement:a.getAttribute('data-placement'),page_path:location.pathname,transport_type:'beacon'})}});</script>
 </body>
 </html>

@@ -4,14 +4,14 @@ import { pages } from '../data/pages';
 import { product, checkedOnLabel } from '../data/product';
 
 const explore = (['review', 'ingredients', 'benefits', 'safety', 'faq', 'price'] as const).map((k) => pages[k]).filter((p) => p.live);
-const guides = [pages.oralProbiotics, pages.microbiome, pages.reuteri, pages.what].filter((p) => p.live);
+const guides = [pages.oralProbiotics, pages.microbiome, pages.reuteri, pages.bl04, pages.what].filter((p) => p.live);
 const about = (['about', 'editorial', 'disclosure', 'medical', 'privacy', 'terms', 'contact'] as const).map((k) => pages[k]);
 ---
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="/" aria-label={`${site.name} home`}>
+        <a class="brand" href="/">
           <img src="/logo.svg" alt="" width="38" height="38" />
           <span>{site.name}</span>
         </a>

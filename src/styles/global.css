@@ -7,7 +7,7 @@
 :root{
   /* colour */
   --teal-900:#123F42;--teal:#1C7772;--mint:#E8F3EF;--cream:#FAF8F2;--white:#fff;
-  --ink:#202C2B;--muted:#566664;--gold:#C49A54;--line:#E4EAE6;
+  --ink:#202C2B;--muted:#566664;--gold:#C49A54;--gold-l:#E3C688;--line:#E4EAE6;
   --warn-bg:#FFF6E0;--warn-line:#C49A54;
   /* legacy aliases used by existing pages */
   --bg:var(--cream);--surface:var(--white);--teal-d:var(--teal-900);--sage:var(--mint);
