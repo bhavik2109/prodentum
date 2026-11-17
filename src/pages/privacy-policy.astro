@@ -1,0 +1,21 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Privacy Policy: What Data Prodentum Collects and Why" description="Plain-language privacy policy for Prodentum: what data the site collects, how outbound affiliate clicks are measured and what rights you have over your data." path="/privacy-policy/" h1="Privacy policy">
+  <p>This policy explains what happens to your data when you visit {site.url.replace('https://', '')}.</p>
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Server logs.</strong> Our hosting provider records technical data such as IP address, browser type and the pages requested, for security and reliability.</li>
+    {site.ga4Id
+      ? <li><strong>Analytics.</strong> We use Google Analytics 4 to measure visits and clicks on links to the vendor. Google may set cookies and process data such as IP address and device information. We record that a link was clicked, not that anything was bought.</li>
+      : <li><strong>Analytics.</strong> This site does not currently run analytics or set tracking cookies.</li>}
+    <li><strong>Messages.</strong> If you email us we keep your message and address in order to reply.</li>
+  </ul>
+  <h2>Leaving this site</h2>
+  <p>Affiliate links take you to the vendor's sales page and the ClickBank network, which have their own privacy policies and may set cookies, including one that records that you came from us so the commission can be credited.</p>
+  <h2>We do not</h2>
+  <ul><li>sell your personal data;</li><li>take orders or payment details;</li><li>knowingly collect data from children.</li></ul>
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have rights to access, correct or delete your data, or to object to processing. Contact us using the details on the contact page.</p>
+</Legal>

@@ -1,0 +1,9 @@
+---
+import Base from './Base.astro';
+const { title, description, path, h1, updated = '2026-11-17' } = Astro.props;
+const crumbs = [{ name: 'Home', path: '/' }, { name: h1, path }];
+const shown = new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={title} description={description} path={path} crumbs={crumbs}>
+  <article class="prose"><h1>{h1}</h1><p class="meta">Last updated {shown}</p><slot /></article>
+</Base>

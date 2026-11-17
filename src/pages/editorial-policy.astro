@@ -1,0 +1,19 @@
+---
+import Legal from '../layouts/Legal.astro';
+import PageLink from '../components/PageLink.astro';
+import { site } from '../data/site';
+---
+<Legal title="Editorial Policy: How Prodentum Researches and Updates Pages" description="How the Prodentum editorial team sources claims, labels evidence, handles affiliate income, reviews health content and corrects mistakes on this site." path="/editorial-policy/" h1="Editorial policy">
+  <h2>How we label information</h2>
+  <p>Every product statement falls into one of four groups: a claim made by the seller, a fact confirmed by the product label, independent scientific research, or something that cannot currently be verified. We say which one applies.</p>
+  <h2>Sources</h2>
+  <p>We prefer PubMed records, NIH and other government health pages, peer-reviewed research and the vendor's current policy pages. We do not rely on other affiliate review sites or press releases as evidence. We never invent product facts; when information is missing we say so.</p>
+  <h2>Health claims</h2>
+  <p>We do not state or imply that ProDentim cures, treats or prevents any disease. We do not treat studies of other probiotic products as proof of this one. Under US advertising guidance, health-benefit claims need competent and reliable scientific evidence.</p>
+  <h2>Authorship and review</h2>
+  <p>Pages are written by the {site.editorName}. The team has no dental or medical qualification and the site has no medical reviewer. Content is therefore informational and links to its sources so readers can check them.</p>
+  <h2>Affiliate income</h2>
+  <p>We earn commissions on purchases made through our links. We do not use fake urgency, fake scarcity or fake reviews. See the <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  <h2>Updates and corrections</h2>
+  <p>Each page shows when it was last checked. Prices, shipping and refund terms are re-checked against the vendor before they are changed. Report errors via <PageLink to="contact" text="our contact page" />.</p>
+</Legal>

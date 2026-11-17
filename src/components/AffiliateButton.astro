@@ -1,0 +1,5 @@
+---
+import { affiliateUrl, affiliateRel } from '../data/affiliate';
+const { text = 'View official ProDentim information', placement = 'unspecified', alt = false } = Astro.props;
+---
+<a class:list={['btn', { alt }]} href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement={placement}>{text}<span class="sr-only"> (opens the vendor's sales page in a new tab; affiliate link)</span></a>

@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import Disclosure from '../components/Disclosure.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product, checkedOnLabel } from '../data/product';
+
+const faq = [
+  { q: 'What is ProDentim?', a: `A dietary supplement sold as a once-a-day chewable tablet that contains three probiotic strains (${product.strains.join(', ')}) plus inulin, malic acid, tricalcium phosphate and peppermint, according to the seller's sales page.` },
+  { q: 'Is there clinical proof that ProDentim works?', a: 'We found no clinical trial of ProDentim itself on PubMed or ClinicalTrials.gov (searched 17 November 2026). Some individual probiotic strains have been studied for oral health, but in other products and usually alongside professional dental treatment.' },
+  { q: 'Can it replace brushing, flossing or dental visits?', a: 'No. A supplement is not a substitute for professional dental care or a daily cleaning routine.' },
+  { q: 'Is there a money-back guarantee?', a: `The vendor states a ${product.guaranteeDays}-day guarantee. Its own pages differ on whether opened bottles qualify, and you pay return postage, so read the current refund terms before ordering.` },
+  { q: 'Is this the official ProDentim website?', a: 'No. This is an independent information site. We earn a commission if you buy through our links, which is why we disclose it on every page.' },
+  { q: 'Who should talk to a clinician first?', a: 'Anyone with a weakened immune system or serious illness, and anyone who is pregnant, nursing or taking medication. Authoritative guidance on probiotic safety is in the references below.' },
+];
+---
+<Base
+  title="ProDentim Review: Independent Ingredient and Evidence Check"
+  description="An independent look at ProDentim: what is in it, what research does and does not show, safety notes and how the guarantee works. Not the vendor's site."
+  path="/"
+  type="article"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="ProDentim: an independent review of ingredients, evidence and safety"
+>
+  <section class="hero" aria-labelledby="h1"><div class="grid">
+    <div>
+      <h1 id="h1">ProDentim: an independent look at the ingredients, evidence and safety</h1>
+      <p class="lead">ProDentim is a chewable oral-probiotic supplement. If you are researching it, this site shows what the seller claims, what is confirmed, and what independent research actually says.</p>
+      <p><a class="btn" href="/prodentim-review/">Read the full review</a><AffiliateButton text="See official product information" placement="hero" alt /></p>
+      <p class="cta-note">The second button is an affiliate link to the vendor's sales page. Information last checked {checkedOnLabel}.</p>
+    </div>
+    <svg viewBox="0 0 240 240" role="img" aria-label="Illustration of a tooth with leaves, representing oral wellness">
+      <circle cx="120" cy="120" r="108" fill="#e3efe7"/>
+      <path d="M78 70c14-10 28-3 42 0s28-10 42 0c11 10 8 31 0 48-4 17-7 50-21 50-10 0-10-28-21-28s-11 28-21 28c-14 0-17-33-21-50-8-17-11-38 0-48z" fill="#fff" stroke="#1d6b67" stroke-width="4"/>
+      <path d="M168 62c24-2 38 12 40 30-24 2-38-10-40-30z" fill="#1d6b67"/>
+      <path d="M52 176c-4-20 8-34 28-36 4 22-8 34-28 36z" fill="#6aa58e"/>
+    </svg>
+  </div></section>
+
+  <div class="prose">
+    <Disclosure />
+
+    <h2>What ProDentim is</h2>
+    <p>ProDentim is marketed as an oral-health probiotic. The seller describes a "melting" tablet taken once a day. This site is for people deciding whether it is worth a closer look, such as someone comparing oral probiotics or checking the vendor's claims before buying.</p>
+    <p>Here you will find the ingredient list with the research behind each part, what the evidence does and does not support, safety notes, and how pricing, shipping and the guarantee work. Our <PageLink to="review" text="full ProDentim review" /> goes through it in depth.</p>
+
+    <h2>Product overview</h2>
+    <div class="tbl"><table>
+      <caption class="sr-only">ProDentim at a glance</caption>
+      <tbody>
+        <tr><th scope="row">Format</th><td>{product.format}</td></tr>
+        <tr><th scope="row">Named strains</th><td>{product.strains.join('; ')}</td></tr>
+        <tr><th scope="row">Other ingredients listed</th><td>{product.otherIngredients.join(', ')}</td></tr>
+        <tr><th scope="row">Total count</th><td>{product.strainTotal}</td></tr>
+        <tr><th scope="row">Sold by</th><td>The vendor, through {product.retailer}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="meta">All of the above is the seller's description. We have not yet confirmed it against a physical bottle label, and sources disagree on how some ingredients are classified.</p>
+
+    <h2>Ingredients and what research shows</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Ingredient</th><th>What independent research shows</th></tr></thead>
+      <tbody>
+        <tr><td>Lactobacillus reuteri</td><td>A small randomised trial of <em>L. reuteri</em> lozenges (30 people with periodontitis) found extra improvement in gum pocket depth when used alongside professional cleaning.<sup><a href="#r-teughels2013">1</a></sup> It tested a different product.</td></tr>
+        <tr><td>B. lactis BL-04</td><td>The one BL-04 trial we found looked at colds, not teeth, and found no effect.<sup><a href="#r-turner2022">2</a></sup> We found no oral-health trial of BL-04.</td></tr>
+        <tr><td>Lactobacillus paracasei</td><td>Our PubMed search found no usable oral-health trials for this species, so we make no claim about it.</td></tr>
+        <tr><td>Inulin, malic acid, tricalcium phosphate, peppermint</td><td>Not yet reviewed by us. Their evidence will be covered on the ingredients page.</td></tr>
+      </tbody>
+    </table></div>
+    <p>More detail will be on the <PageLink to="ingredients" text="ProDentim ingredients" /> page.</p>
+
+    <h2>Scientific research and evidence</h2>
+    <p><strong>No clinical trial of ProDentim itself exists in PubMed or ClinicalTrials.gov</strong> (searched {checkedOnLabel}). The vendor's sales page cites a periodontitis trial as support, but that 2018 study tested a different Bifidobacterium strain (HN019), not BL-04.<sup><a href="#r-invernici2018">3</a></sup></p>
+    <p>Probiotics in general have been studied for gum health in reviews and trials, with mixed results that depend on the strain and the product. The studies used other formulas, so they cannot be treated as proof for ProDentim.</p>
+
+    <h2>Benefits and limitations</h2>
+    <div class="card">
+      <h3>Possible upsides</h3>
+      <ul><li>A simple once-a-day format.</li><li>Contains strains that have some oral research in other products.</li><li>A stated {product.guaranteeDays}-day guarantee.</li></ul>
+      <h3>Limitations</h3>
+      <ul><li>No product-specific clinical evidence.</li><li>Related studies were small and mostly used the probiotic alongside professional treatment.</li><li>Results for any individual are unknown, and we make no promise of any outcome.</li><li>Refunds require posting bottles back at your own cost.</li></ul>
+    </div>
+    <p>More on the <PageLink to="benefits" text="possible benefits and limits" /> will follow.</p>
+
+    <h2>Safety information</h2>
+    <p>The US National Institutes of Health describes probiotics as having a long history of apparent safety in healthy people. Risk is higher for people with severe illness or weakened immune systems.<sup><a href="#r-nccih">4</a></sup> If you have a medical condition, take medication, or are pregnant or nursing, ask a doctor or pharmacist before starting any supplement. Details will be on the <PageLink to="safety" text="ProDentim safety" /> page.</p>
+
+    <h2>Pricing, shipping and guarantee</h2>
+    <p>We are not quoting prices here because the vendor's page did not show readable figures when we checked, and third-party listings disagree. Check the live packages before ordering. As of {checkedOnLabel} the vendor states:</p>
+    <ul>
+      <li><strong>Guarantee:</strong> {product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping.</li>
+      <li><strong>US shipping:</strong> {product.shipping.us}.</li>
+      <li><strong>Other regions:</strong> {product.shipping.intl}.</li>
+    </ul>
+    <p><AffiliateButton text="Check current ProDentim packages" placement="pricing" /></p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. The vendor sets the price; check it at checkout.</p>
+
+    <Faq items={faq} />
+
+    <h2>Our editorial conclusion</h2>
+    <p>ProDentim may suit someone who wants to try an oral probiotic as an addition to proper dental care and accepts that its own evidence is limited. It is hard to justify expecting specific results, because no trial of the product exists and its headline citation concerns a different strain. If you have gum disease, bleeding gums, or persistent bad breath, see a dentist first.</p>
+    <p><AffiliateButton text="View official ProDentim information" placement="conclusion" /></p>
+    <p class="cta-note">Affiliate link. We may earn a commission at no extra cost to you.</p>
+
+    <div class="callout warn" role="note"><p><strong>Medical notice:</strong> This site is for general information only and is not medical or dental advice. Statements about supplements have not been evaluated by the FDA. A supplement is not intended to diagnose, treat, cure or prevent any disease. Read our <PageLink to="medical" text="medical disclaimer" /> and <PageLink to="editorial" text="editorial policy" />.</p></div>
+
+    <Refs ids={['teughels2013', 'turner2022', 'invernici2018', 'nccih']} />
+  </div>
+</Base>
+

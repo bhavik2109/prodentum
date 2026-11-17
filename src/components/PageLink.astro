@@ -1,0 +1,7 @@
+---
+import { pages, type PageKey } from '../data/pages';
+const { to, text } = Astro.props as { to: PageKey; text?: string };
+const p = pages[to];
+const label = text ?? p.label;
+---
+{p.live ? <a href={p.path}>{label}</a> : <span>{label}</span>}

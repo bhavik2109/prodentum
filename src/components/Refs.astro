@@ -1,0 +1,6 @@
+---
+import { citations } from '../data/product';
+const { ids } = Astro.props as { ids: (keyof typeof citations)[] };
+---
+<section aria-labelledby="refs-h"><h2 id="refs-h">References</h2>
+<ol class="refs">{ids.map((k) => <li id={`r-${k}`}>{citations[k].text} <a href={citations[k].url} rel="noopener noreferrer" target="_blank">Source</a></li>)}</ol></section>

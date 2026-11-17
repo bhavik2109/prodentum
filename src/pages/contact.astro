@@ -1,0 +1,14 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Contact Prodentum: Corrections, Questions and Feedback" description="How to contact the Prodentum editorial team about corrections or questions. We cannot take orders or give medical advice, and are not the ProDentim vendor." path="/contact/" h1="Contact us">
+  <p>Use this page for corrections, questions about our content or privacy requests.</p>
+  {site.contactEmail ? <p>Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p> : null}
+  <h2>What we cannot help with</h2>
+  <ul>
+    <li><strong>Orders, shipping and refunds.</strong> We are not the vendor and have no access to orders. Use the support details on your order confirmation, or the retailer, ClickBank.</li>
+    <li><strong>Medical or dental advice.</strong> Please speak to a dentist, doctor or pharmacist.</li>
+  </ul>
+  <p>If you spot an error, tell us which page and what is wrong, ideally with a source. We correct verified errors and show the update date.</p>
+</Legal>
