@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import Disclosure from '../components/Disclosure.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { checkedOnLabel } from '../data/product';
+
+const faq = [
+  { q: 'Is Lactobacillus reuteri good for gums?', a: 'Results are mixed. A small trial found extra improvement in periodontitis when it was added to professional treatment, but a meta-analysis found no statistically significant difference for L. reuteri on gingivitis measures, and another trial found bacteria counts fell without a clinical change.' },
+  { q: 'Does L. reuteri help bad breath?', a: 'One small crossover trial of chewing gum found a lower breath score judged by a test panel after 14 days, but no difference in measured sulphur compounds. It was 25 young adults and a different format.' },
+  { q: 'Which L. reuteri strain does ProDentim use?', a: 'The seller lists Lactobacillus reuteri without a strain name, so we cannot match it to any trial. Two strains behind many oral studies are DSM 17938 and ATCC PTA 5289, but ProDentim does not say it uses them.' },
+  { q: 'Is it safe?', a: 'Probiotics are generally considered safe in healthy people, with more risk for those who are seriously ill or immunocompromised. See our safety page.' },
+];
+---
+<Base
+  title="Lactobacillus Reuteri for Oral Health: What the Research Shows"
+  description="Lactobacillus reuteri and oral health: what trials show for gums, breath and cavities, which strains were tested and why results do not carry over to ProDentim."
+  path="/lactobacillus-reuteri-oral-health/"
+  type="article"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="Lactobacillus reuteri for oral health: what the research shows"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Oral probiotics', path: '/oral-probiotics/' }, { name: 'L. reuteri and oral health', path: '/lactobacillus-reuteri-oral-health/' }]}
+>
+  <article class="prose">
+    <h1>Lactobacillus reuteri for oral health: what the research shows</h1>
+    <p class="meta">By the Prodentum Editorial Team · Published 17 November 2026 · Sources checked {checkedOnLabel}</p>
+    <Disclosure />
+
+    <p><em>Lactobacillus reuteri</em> is one of the three probiotics ProDentim's seller lists, and the best studied of them in the mouth. The research is real but mixed: some small trials show improvements, others show changes in bacteria without a clinical benefit, and a pooled analysis for gingivitis was not statistically significant. Almost all of it tests specific strains in lozenges, tablets or gum. ProDentim names no strain.</p>
+
+    <h2>The trials at a glance</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Study</th><th>Product and strain</th><th>People</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Teughels 2013<sup><a href="#r-teughels2013">1</a></sup></td><td>Lozenges, after professional cleaning</td><td>30 with periodontitis, 12 weeks</td><td>More pocket-depth reduction and attachment gain than placebo</td></tr>
+        <tr><td>Iniesta 2012<sup><a href="#r-iniesta2012">2</a></sup></td><td>Daily tablet, strains ATCC PTA 5289 and DSM 17938</td><td>40 with gingivitis, 8 weeks</td><td>Some gum-disease bacteria fell; no significant clinical change</td></tr>
+        <tr><td>Keller 2012<sup><a href="#r-keller2012">3</a></sup></td><td>Chewing gum, DSM 17938 and ATCC PTA 5289</td><td>25 young adults with morning breath, 14 days</td><td>Lower breath score from a test panel; no difference in measured sulphur compounds</td></tr>
+        <tr><td>Stensson 2014<sup><a href="#r-stensson2014">4</a></sup></td><td>Drops, strain ATCC 55730, given from the last month of pregnancy to age one</td><td>113 children followed to age 9</td><td>More children caries-free (82% vs 58%); not a product for adults</td></tr>
+        <tr><td>Akram 2020<sup><a href="#r-akram2020">5</a></sup></td><td>Meta-analysis of probiotics in gingivitis</td><td>10 trials</td><td>For L. reuteri, gingival and plaque index differences were not statistically significant; evidence called weak</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What this suggests</h2>
+    <ul>
+      <li><strong>Gums:</strong> the best signal comes from periodontitis patients who also had professional cleaning. For gingivitis the picture is weaker.<sup><a href="#r-teughels2013">1</a></sup><sup><a href="#r-akram2020">5</a></sup> A 2025 meta-analysis of probiotics in general found the same pattern.<sup><a href="#r-benavides2025">6</a></sup></li>
+      <li><strong>Breath:</strong> one small trial, in a different format, with mixed measures.<sup><a href="#r-keller2012">3</a></sup></li>
+      <li><strong>Cavities:</strong> the one trial we found gave drops to mothers and infants and followed them for years, which is a different product and population from an adult chewable.<sup><a href="#r-stensson2014">4</a></sup></li>
+    </ul>
+
+    <h2>Why this does not prove ProDentim works</h2>
+    <ul>
+      <li><strong>No strain named.</strong> The seller lists <em>Lactobacillus reuteri</em> only. Trials use named strains such as DSM 17938, ATCC PTA 5289 or ATCC 55730, and the NIH notes that results for one strain do not carry over to another.<sup><a href="#r-nccih">7</a></sup></li>
+      <li><strong>Different formats and doses.</strong> The trials used lozenges, gum, tablets or drops, often twice a day. We do not know the L. reuteri dose in ProDentim.</li>
+      <li><strong>Small and short.</strong> The adult trials had 25 to 40 participants and ran from two weeks to three months.</li>
+      <li><strong>Add-on, not a replacement.</strong> Where gum benefits appeared, people also had professional treatment.</li>
+    </ul>
+    <p>Our <PageLink to="ingredients" text="ProDentim ingredients" /> page covers the other ingredients, and the <PageLink to="review" text="full review" /> covers the product as a whole. For the wider topic, see <PageLink to="oralProbiotics" text="oral probiotics" /> and <PageLink to="benefits" text="ProDentim benefits" />.</p>
+
+    <div class="callout warn" role="note"><p><strong>Safety.</strong> People who are seriously ill, immunocompromised, pregnant or on medicine should ask a clinician before taking any probiotic. See <PageLink to="safety" text="ProDentim side effects and safety" /> and our <PageLink to="medical" text="medical disclaimer" />.</p></div>
+
+    <p><AffiliateButton text="See official product information" placement="reuteri" alt /></p>
+    <p class="cta-note">Affiliate link to the ProDentim vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+
+    <Faq items={faq} />
+
+    <Refs ids={['teughels2013', 'iniesta2012', 'keller2012', 'stensson2014', 'akram2020', 'benavides2025', 'nccih']} />
+  </article>
+</Base>

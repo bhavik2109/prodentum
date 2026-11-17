@@ -50,6 +50,26 @@ export const citations = {
     text: 'Homayouni Rad A, Pourjafar H, Mirzakhani E. A comprehensive review of the application of probiotics and postbiotics in oral health. Front Cell Infect Microbiol. 2023;13:1120995.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/36968114/',
   },
+  iniesta2012: {
+    id: 'iniesta2012',
+    text: 'Iniesta M et al. Probiotic effects of orally administered Lactobacillus reuteri-containing tablets on the subgingival and salivary microbiota in patients with gingivitis: a randomized clinical trial. J Clin Periodontol. 2012;39(8):736-744.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/22694350/',
+  },
+  keller2012: {
+    id: 'keller2012',
+    text: 'Keller MK et al. Effect of chewing gums containing the probiotic bacterium Lactobacillus reuteri on oral malodour. Acta Odontol Scand. 2012;70(3):246-250.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/22182258/',
+  },
+  stensson2014: {
+    id: 'stensson2014',
+    text: 'Stensson M et al. Oral administration of Lactobacillus reuteri during the first year of life reduces caries prevalence in the primary dentition at 9 years of age. Caries Res. 2014;48(2):111-117.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24296746/',
+  },
+  akram2020: {
+    id: 'akram2020',
+    text: 'Akram Z et al. Clinical efficacy of probiotics in the treatment of gingivitis: a systematic review and meta-analysis. Aust Dent J. 2020;65(1):12-20.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31682012/',
+  },
   invernici2018: {
     id: 'invernici2018',
     text: 'Invernici MM et al. Effects of Bifidobacterium probiotic on the treatment of chronic periodontitis: a randomized clinical trial. J Clin Periodontol. 2018;45(10):1198-1210.',
