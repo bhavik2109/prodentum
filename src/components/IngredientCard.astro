@@ -1,0 +1,15 @@
+---
+import { citations } from '../data/product';
+import type { Ingredient } from '../data/ingredients';
+const { item } = Astro.props as { item: Ingredient };
+const cite = item.ref ? citations[item.ref] : null;
+---
+<article class="ing-card">
+  <p class="ing-cat">{item.category}</p>
+  <h3>{item.name}</h3>
+  <p>{item.summary}</p>
+  <p class="ing-links">
+    {cite && <a href={cite.url} rel="noopener noreferrer" target="_blank">Source<span class="sr-only"> for {item.name} (PubMed, opens in a new tab)</span></a>}
+    {item.more && <a href={item.more}>Full summary</a>}
+  </p>
+</article>

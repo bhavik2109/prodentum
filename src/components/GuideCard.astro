@@ -1,0 +1,16 @@
+---
+import Thumb from './Thumb.astro';
+import { pages, type PageKey } from '../data/pages';
+import { rt } from '../lib/rt';
+const { pageKey, category, title, text, kind } = Astro.props as { pageKey: PageKey; category: string; title: string; text: string; kind: 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits' };
+const href = pages[pageKey].path;
+---
+<a class="guide-card" href={href}>
+  <Thumb kind={kind} />
+  <div class="guide-body">
+    <p class="guide-meta"><span>{category}</span><span aria-hidden="true">·</span><span>{rt(href)}</span></p>
+    <h3>{title}</h3>
+    <p>{text}</p>
+    <span class="guide-more">Read article<span aria-hidden="true"> →</span></span>
+  </div>
+</a>

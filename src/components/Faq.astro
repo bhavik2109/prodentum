@@ -1,5 +1,5 @@
 ---
-const { items } = Astro.props as { items: { q: string; a: string }[] };
+const { items, heading = 'Frequently asked questions' } = Astro.props as { items: { q: string; a: string }[]; heading?: string };
 ---
-<section aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>
-{items.map((f) => <details><summary>{f.q}</summary><p set:html={f.a} /></details>)}</section>
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">{heading}</h2>
+{items.map((f) => <details><summary><span>{f.q}</span><svg class="chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p set:html={f.a} /></details>)}</section>

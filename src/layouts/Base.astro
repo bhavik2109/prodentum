@@ -2,9 +2,9 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { pages } from '../data/pages';
-import { product, checkedOnLabel } from '../data/product';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -15,8 +15,9 @@ interface Props {
   dateModified?: string;
   crumbs?: { name: string; path: string }[];
   schemaHeadline?: string;
+  bleed?: boolean;
 }
-const { title, description, path, type = 'website', datePublished, dateModified, crumbs, schemaHeadline } = Astro.props;
+const { title, description, path, type = 'website', datePublished, dateModified, crumbs, schemaHeadline, bleed = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og-default.png', site.url).href;
 const org = { '@type': 'Organization', '@id': site.url + '/#org', name: site.name, url: site.url };
@@ -56,16 +57,15 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <Header />
-  <main id="content"><div class="wrap">
-    {crumbs && crumbs.length > 1 && <Breadcrumbs items={crumbs} />}
-    <slot />
-  </div></main>
-  <footer class="site"><div class="wrap">
-    <p><strong>ProDentim at a glance:</strong> a chewable oral probiotic tablet taken once a day (seller description). Listed ingredients: <em>Lactobacillus paracasei</em>, <em>Lactobacillus reuteri</em>, <em>Bifidobacterium lactis</em> BL-04, inulin, malic acid, tricalcium phosphate and peppermint. {product.guaranteeDays}-day guarantee stated by the vendor. Details checked {checkedOnLabel}; see the <a href={pages.review.path}>full review</a>.</p>
-    <p>This site does not give medical or dental advice. Dietary supplements are not a substitute for professional dental care.</p>
-    <ul>{(['about', 'editorial', 'disclosure', 'medical', 'privacy', 'terms', 'contact'] as const).map((k) => <li><a href={pages[k].path}>{pages[k].label}</a></li>)}</ul>
-    <p>© {new Date().getFullYear()} {site.name}</p>
-  </div></footer>
+  {bleed ? (
+    <main id="content" class="bleed"><slot /></main>
+  ) : (
+    <main id="content"><div class="wrap">
+      {crumbs && crumbs.length > 1 && <Breadcrumbs items={crumbs} />}
+      <slot />
+    </div></main>
+  )}
+  <Footer />
   <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&typeof window.gtag==='function'){window.gtag('event','affiliate_click',{placement:a.getAttribute('data-placement'),page_path:location.pathname,transport_type:'beacon'})}});</script>
 </body>
 </html>
