@@ -5,6 +5,8 @@ import { pages } from '../data/pages';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import serifFont from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url';
+import sansFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -36,6 +38,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {!site.launched && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="preload" as="font" type="font/woff2" href={serifFont} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
   <meta name="theme-color" content="#123F42" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content={type} />
@@ -66,7 +70,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     </div></main>
   )}
   <Footer />
-  <script is:inline>(function(){function f(){document.querySelectorAll('.tbl').forEach(function(t){if(t.scrollWidth>t.clientWidth+1){t.setAttribute('tabindex','0');t.setAttribute('role','region');t.setAttribute('aria-label','Scrollable table')}else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}})}f();window.addEventListener('resize',f)})();</script>
+  <script is:inline>(function(){function f(){document.querySelectorAll('.tbl').forEach(function(t){if(t.scrollWidth>t.clientWidth+1){t.setAttribute('tabindex','0');t.setAttribute('role','region');t.setAttribute('aria-label','Scrollable table')}else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}})}var t;function d(){clearTimeout(t);t=setTimeout(f,150)}window.addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)});window.addEventListener('resize',d)})();</script>
   <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&typeof window.gtag==='function'){window.gtag('event','affiliate_click',{placement:a.getAttribute('data-placement'),page_path:location.pathname,transport_type:'beacon'})}});</script>
 </body>
 </html>

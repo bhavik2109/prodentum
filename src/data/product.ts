@@ -170,7 +170,7 @@ export const citations = {
   },
   nccih: {
     id: 'nccih',
-    text: 'National Center for Complementary and Integrative Health. Probiotics: usefulness and safety.',
+    text: 'National Center for Complementary and Integrative Health. Probiotics: usefulness and safety (page last updated August 2019, read 17 November 2026).',
     url: 'https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety',
   },
   ftcHealth: {
