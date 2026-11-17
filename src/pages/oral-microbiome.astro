@@ -11,7 +11,7 @@ const faq = [
   { q: 'Are all bacteria in the mouth bad?', a: 'No. Most are a normal part of a healthy mouth. Problems are linked to the community shifting out of balance, which researchers call dysbiosis.' },
   { q: 'Can you fix your oral microbiome with a supplement?', a: 'No supplement has been shown to reliably do this. The best-supported ways to look after it are daily oral hygiene and regular professional dental care.' },
 ];
-const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-matters", "label": "Why balance matters"}, {"id": "how-it-relates-to-gum-disease-and-caviti", "label": "How it relates to gum disease and cavities"}, {"id": "what-protects-it", "label": "What protects it"}, {"id": "where-supplements-fit", "label": "Where supplements fit"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
+const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-matters", "label": "Why balance matters"}, {"id": "how-it-relates-to-gum-disease-and-caviti", "label": "How it relates to gum disease and cavities"}, {"id": "cavities", "label": "Cavities and S. mutans"}, {"id": "bad-breath", "label": "Bad breath"}, {"id": "what-protects-it", "label": "What protects it"}, {"id": "where-supplements-fit", "label": "Where supplements fit"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
   title="Oral Microbiome Explained: Mouth Bacteria and Health"
@@ -43,7 +43,17 @@ const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-ma
 
   <section class="art-sec" id="how-it-relates-to-gum-disease-and-caviti">
     <h2>How it relates to gum disease and cavities</h2>
-    <p>Gum disease (periodontal disease) is described as starting with a dysbiosis of the plaque community, which then interacts with the body's immune defences and causes inflammation.<sup><a href="#r-kinane2017">4</a></sup> Risk depends on other factors as well, some changeable (smoking, for example) and some not (genetic susceptibility).<sup><a href="#r-kinane2017">4</a></sup> So the microbiome is one part of the story, not the whole of it. We have not covered cavities in detail here, because we did not review a source on their causes.</p>
+    <p>Gum disease (periodontal disease) is described as starting with a dysbiosis of the plaque community, which then interacts with the body's immune defences and causes inflammation.<sup><a href="#r-kinane2017">4</a></sup> Risk depends on other factors as well, some changeable (smoking, for example) and some not (genetic susceptibility).<sup><a href="#r-kinane2017">4</a></sup> So the microbiome is one part of the story, not the whole of it.</p>
+  </section>
+
+  <section class="art-sec" id="cavities">
+    <h2>Cavities and Streptococcus mutans</h2>
+    <p>Tooth decay has been tied most consistently to one bacterium. A systematic review of 19 studies that profiled the whole oral microbiome found <em>S. mutans</em> was more abundant in people with active cavities than in cavity-free people in all 11 studies that reported abundance, and no other genus or species stood out as clearly. The reported amounts varied widely, from 0.001% to 5%.<sup><a href="#r-mazurel2025">5</a></sup> The authors call the association strong but say its actual role needs further study, so this shows a link, not that removing one species prevents decay.</p>
+  </section>
+
+  <section class="art-sec" id="bad-breath">
+    <h2>Bad breath</h2>
+    <p>A 2023 review describes bad breath as multifactorial. Cavities, gum disease, dry mouth and digestive conditions were all linked to it, and an imbalance of microbes in the mouth and gut, along with unhealthy eating habits, were named as primary causes. The authors say treatment should match the cause, and that better oral hygiene, antimicrobial drugs or probiotics may help regulate the bacteria involved.<sup><a href="#r-li2023">6</a></sup> Because causes can lie outside the mouth, persistent bad breath is worth a dentist visit before trying a supplement.</p>
   </section>
 
   <section class="art-sec" id="what-protects-it">
@@ -53,7 +63,7 @@ const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-ma
 
   <section class="art-sec" id="where-supplements-fit">
     <h2>Where supplements fit</h2>
-    <p>Whether a probiotic can usefully change the oral microbiome is still being researched. Our <PageLink to="ingredients" text="ProDentim ingredients" /> page covers the studies on its strains, mostly small and on other products. A 2025 meta-analysis found modest extra plaque reduction for probiotics used alongside professional gum treatment.<sup><a href="#r-benavides2025">5</a></sup> That is not the same as showing a tablet fixes a mouth's microbiome. We found no study of ProDentim itself, as laid out in our <PageLink to="review" text="ProDentim review" />.</p>
+    <p>Whether a probiotic can usefully change the oral microbiome is still being researched. Our <PageLink to="ingredients" text="ProDentim ingredients" /> page covers the studies on its strains, mostly small and on other products. A 2025 meta-analysis found modest extra plaque reduction for probiotics used alongside professional gum treatment.<sup><a href="#r-benavides2025">7</a></sup> That is not the same as showing a tablet fixes a mouth's microbiome. We found no study of ProDentim itself, as laid out in our <PageLink to="review" text="ProDentim review" />.</p>
 
     <div class="callout warn" role="note"><p><strong>See a dentist for symptoms.</strong> Bleeding gums, loose teeth, tooth pain and persistent bad breath need professional assessment. See our <PageLink to="medical" text="medical disclaimer" />.</p></div>
 
@@ -66,6 +76,6 @@ const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-ma
   </section>
 
   <section class="art-sec">
-    <Refs ids={['baker2024', 'dewhirst2010', 'marsh2017', 'kinane2017', 'benavides2025']} />
+    <Refs ids={['baker2024', 'dewhirst2010', 'marsh2017', 'kinane2017', 'mazurel2025', 'li2023', 'benavides2025']} />
   </section>
 </ArticleLayout>

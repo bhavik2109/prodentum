@@ -2,19 +2,11 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
-import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
 import QuickFacts from '../components/QuickFacts.astro';
 import StudyCard from '../components/StudyCard.astro';
 import { product, checkedOnLabel } from '../data/product';
 
-const faq = [
-  { q: 'Does ProDentim work?', a: 'No independent trial of ProDentim itself has been published that we could find, so nobody can say from evidence how well it works. Related research on individual probiotic strains exists but used other products.' },
-  { q: 'How do you take ProDentim?', a: 'The seller recommends slowly chewing one tablet every morning. The number of tablets per bottle is not stated on the sales page we read, so check the label on your bottle.' },
-  { q: 'Does ProDentim have side effects?', a: 'We found no product-specific safety study. General probiotic guidance from the NIH says they are usually well tolerated in healthy people but carry more risk for people with weakened immune systems.' },
-  { q: 'Can I get a refund?', a: `The vendor states a ${product.guaranteeDays}-day guarantee. You must send bottles back and pay the return postage. Its pages conflict on whether opened bottles qualify, so confirm before you buy.` },
-  { q: 'Is ProDentim a replacement for dental care?', a: 'No. It is a dietary supplement and not a substitute for brushing, flossing or professional dental treatment.' },
-];
 const toc = [
   { id: 'summary', label: 'Summary' },
   { id: 'what-is', label: 'What is ProDentim?' },
@@ -27,7 +19,6 @@ const toc = [
   { id: 'safety', label: 'Safety and precautions' },
   { id: 'pricing', label: 'Pricing and packages' },
   { id: 'shipping', label: 'Shipping and guarantee' },
-  { id: 'faq-h', label: 'FAQ' },
   { id: 'assessment', label: 'Our independent assessment' },
   { id: 'refs-h', label: 'References' },
 ];
@@ -176,10 +167,6 @@ const toc = [
     <p class="meta">Source: the vendor's shipping and refund pages, read {checkedOnLabel}. Terms can change.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="review-pricing" /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page.</p>
-  </section>
-
-  <section class="art-sec">
-    <Faq items={faq} />
   </section>
 
   <section class="art-sec" id="assessment">

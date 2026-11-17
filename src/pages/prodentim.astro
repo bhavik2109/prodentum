@@ -2,19 +2,13 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
-import Faq from '../components/Faq.astro';
 import { product, checkedOnLabel } from '../data/product';
 
-const faq = [
-  { q: 'Is ProDentim a medicine?', a: 'No. It is a dietary supplement. It is not approved by the FDA to treat any condition.' },
-  { q: 'Who sells ProDentim?', a: 'A vendor selling through the ClickBank retailer. This site is independent and is not the vendor. We earn a commission if you buy through our links.' },
-  { q: 'Is there proof that ProDentim works?', a: 'We found no clinical trial of ProDentim itself. Research on other probiotic products exists, so see our review for what it does and does not show.' },
-];
-const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "the-idea-behind-it", "label": "The idea behind it"}, {"id": "what-the-seller-says-it-does", "label": "What the seller says it does"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who might consider it, and who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}, {"id": "faq-h", "label": "FAQ"}];
+const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "the-idea-behind-it", "label": "The idea behind it"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}];
 ---
 <ArticleLayout
   title="What Is ProDentim? Plain-English Explainer and Fact Check"
-  description="What is ProDentim? A plain-English explainer of the chewable oral probiotic: what the seller says it is, what is in it, who it is for, and what is unverified."
+  description="What is ProDentim? A plain-English explainer of the chewable oral probiotic, plus a fact-by-fact ledger of what the seller states and what we could not verify."
   path="/prodentim/"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
@@ -26,51 +20,60 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "the-idea-behin
   related={["review", "ingredients", "faq"]}
   art="probiotic"
 >
-  <section class="art-sec">
-    <p><strong>In one sentence:</strong> ProDentim is a dietary supplement, sold as a chewable tablet that dissolves in the mouth, that the seller markets for gum, tooth and breath health. It contains probiotics, which are live microorganisms. This page explains the basics. It is not a verdict on whether it works.</p>
+  <section class="art-sec" id="the-basics">
+    <p><strong>In one sentence:</strong> ProDentim is a dietary supplement, sold as a chewable tablet that dissolves in the mouth, that the seller markets for gum, tooth and breath health. It contains probiotics, which are live microorganisms. It is a supplement, not a medicine, and it is not approved by the FDA to treat any condition.</p>
+    <p>Most of what is written about the product repeats the seller's sales page. This page separates what the seller states from what we could confirm, fact by fact. It is not a verdict on whether the product works.</p>
   </section>
 
-  <section class="art-sec" id="the-basics">
-    <h2>The basics</h2>
+  <section class="art-sec" id="verified">
+    <h2>What we could and could not verify</h2>
     <div class="tbl"><table>
+      <thead><tr><th>Fact</th><th>What is stated</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Type</th><td>Dietary supplement, not a medicine</td></tr>
-        <tr><th scope="row">Format</th><td>{product.format}</td></tr>
-        <tr><th scope="row">Main ingredients</th><td>Three probiotic strains, plus inulin, malic acid, tricalcium phosphate and peppermint <span class="tag">Seller claim</span></td></tr>
-        <tr><th scope="row">Sold by</th><td>A vendor via {product.retailer}. Not sold by this site.</td></tr>
-        <tr><th scope="row">Guarantee</th><td>{product.guaranteeDays} days, with conditions (see the <PageLink to="faq" text="FAQ" />)</td></tr>
+        <tr><td>Format and use</td><td>{product.format}</td><td><span class="tag">Seller claim</span></td></tr>
+        <tr><td>Probiotic strains</td><td>Three: {product.strains.join(', ')}. Only BL-04 carries a strain designation.</td><td><span class="tag">Seller claim</span> No bottle label seen</td></tr>
+        <tr><td>Live organisms</td><td>{product.strainTotal.split(' (')[0]} in total. Per-strain amounts not given.</td><td><span class="tag">Unverified</span></td></tr>
+        <tr><td>Other ingredients</td><td>{product.otherIngredients.join(', ')}, sold as a "proprietary blend", so amounts are hidden.</td><td><span class="tag">Unverified</span> Sources disagree on whether the label lists them as active or "other"</td></tr>
+        <tr><td>Tablets per bottle</td><td>Not stated on the sales page we read.</td><td><span class="tag">Not found</span></td></tr>
+        <tr><td>Manufacturer</td><td>Not named on the pages we read. The seller says "FDA-approved" facility; another page says "FDA accredited".</td><td><span class="tag">Unverified</span></td></tr>
+        <tr><td>Allergen statement</td><td>None found.</td><td><span class="tag">Not found</span></td></tr>
+        <tr><td>"Clinically proven"</td><td>The seller cites a periodontitis trial.</td><td><span class="tag">Unverified</span> No trial of the product exists; the cited study tested a different strain</td></tr>
+        <tr><td>Price</td><td>Not shown in a form we could read; third-party listings disagree.</td><td><span class="tag">Not verified</span></td></tr>
+        <tr><td>Guarantee</td><td>{product.guaranteeDays} days. Return all bottles and pay return postage.</td><td><span class="tag">Seller claim</span> Pages conflict on opened bottles and refunded shipping</td></tr>
+        <tr><td>Shipping</td><td>US free, 5 to 7 working days; other regions $15.95, 10 to 15 working days.</td><td><span class="tag">Seller claim</span></td></tr>
       </tbody>
     </table></div>
+    <p class="meta">From the vendor's sales, shipping and refund pages, read {checkedOnLabel}. Sold through {product.retailer}, not by this site.</p>
   </section>
 
   <section class="art-sec" id="the-idea-behind-it">
     <h2>The idea behind it</h2>
-    <p>Probiotics are live microorganisms. Oral probiotics are marketed on the idea that adding certain "friendly" bacteria to the mouth may support gums, teeth and breath. Some research has looked at this, with modest and uncertain results, mostly for other products. ProDentim is promoted on that idea, so it is the seller's framing and not an established result.</p>
+    <p>Oral probiotics are marketed on the idea that adding certain "friendly" bacteria to the mouth may support gums, teeth and breath. Some research has looked at this, with modest and uncertain results, mostly for other products. ProDentim is promoted on that idea, so it is the seller's framing and not an established result. Our <PageLink to="oralProbiotics" text="oral probiotics guide" /> covers what the research shows.</p>
   </section>
 
-  <section class="art-sec" id="what-the-seller-says-it-does">
-    <h2>What the seller says it does</h2>
-    <p>The seller promotes it for gums, teeth, fresher breath and whiter teeth, and also links it to immune, sinus, digestive and sleep benefits. We treat all of these as <span class="tag">Seller claim</span>. We found no study of ProDentim itself. See <PageLink to="benefits" text="ProDentim benefits" /> for each claim against the evidence.</p>
+  <section class="art-sec" id="check-it-yourself">
+    <h2>How to check it yourself</h2>
+    <ol>
+      <li>When your bottle arrives, read the Supplement Facts panel and compare it with the ledger above, especially the strain names and the "other ingredients" list.</li>
+      <li>Note anything the label states that this page marks as unverified, and tell us through our <PageLink to="contact" text="contact page" /> if it differs.</li>
+      <li>Put the open questions to the vendor. Our <PageLink to="ingredients" text="ingredients page" /> lists the four most useful ones.</li>
+    </ol>
   </section>
 
   <section class="art-sec" id="who-might-consider-it-and-who-should-ask">
-    <h2>Who might consider it, and who should ask first</h2>
-    <p>It is aimed at adults interested in a daily oral-care extra. It is not a substitute for brushing, flossing or dental treatment. People who are seriously ill, immunocompromised, pregnant or breastfeeding, or who take medicine should ask a clinician first, and we found no age guidance for children. Read <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
+    <h2>Who should ask first</h2>
+    <p>It is aimed at adults interested in a daily oral-care extra, and it is not a substitute for brushing, flossing or dental treatment. People who are seriously ill, immunocompromised, pregnant or breastfeeding, or who take medicine should ask a clinician first, and we found no age guidance for children. Read <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
   </section>
 
   <section class="art-sec" id="where-to-go-next">
     <h2>Where to go next</h2>
     <ul>
       <li><PageLink to="review" text="Full ProDentim review" />: the evidence, shipping and guarantee.</li>
-      <li><PageLink to="ingredients" text="ProDentim ingredients" />: each ingredient and its research.</li>
+      <li><PageLink to="benefits" text="ProDentim benefits" />: each claimed benefit against the evidence.</li>
       <li><PageLink to="faq" text="ProDentim FAQ" />: how to take it, refunds and more.</li>
     </ul>
 
     <p><AffiliateButton text="See ProDentim product information" placement="what-is" /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
-  </section>
-
-  <section class="art-sec">
-    <Faq items={faq} />
   </section>
 </ArticleLayout>

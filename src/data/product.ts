@@ -70,6 +70,16 @@ export const citations = {
     text: 'Akram Z et al. Clinical efficacy of probiotics in the treatment of gingivitis: a systematic review and meta-analysis. Aust Dent J. 2020;65(1):12-20.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/31682012/',
   },
+  mazurel2025: {
+    id: 'mazurel2025',
+    text: 'Mazurel D, Brandt BW, Boomsma M et al. Streptococcus mutans and caries: a systematic review and meta-analysis. J Dent Res. 2025;104(6):594-603.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/39895020/',
+  },
+  li2023: {
+    id: 'li2023',
+    text: 'Li Z, Li J, Fu R et al. Halitosis: etiology, prevention, and the role of microbiota. Clin Oral Investig. 2023;27(11):6383-6393.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37843633/',
+  },
   invernici2018: {
     id: 'invernici2018',
     text: 'Invernici MM et al. Effects of Bifidobacterium probiotic on the treatment of chronic periodontitis: a randomized clinical trial. J Clin Periodontol. 2018;45(10):1198-1210.',
