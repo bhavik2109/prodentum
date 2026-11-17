@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import { product, checkedOnLabel } from '../data/product';
@@ -11,24 +10,27 @@ const faq = [
   { q: 'Who sells ProDentim?', a: 'A vendor selling through the ClickBank retailer. This site is independent and is not the vendor. We earn a commission if you buy through our links.' },
   { q: 'Is there proof that ProDentim works?', a: 'We found no clinical trial of ProDentim itself. Research on other probiotic products exists, so see our review for what it does and does not show.' },
 ];
+const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "the-idea-behind-it", "label": "The idea behind it"}, {"id": "what-the-seller-says-it-does", "label": "What the seller says it does"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who might consider it, and who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}, {"id": "faq-h", "label": "FAQ"}];
 ---
-<Base
+<ArticleLayout
   title="What Is ProDentim? Plain-English Explainer and Fact Check"
   description="What is ProDentim? A plain-English explainer of the chewable oral probiotic: what the seller says it is, what is in it, who it is for, and what is unverified."
   path="/prodentim/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="What is ProDentim? Plain-English explainer and fact check"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'What is ProDentim', path: '/prodentim/' }]}
+  h1="What is ProDentim? A plain-English explainer"
+  category="Explainer"
+  toc={toc}
+  related={["review", "ingredients", "faq"]}
+  art="probiotic"
 >
-  <article class="prose">
-    <h1>What is ProDentim? A plain-English explainer</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Facts checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p><strong>In one sentence:</strong> ProDentim is a dietary supplement, sold as a chewable tablet that dissolves in the mouth, that the seller markets for gum, tooth and breath health. It contains probiotics, which are live microorganisms. This page explains the basics. It is not a verdict on whether it works.</p>
+  </section>
 
+  <section class="art-sec" id="the-basics">
     <h2>The basics</h2>
     <div class="tbl"><table>
       <tbody>
@@ -39,16 +41,24 @@ const faq = [
         <tr><th scope="row">Guarantee</th><td>{product.guaranteeDays} days, with conditions (see the <PageLink to="faq" text="FAQ" />)</td></tr>
       </tbody>
     </table></div>
+  </section>
 
+  <section class="art-sec" id="the-idea-behind-it">
     <h2>The idea behind it</h2>
     <p>Probiotics are live microorganisms. Oral probiotics are marketed on the idea that adding certain "friendly" bacteria to the mouth may support gums, teeth and breath. Some research has looked at this, with modest and uncertain results, mostly for other products. ProDentim is promoted on that idea, so it is the seller's framing and not an established result.</p>
+  </section>
 
+  <section class="art-sec" id="what-the-seller-says-it-does">
     <h2>What the seller says it does</h2>
     <p>The seller promotes it for gums, teeth, fresher breath and whiter teeth, and also links it to immune, sinus, digestive and sleep benefits. We treat all of these as <span class="tag">Seller claim</span>. We found no study of ProDentim itself. See <PageLink to="benefits" text="ProDentim benefits" /> for each claim against the evidence.</p>
+  </section>
 
+  <section class="art-sec" id="who-might-consider-it-and-who-should-ask">
     <h2>Who might consider it, and who should ask first</h2>
     <p>It is aimed at adults interested in a daily oral-care extra. It is not a substitute for brushing, flossing or dental treatment. People who are seriously ill, immunocompromised, pregnant or breastfeeding, or who take medicine should ask a clinician first, and we found no age guidance for children. Read <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
+  </section>
 
+  <section class="art-sec" id="where-to-go-next">
     <h2>Where to go next</h2>
     <ul>
       <li><PageLink to="review" text="Full ProDentim review" />: the evidence, shipping and guarantee.</li>
@@ -58,7 +68,9 @@ const faq = [
 
     <p><AffiliateButton text="See ProDentim product information" placement="what-is" /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>

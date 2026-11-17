@@ -1,9 +1,9 @@
 ---
 // Original abstract thumbnails for guide cards. Decorative; the card text carries the meaning.
-const { kind } = Astro.props as { kind: 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits' };
+const { kind, cls = '' } = Astro.props as { cls?: string; kind: 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits' };
 const bg: Record<string, string> = { microbiome: '#E8F3EF', probiotic: '#dcebe5', reuteri: '#EFE9D8', faq: '#E8F3EF', safety: '#F4EBDD', benefits: '#dcebe5' };
 ---
-<svg class="thumb" viewBox="0 0 400 225" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+<svg class:list={['thumb', cls]} viewBox="0 0 400 225" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
   <rect width="400" height="225" fill={bg[kind]} />
   {kind === 'microbiome' && (
     <g>

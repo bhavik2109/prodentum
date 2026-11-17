@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
@@ -13,24 +12,27 @@ const faq = [
   { q: 'Which L. reuteri strain does ProDentim use?', a: 'The seller lists Lactobacillus reuteri without a strain name, so we cannot match it to any trial. Two strains behind many oral studies are DSM 17938 and ATCC PTA 5289, but ProDentim does not say it uses them.' },
   { q: 'Is it safe?', a: 'Probiotics are generally considered safe in healthy people, with more risk for those who are seriously ill or immunocompromised. See our safety page.' },
 ];
+const toc = [{"id": "the-trials-at-a-glance", "label": "The trials at a glance"}, {"id": "what-this-suggests", "label": "What this suggests"}, {"id": "why-this-does-not-prove-prodentim-works", "label": "Why this does not prove ProDentim works"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
-<Base
+<ArticleLayout
   title="Lactobacillus Reuteri for Oral Health: What the Research Shows"
   description="Lactobacillus reuteri and oral health: what trials show for gums, breath and cavities, which strains were tested and why results do not carry over to ProDentim."
   path="/lactobacillus-reuteri-oral-health/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="Lactobacillus reuteri for oral health: what the research shows"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'Oral probiotics', path: '/oral-probiotics/' }, { name: 'L. reuteri and oral health', path: '/lactobacillus-reuteri-oral-health/' }]}
+  h1="Lactobacillus reuteri for oral health: what the research shows"
+  category="Ingredient research"
+  toc={toc}
+  related={["oralProbiotics", "ingredients", "benefits"]}
+  art="reuteri"
 >
-  <article class="prose">
-    <h1>Lactobacillus reuteri for oral health: what the research shows</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Sources checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p><em>Lactobacillus reuteri</em> is one of the three probiotics ProDentim's seller lists, and the best studied of them in the mouth. The research is real but mixed: some small trials show improvements, others show changes in bacteria without a clinical benefit, and a pooled analysis for gingivitis was not statistically significant. Almost all of it tests specific strains in lozenges, tablets or gum. ProDentim names no strain.</p>
+  </section>
 
+  <section class="art-sec" id="the-trials-at-a-glance">
     <h2>The trials at a glance</h2>
     <div class="tbl"><table>
       <thead><tr><th>Study</th><th>Product and strain</th><th>People</th><th>Result</th></tr></thead>
@@ -42,14 +44,18 @@ const faq = [
         <tr><td>Akram 2020<sup><a href="#r-akram2020">5</a></sup></td><td>Meta-analysis of probiotics in gingivitis</td><td>10 trials</td><td>For L. reuteri, gingival and plaque index differences were not statistically significant; evidence called weak</td></tr>
       </tbody>
     </table></div>
+  </section>
 
+  <section class="art-sec" id="what-this-suggests">
     <h2>What this suggests</h2>
     <ul>
       <li><strong>Gums:</strong> the best signal comes from periodontitis patients who also had professional cleaning. For gingivitis the picture is weaker.<sup><a href="#r-teughels2013">1</a></sup><sup><a href="#r-akram2020">5</a></sup> A 2025 meta-analysis of probiotics in general found the same pattern.<sup><a href="#r-benavides2025">6</a></sup></li>
       <li><strong>Breath:</strong> one small trial, in a different format, with mixed measures.<sup><a href="#r-keller2012">3</a></sup></li>
       <li><strong>Cavities:</strong> the one trial we found gave drops to mothers and infants and followed them for years, which is a different product and population from an adult chewable.<sup><a href="#r-stensson2014">4</a></sup></li>
     </ul>
+  </section>
 
+  <section class="art-sec" id="why-this-does-not-prove-prodentim-works">
     <h2>Why this does not prove ProDentim works</h2>
     <ul>
       <li><strong>No strain named.</strong> The seller lists <em>Lactobacillus reuteri</em> only. Trials use named strains such as DSM 17938, ATCC PTA 5289 or ATCC 55730, and the NIH notes that results for one strain do not carry over to another.<sup><a href="#r-nccih">7</a></sup></li>
@@ -63,9 +69,13 @@ const faq = [
 
     <p><AffiliateButton text="See ProDentim product information" placement="reuteri" alt /></p>
     <p class="cta-note">Affiliate link to the ProDentim vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
+  </section>
 
+  <section class="art-sec">
     <Refs ids={['teughels2013', 'iniesta2012', 'keller2012', 'stensson2014', 'akram2020', 'benavides2025', 'nccih']} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>

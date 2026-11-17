@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
@@ -12,24 +11,27 @@ const faq = [
   { q: 'Are the probiotic strains in ProDentim clinically proven?', a: 'No product-specific trial exists. Some other strains and products have been studied, but a result for one strain does not carry over to another.' },
   { q: 'How many probiotics are in each tablet?', a: 'The seller quotes a total of 3.5 billion. We have not seen it confirmed on a bottle label, and the per-strain amounts were not given on the sales page we read.' },
 ];
+const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance"}, {"id": "why-strain-names-matter", "label": "Why strain names matter"}, {"id": "reuteri", "label": "Lactobacillus reuteri"}, {"id": "paracasei", "label": "Lactobacillus paracasei"}, {"id": "bl04", "label": "Bifidobacterium lactis BL-04"}, {"id": "inulin", "label": "Inulin"}, {"id": "malic", "label": "Malic acid"}, {"id": "tcp", "label": "Tricalcium phosphate"}, {"id": "peppermint", "label": "Peppermint"}, {"id": "questions-to-ask-the-vendor-before-buyin", "label": "Questions to ask the vendor before buying"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
-<Base
+<ArticleLayout
   title="ProDentim Ingredients: Strains, Evidence and Unknowns"
   description="ProDentim ingredients explained: three probiotic strains plus inulin, malic acid, tricalcium phosphate and peppermint, with research behind each and the gaps."
   path="/prodentim-ingredients/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="ProDentim ingredients: strains, evidence and unknowns"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Ingredients', path: '/prodentim-ingredients/' }]}
+  h1="ProDentim ingredients: strains, evidence and unknowns"
+  category="Ingredient analysis"
+  toc={toc}
+  related={["review", "benefits", "reuteri"]}
+  art="probiotic"
 >
-  <article class="prose">
-    <h1>ProDentim ingredients: strains, evidence and unknowns</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Facts checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p>According to the seller, ProDentim contains three probiotic strains and four other ingredients. Some probiotics have oral-health research behind them, but not necessarily the strains or doses in this product. We found <strong>no human trial showing an oral-health benefit</strong> from inulin, malic acid, tricalcium phosphate or peppermint in a tablet like this one. This page goes through each ingredient and says what the evidence does and does not show.</p>
+  </section>
 
+  <section class="art-sec" id="ingredients-at-a-glance">
     <h2>Ingredients at a glance</h2>
     <div class="tbl"><table>
       <thead><tr><th>Ingredient</th><th>What the seller lists</th><th>Evidence for oral health</th></tr></thead>
@@ -47,32 +49,50 @@ const faq = [
     <div class="callout warn">
       <p><strong>What we could not confirm.</strong> The list above comes from the seller's sales page <span class="tag">Seller claim</span>. We have not seen a bottle label. A third-party article says the label lists some of these under "other ingredients" rather than as active ones, and older versions of the product are reported to have contained other strains. Because the four non-probiotic ingredients are sold as a "proprietary blend", we did not see their individual amounts. Always read the Supplement Facts panel on the bottle you receive.</p>
     </div>
+  </section>
 
+  <section class="art-sec" id="why-strain-names-matter">
     <h2>Why strain names matter</h2>
     <p>Probiotic research is strain-specific. A benefit shown for one strain does not tell you that another strain of the same species will behave the same way, and the US National Institutes of Health makes the same point.<sup><a href="#r-nccih">1</a></sup> On the sales page we read, only BL-04 carries a strain designation. L. reuteri and L. paracasei are listed by species alone, so we cannot match them to a particular study.</p>
     <p>For context, reviews of probiotics in general find modest benefits when used <em>alongside</em> professional gum treatment. One 2025 meta-analysis of 24 trials found lower plaque, and lower bleeding mainly in shorter follow-up, in periodontitis patients given probiotics as an add-on, while results in gingivitis were not statistically significant.<sup><a href="#r-benavides2025">2</a></sup> A 2022 meta-analysis found probiotics may ease bad breath in the short term (4 weeks or less), with limited and varied data.<sup><a href="#r-huang2022">3</a></sup> Those are reviews of many different products, not of ProDentim.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="reuteri">Lactobacillus reuteri</h2>
     <p>This is the best-studied of the three for gum health. In a 2013 randomised trial of 30 people with chronic periodontitis, L. reuteri lozenges used after professional cleaning gave more pocket-depth reduction and attachment gain at 12 weeks than placebo.<sup><a href="#r-teughels2013">4</a></sup> The trial was small, ran for 12 weeks, used a lozenge product taken twice a day, and tested treatment of existing gum disease, not prevention or whitening. The seller does not name the L. reuteri strain, so we cannot say whether it matches. More in our <PageLink to="reuteri" text="L. reuteri research summary" />.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="paracasei">Lactobacillus paracasei</h2>
     <p>Specific strains of this species have been studied. For example, <em>L. paracasei</em> ET-22 lozenges reduced breath sulfur compounds in 68 people with bad breath over four weeks.<sup><a href="#r-wuri2023">5</a></sup> A strain called SD1, given in milk to preschool children, lowered levels of the cavity-linked bacterium <em>Streptococcus mutans</em> in saliva and plaque.<sup><a href="#r-manmontri2020">6</a></sup> These are different strains, formats and populations from a chewable adult tablet, and the SD1 study measured bacteria levels rather than cavities. ProDentim names no strain, so neither result can be credited to it.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="bl04">Bifidobacterium lactis BL-04</h2>
     <p>BL-04 is a named commercial strain. The one human trial we found tested it against rhinovirus colds in 334 healthy adults and found no effect.<sup><a href="#r-turner2022">7</a></sup> We found no trial of BL-04 for gums, teeth or breath. The seller's headline periodontitis citation tested a different <em>B. lactis</em> strain, HN019, and was published in 2018, not 2012 as the sales page lists.<sup><a href="#r-invernici2018">8</a></sup></p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="inulin">Inulin</h2>
     <p>Inulin is a plant fibre that acts as a prebiotic, meaning it can feed some bacteria. A 2025 systematic review of prebiotic fibres and tooth decay included inulin among several fibres. Of 20 studies, 13 were lab studies, and the authors concluded that clinical studies are still needed.<sup><a href="#r-fernandez2025">9</a></sup> That is suggestive at best. It does not show that inulin in a tablet improves anyone's gums or teeth.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="malic">Malic acid</h2>
     <p>The seller links malic acid to tooth whitening. We searched PubMed and found no human trial of ingested or chewed malic acid for whitening or any oral-health outcome. Malic acid is a fruit acid, and acids as a group can wear away tooth surface. In a 1991 lab study, solutions of malic, citric and phosphoric acid all exposed dentin tubules within 30 seconds.<sup><a href="#r-meurman1991">10</a></sup> That used acidic liquids on extracted teeth and does not show that a dissolving tablet does the same. We mention it only because nobody appears to have studied the question for this product. If you have sensitive or eroded teeth, ask your dentist.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="tcp">Tricalcium phosphate</h2>
     <p>Our PubMed search returned research on bone-graft material, fluoride varnishes and white-spot treatments, none about tricalcium phosphate as a swallowed or chewed tablet ingredient. We did not find a source explaining its role in this formula. The vendor's own reference list supports it with a consumer article about <em>dicalcium</em> phosphate, which is a different compound.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="peppermint">Peppermint</h2>
     <p>We found no source explaining peppermint's role in this formula; it is widely used as a flavouring. The seller's reference list cites a 2020 paper on the antibacterial effects of peppermint <em>essential oil</em> on gum-disease bacteria. By its title that concerns oil tested against bacteria, not a peppermint ingredient in a tablet, and we have not read the paper. Our search found no human trial of peppermint for gum health or breath. Taste is not evidence of an oral-health benefit.</p>
+  </section>
 
+  <section class="art-sec" id="questions-to-ask-the-vendor-before-buyin">
     <h2>Questions to ask the vendor before buying</h2>
     <ul>
       <li>Which exact strains of L. reuteri and L. paracasei are used, and at what dose?</li>
@@ -84,9 +104,13 @@ const faq = [
     <p>Continue to our <PageLink to="review" text="full ProDentim review" />, the <PageLink to="benefits" text="possible benefits and limits" /> and <PageLink to="safety" text="safety information" />.</p>
     <p><AffiliateButton text="See ProDentim product information" placement="ingredients" /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page. Check the label and current formula there.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
+  </section>
 
+  <section class="art-sec">
     <Refs ids={['nccih', 'benavides2025', 'huang2022', 'teughels2013', 'wuri2023', 'manmontri2020', 'turner2022', 'invernici2018', 'fernandez2025', 'meurman1991']} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>

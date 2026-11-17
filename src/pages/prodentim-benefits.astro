@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
@@ -13,26 +12,29 @@ const faq = [
   { q: 'Can ProDentim fix gum disease or cavities?', a: 'No evidence says it can. Where probiotics have helped gum disease in trials, they were used alongside professional treatment, not instead of it.' },
   { q: 'How long does ProDentim take to work?', a: 'No product-specific timeline exists. The breath trials we found ran about four weeks and the gum trials about three months, using other products.' },
 ];
+const toc = [{"id": "each-claim-against-the-evidence", "label": "Each claim against the evidence"}, {"id": "gums", "label": "Gum health"}, {"id": "breath", "label": "Fresher breath"}, {"id": "teeth", "label": "Cavities and tooth strength"}, {"id": "whitening", "label": "Whiter teeth"}, {"id": "wider", "label": "Immune, sinus, digestive and sleep claims"}, {"id": "realistic-expectations", "label": "Realistic expectations"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
-<Base
+<ArticleLayout
   title="ProDentim Benefits: What It May and May Not Do"
   description="ProDentim benefits checked against research: gums, breath, cavities, whitening and the seller's wider claims, with what is shown, unproven or unreviewed."
   path="/prodentim-benefits/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="ProDentim benefits: what it may and may not do"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Benefits', path: '/prodentim-benefits/' }]}
+  h1="ProDentim benefits: what it may and may not do"
+  category="Evidence check"
+  toc={toc}
+  related={["review", "ingredients", "safety"]}
+  art="benefits"
 >
-  <article class="prose">
-    <h1>ProDentim benefits: what it may and may not do</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Facts checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p><strong>Short answer:</strong> the seller promotes ProDentim for gums, teeth, breath, whitening and several wider benefits. We found <strong>no study of ProDentim itself</strong>, so no benefit is demonstrated for this product. Research on other probiotic products suggests small possible gains for gums and breath. For whitening and the wider claims we found nothing that supports them.</p>
 
     <div class="callout warn" role="note"><p><strong>Read this first.</strong> A benefit shown for one probiotic strain does not carry over to another strain, dose or format. This page lists what the seller claims and what the research does and does not show. It does not promise any result. See our <PageLink to="medical" text="medical disclaimer" />.</p></div>
+  </section>
 
+  <section class="art-sec" id="each-claim-against-the-evidence">
     <h2>Each claim against the evidence</h2>
     <div class="tbl"><table>
       <thead><tr><th>Claimed benefit</th><th>Evidence for ProDentim itself</th><th>Related research</th></tr></thead>
@@ -45,22 +47,34 @@ const faq = [
       </tbody>
     </table></div>
     <p class="meta">All the claims in the first column are <span class="tag">Seller claim</span>.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="gums">Gum health</h2>
     <p>This is the area with the most research. A 2025 meta-analysis of 24 trials found that people with periodontitis who took probiotics in addition to professional treatment had lower plaque, and lower bleeding mainly in shorter follow-up. In gingivitis the results were not statistically significant.<sup><a href="#r-benavides2025">1</a></sup> A small 2013 trial of 30 people found extra improvement at 12 weeks with <em>L. reuteri</em> lozenges after professional cleaning.<sup><a href="#r-teughels2013">2</a></sup> That product was a lozenge taken twice a day, and the strain may not match ProDentim's, which the seller does not name. These findings concern treatment of existing gum disease alongside a dentist, not prevention and not a replacement for care.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="breath">Fresher breath</h2>
     <p>A 2022 meta-analysis found probiotics may ease bad breath in the short term, four weeks or less, with limited and varied data.<sup><a href="#r-huang2022">3</a></sup> One trial of 68 people used a named strain, <em>L. paracasei</em> ET-22, in lozenges and found lower breath sulfur compounds after four weeks.<sup><a href="#r-wuri2023">4</a></sup> ProDentim names no <em>L. paracasei</em> strain, so we cannot credit that result to it. Persistent bad breath can come from gum disease or other causes, and a dentist can check.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="teeth">Cavities and tooth strength</h2>
     <p>The study we found tested a <em>L. paracasei</em> strain, SD1, in milk given to preschool children. It lowered levels of the cavity-linked bacterium <em>Streptococcus mutans</em>, but it measured bacteria, not cavities, and tested a different strain, format and age group.<sup><a href="#r-manmontri2020">5</a></sup> We found no evidence that ProDentim strengthens teeth or prevents decay. Fluoride toothpaste and good brushing habits remain the proven basics.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="whitening">Whiter teeth</h2>
     <p>The seller links malic acid to whitening. We searched PubMed and found no human trial of malic acid taken in a tablet for whitening, or of probiotics for whitening. We treat this claim as unproven. See <PageLink to="ingredients" text="ProDentim ingredients" /> for the discussion of malic acid and tooth wear.</p>
+  </section>
 
+  <section class="art-sec">
     <h2 id="wider">Immune, sinus, digestive and sleep claims</h2>
     <p>The seller extends the claims beyond the mouth. The one trial we found of the BL-04 strain tested it against rhinovirus colds in 334 healthy adults and found no effect.<sup><a href="#r-turner2022">6</a></sup> We did not find evidence for the sinus, digestive or sleep claims for this product, and we have not reviewed the general probiotic literature on those topics. Treat them as unsupported until the seller shows evidence.</p>
+  </section>
 
+  <section class="art-sec" id="realistic-expectations">
     <h2>Realistic expectations</h2>
     <ul>
       <li>If probiotics help at all, the research points to small effects on top of brushing, flossing and dental care.</li>
@@ -73,9 +87,13 @@ const faq = [
 
     <p><AffiliateButton text="See ProDentim product information" placement="benefits" alt /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page. Check the current label and claims there.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
+  </section>
 
+  <section class="art-sec">
     <Refs ids={['benavides2025', 'teughels2013', 'huang2022', 'wuri2023', 'manmontri2020', 'turner2022']} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>

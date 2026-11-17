@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
@@ -12,36 +11,47 @@ const faq = [
   { q: 'Are all bacteria in the mouth bad?', a: 'No. Most are a normal part of a healthy mouth. Problems are linked to the community shifting out of balance, which researchers call dysbiosis.' },
   { q: 'Can you fix your oral microbiome with a supplement?', a: 'No supplement has been shown to reliably do this. The best-supported ways to look after it are daily oral hygiene and regular professional dental care.' },
 ];
+const toc = [{"id": "what-it-is", "label": "What it is"}, {"id": "why-balance-matters", "label": "Why balance matters"}, {"id": "how-it-relates-to-gum-disease-and-caviti", "label": "How it relates to gum disease and cavities"}, {"id": "what-protects-it", "label": "What protects it"}, {"id": "where-supplements-fit", "label": "Where supplements fit"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
-<Base
+<ArticleLayout
   title="Oral Microbiome Explained: Mouth Bacteria and Health"
   description="The oral microbiome explained in plain English: what lives in your mouth, how balance relates to gum disease and cavities, and what actually protects it."
   path="/oral-microbiome/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="The oral microbiome explained: mouth bacteria and health"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'Oral microbiome', path: '/oral-microbiome/' }]}
+  h1="The oral microbiome explained"
+  category="Oral health"
+  toc={toc}
+  related={["oralProbiotics", "reuteri", "ingredients"]}
+  art="microbiome"
 >
-  <article class="prose">
-    <h1>The oral microbiome explained</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Sources checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p>Your mouth is home to a large, varied community of microorganisms. Most of them are harmless or helpful, and the evidence links trouble to the community getting out of balance, not to the mere presence of bacteria. This page explains the basics with sources, because it is the background to products such as ProDentim.</p>
+  </section>
 
+  <section class="art-sec" id="what-it-is">
     <h2>What it is</h2>
     <p>The oral microbiome is the community of microbes in the mouth. A review in <em>Nature Reviews Microbiology</em> describes it as highly diverse, made up of bacteria, microeukaryotes, archaea and viruses, with different communities in different parts of the mouth.<sup><a href="#r-baker2024">1</a></sup> A curated database of oral bacteria lists more than 600 prevalent species-level types, spread across habitats including the teeth, gum line, tongue, cheeks, palate and tonsils.<sup><a href="#r-dewhirst2010">2</a></sup> The same paper found that most of the types in earlier studies had never been grown in the lab or named.</p>
+  </section>
 
+  <section class="art-sec" id="why-balance-matters">
     <h2>Why balance matters</h2>
     <p>Mouth microbes live in layered communities called biofilms, of which dental plaque is the best known. Reviewers describe these communities as resilient to minor changes, which helps keep the mouth healthy. They also note that when environmental pressures pass certain thresholds, the balance of the community can shift, called dysbiosis, which raises the risk of dental disease.<sup><a href="#r-marsh2017">3</a></sup></p>
+  </section>
 
+  <section class="art-sec" id="how-it-relates-to-gum-disease-and-caviti">
     <h2>How it relates to gum disease and cavities</h2>
     <p>Gum disease (periodontal disease) is described as starting with a dysbiosis of the plaque community, which then interacts with the body's immune defences and causes inflammation.<sup><a href="#r-kinane2017">4</a></sup> Risk depends on other factors as well, some changeable (smoking, for example) and some not (genetic susceptibility).<sup><a href="#r-kinane2017">4</a></sup> So the microbiome is one part of the story, not the whole of it. We have not covered cavities in detail here, because we did not review a source on their causes.</p>
+  </section>
 
+  <section class="art-sec" id="what-protects-it">
     <h2>What protects it</h2>
     <p>The best-supported protection is plain. The same review says prevention is achieved with daily self-performed oral hygiene and professional removal of plaque at regular visits, often every three to six months.<sup><a href="#r-kinane2017">4</a></sup> Your dentist or hygienist can say what suits you.</p>
+  </section>
 
+  <section class="art-sec" id="where-supplements-fit">
     <h2>Where supplements fit</h2>
     <p>Whether a probiotic can usefully change the oral microbiome is still being researched. Our <PageLink to="ingredients" text="ProDentim ingredients" /> page covers the studies on its strains, mostly small and on other products. A 2025 meta-analysis found modest extra plaque reduction for probiotics used alongside professional gum treatment.<sup><a href="#r-benavides2025">5</a></sup> That is not the same as showing a tablet fixes a mouth's microbiome. We found no study of ProDentim itself, as laid out in our <PageLink to="review" text="ProDentim review" />.</p>
 
@@ -49,9 +59,13 @@ const faq = [
 
     <p><AffiliateButton text="See ProDentim product information" placement="microbiome" alt /></p>
     <p class="cta-note">Affiliate link to the ProDentim vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
+  </section>
 
+  <section class="art-sec">
     <Refs ids={['baker2024', 'dewhirst2010', 'marsh2017', 'kinane2017', 'benavides2025']} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>

@@ -1,7 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
@@ -13,30 +12,37 @@ const faq = [
   { q: 'Are oral probiotics safe?', a: 'Probiotics are generally considered safe for healthy people, but the risk is higher for people who are seriously ill or immunocompromised. Ask a clinician first if that applies to you.' },
   { q: 'Can oral probiotics replace brushing?', a: 'No. Brushing, flossing and professional dental care remain the best-supported protection.' },
 ];
+const toc = [{"id": "what-probiotic-means", "label": "What \"probiotic\" means"}, {"id": "what-makes-a-probiotic-oral", "label": "What makes a probiotic \"oral\""}, {"id": "what-research-has-looked-at", "label": "What research has looked at"}, {"id": "how-to-judge-any-oral-probiotic", "label": "How to judge any oral probiotic"}, {"id": "safety", "label": "Safety"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
-<Base
+<ArticleLayout
   title="What Are Oral Probiotics? Types, Evidence and Limits"
   description="What oral probiotics are, how they differ from general probiotics, what research shows for gums, breath and cavities, and how to judge any oral probiotic label."
   path="/oral-probiotics/"
-  type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
   schemaHeadline="What are oral probiotics? Types, evidence and limits"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'Oral probiotics', path: '/oral-probiotics/' }]}
+  h1="What are oral probiotics? Types, evidence and limits"
+  category="Oral probiotics"
+  toc={toc}
+  related={["microbiome", "reuteri", "review"]}
+  art="probiotic"
 >
-  <article class="prose">
-    <h1>What are oral probiotics? Types, evidence and limits</h1>
-    <p class="meta">By the ProDentim Review Editorial Team · Published 17 November 2026 · Sources checked {checkedOnLabel}</p>
-    <Disclosure />
-
+  <section class="art-sec">
     <p>Oral probiotics are probiotic products aimed at the mouth rather than the gut. The idea is simple and the research is early. Reviews find modest signs of benefit for gums and breath in some products, and no basis for assuming any single product works. This page explains the term, what has been studied, and how to judge a label.</p>
+  </section>
 
+  <section class="art-sec" id="what-probiotic-means">
     <h2>What "probiotic" means</h2>
     <p>The widely used definition, reaffirmed by an expert panel of the International Scientific Association for Probiotics and Prebiotics, is "live microorganisms which when administered in adequate amounts confer a health benefit on the host". The panel said a more precise use of the term would help consumers tell the many products on the market apart.<sup><a href="#r-hill2014">1</a></sup> Strain matters: the NIH makes the point that results for one strain do not tell you how another will behave.<sup><a href="#r-nccih">2</a></sup></p>
+  </section>
 
+  <section class="art-sec" id="what-makes-a-probiotic-oral">
     <h2>What makes a probiotic "oral"</h2>
     <p>There is no strict rule. Researchers and sellers use the label for strains tested or marketed for the mouth, and for formats such as lozenges and chewables that dissolve there. A review of probiotics in oral health looked at <em>Lactobacillus</em> and <em>Bifidobacterium</em> strains across tooth decay, yeast infections (candida), gum disease and bad breath, and also covered "postbiotics", which are non-living compounds derived from probiotics.<sup><a href="#r-rad2023">3</a></sup> The background to why the mouth's bacteria matter is in our <PageLink to="microbiome" text="oral microbiome explainer" />.</p>
+  </section>
 
+  <section class="art-sec" id="what-research-has-looked-at">
     <h2>What research has looked at</h2>
     <div class="tbl"><table>
       <thead><tr><th>Area</th><th>What we found</th><th>Limits</th></tr></thead>
@@ -46,7 +52,9 @@ const faq = [
         <tr><td>Cavity-linked bacteria</td><td>One trial of a <em>L. paracasei</em> strain in milk lowered <em>Streptococcus mutans</em> levels in preschool children.<sup><a href="#r-manmontri2020">6</a></sup></td><td>Measured bacteria, not cavities; one strain, one population</td></tr>
       </tbody>
     </table></div>
+  </section>
 
+  <section class="art-sec" id="how-to-judge-any-oral-probiotic">
     <h2>How to judge any oral probiotic</h2>
     <p>This is our checklist, not a regulatory standard:</p>
     <ol>
@@ -57,7 +65,9 @@ const faq = [
       <li><strong>Are the claims modest?</strong> Be wary of promises to cure gum disease, reverse decay or whiten teeth.</li>
     </ol>
     <p>We apply the same checklist to ProDentim in our <PageLink to="review" text="ProDentim review" /> and <PageLink to="ingredients" text="ingredients page" />. It names one strain (BL-04), uses a proprietary blend for four other ingredients and has no published trial of the finished product that we could find.</p>
+  </section>
 
+  <section class="art-sec" id="safety">
     <h2>Safety</h2>
     <p>Probiotics have a long record of apparent safety in healthy people, but the risk is higher in people who are seriously ill or have weakened immune systems. See <PageLink to="safety" text="ProDentim side effects and safety" /> for the detail, and ask a clinician if you are unsure.</p>
 
@@ -65,9 +75,13 @@ const faq = [
 
     <p><AffiliateButton text="See ProDentim product information" placement="oral-probiotics" alt /></p>
     <p class="cta-note">Affiliate link to the ProDentim vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
 
+  <section class="art-sec">
     <Faq items={faq} />
+  </section>
 
+  <section class="art-sec">
     <Refs ids={['hill2014', 'nccih', 'rad2023', 'benavides2025', 'huang2022', 'manmontri2020']} />
-  </article>
-</Base>
+  </section>
+</ArticleLayout>
