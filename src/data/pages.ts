@@ -6,7 +6,7 @@ export const pages = {
   ingredients: { path: '/prodentim-ingredients/', label: 'ProDentim ingredients', live: true },
   benefits: { path: '/prodentim-benefits/', label: 'ProDentim benefits', live: false },
   price: { path: '/prodentim-price/', label: 'ProDentim price and packages', live: false },
-  safety: { path: '/prodentim-side-effects/', label: 'ProDentim side effects and safety', live: false },
+  safety: { path: '/prodentim-side-effects/', label: 'ProDentim side effects and safety', live: true },
   faq: { path: '/prodentim-faq/', label: 'ProDentim FAQ', live: false },
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: false },
   oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: false },

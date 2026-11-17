@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import Disclosure from '../components/Disclosure.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { checkedOnLabel } from '../data/product';
+
+const faq = [
+  { q: 'Is ProDentim safe?', a: 'We found no safety study of ProDentim itself, so we cannot say. Probiotics in general have a long history of apparently safe use in healthy people, but the risk is higher in people who are seriously ill or have weakened immune systems.' },
+  { q: 'Can children or babies take ProDentim?', a: 'We found no age guidance in the sources we read, so check the bottle and ask a pediatrician. The FDA has warned that preterm infants given probiotic products are at risk of serious, sometimes fatal infection and has not approved any probiotic for infants.' },
+  { q: 'Is ProDentim safe in pregnancy or while breastfeeding?', a: 'We found no pregnancy or breastfeeding information for this product. Ask your doctor or midwife before using it.' },
+  { q: 'Does ProDentim interact with medicines?', a: 'We found no interaction information for ProDentim. NIH advises talking to your provider before using any supplement if you take medicine, and a pharmacist can check your specific medicines against the label.' },
+  { q: 'Where do I report a bad reaction?', a: 'Stop using it and get medical help if the reaction is serious. In the US you can also report it to the FDA through MedWatch, and you can tell the vendor through its support line.' },
+];
+---
+<Base
+  title="ProDentim Side Effects and Safety: What to Know First"
+  description="ProDentim side effects and safety: who should ask a clinician first, what probiotic research says about risks, peppermint and quality cautions, and gaps."
+  path="/prodentim-side-effects/"
+  type="article"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="ProDentim side effects and safety: what to know first"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Side effects and safety', path: '/prodentim-side-effects/' }]}
+>
+  <article class="prose">
+    <h1>ProDentim side effects and safety: what to know first</h1>
+    <p class="meta">By the Prodentum Editorial Team · Published 17 November 2026 · Facts checked {checkedOnLabel}</p>
+    <Disclosure />
+
+    <p><strong>Short answer:</strong> we found no safety study of ProDentim itself and no verified list of its side effects. What we can describe is what authorities say about probiotics generally, and what is known about its listed ingredients. Healthy adults are the group with the longest record of apparently safe probiotic use. People who are seriously ill, have a weakened immune system, or have a central venous catheter should ask a clinician before taking any probiotic.</p>
+
+    <div class="callout warn" role="note"><p><strong>Not medical advice.</strong> This page summarises public sources. It cannot tell you whether ProDentim is right for you. If you have a health condition or take medicine, ask a doctor or pharmacist before starting it.</p></div>
+
+    <h2>Who should speak to a clinician first</h2>
+    <ul>
+      <li><strong>Anyone with a weakened immune system or a serious illness.</strong> The US National Institutes of Health says the risk of harm from probiotics is greater in people with severe illness or compromised immune systems.<sup><a href="#r-nccih">1</a></sup></li>
+      <li><strong>People in hospital or with a central venous catheter.</strong> A 2023 review found that infections of the blood by <em>Lactobacillus</em> bacteria are uncommon, but carry a higher risk of death and are linked to severe underlying disease, immune suppression, intensive care and central venous catheters.<sup><a href="#r-kullar2023">2</a></sup></li>
+      <li><strong>Infants and children.</strong> The FDA has warned that preterm infants given probiotic products are at risk of serious, potentially fatal infection, and says it has not approved any probiotic product for infants of any age.<sup><a href="#r-fda2023">3</a></sup> We found no age guidance for ProDentim, so check the label and ask a pediatrician.</li>
+      <li><strong>Anyone pregnant or breastfeeding, or who takes regular medicine.</strong> We found no product-specific information on either, so ask a clinician.</li>
+    </ul>
+
+    <h2>What research says about probiotic risks</h2>
+    <p>NIH describes an extensive history of apparently safe use, particularly in healthy people, but notes that few studies have looked at safety in detail. The possible harms it lists include infections, harmful substances made by the microbes, and transfer of antibiotic-resistance genes.<sup><a href="#r-nccih">1</a></sup> A 2015 review in a leading infectious-disease journal reached a similar balance. It concluded probiotics are generally safe for most people, described theoretical risks that include systemic infection, excessive immune stimulation in susceptible people and gastrointestinal side effects, and said more research is needed on how often adverse events occur.<sup><a href="#r-doron2015">4</a></sup></p>
+    <p>One point is relevant to this product. In the 2023 bacteremia review, three probiotic species were matched by molecular testing to bacteria in patients' blood: <em>Lacticaseibacillus rhamnosus</em> GG, <em>Lactiplantibacillus plantarum</em> and <em>Lacticaseibacillus paracasei</em>.<sup><a href="#r-kullar2023">2</a></sup> ProDentim lists <em>L. paracasei</em>. The infections were rare and concentrated in the high-risk patients described above, and nothing in the review concerns ProDentim. But it is one more reason that people with serious illness should ask first.</p>
+
+    <h2>Product quality</h2>
+    <p>NIH notes that some probiotic products have been found to contain microorganisms other than those on the label, and that in some cases such contaminants may pose serious health risks.<sup><a href="#r-nccih">1</a></sup> We have no evidence of this for ProDentim. It is a general reason to buy from the vendor's own sales process rather than from resellers, and to check that the bottle's label matches what was advertised.</p>
+
+    <h2>Ingredient-specific cautions</h2>
+    <h3>Peppermint</h3>
+    <p>For peppermint <em>oil</em> taken by mouth, NIH lists heartburn, nausea, abdominal pain and dry mouth as possible side effects, and says allergic reactions are rare. It says oral peppermint in food amounts is likely safe in pregnancy and breastfeeding, but little is known about medicinal amounts.<sup><a href="#r-nccihPeppermint">5</a></sup> ProDentim lists peppermint, but the seller's "proprietary blend" does not show how much, so we cannot say whether any of this applies.</p>
+    <h3>Malic acid and sensitive teeth</h3>
+    <p>Malic acid is an acid, and acids can wear tooth surface in laboratory conditions. We found no study of it in a chewable tablet.<sup><a href="#r-meurman1991">6</a></sup> If you have sensitive or eroded teeth, ask your dentist. See <PageLink to="ingredients" text="ProDentim ingredients" /> for the full discussion.</p>
+    <h3>Allergens</h3>
+    <p>We could not confirm an allergen statement for ProDentim. Read the label on your bottle. Reported-but-unverified lists from third-party sites vary, so we do not repeat them.</p>
+
+    <h2>What the seller says about safety</h2>
+    <p>The sales page describes the product as non-GMO, gluten-free, free of stimulants and non-habit-forming, and says it is made in an "FDA-approved" facility; another vendor page says "FDA accredited". <span class="tag">Seller claim</span> We could not verify any of these statements, the two pages word the facility claim differently, and the manufacturer is not named on the pages we read.</p>
+
+    <h2>If you have a bad reaction</h2>
+    <ol>
+      <li>Stop taking it.</li>
+      <li>Get medical help straight away if symptoms are serious, such as trouble breathing, swelling, a high fever or severe pain.</li>
+      <li>Tell the vendor through the support details on your order confirmation.</li>
+      <li>In the US, report it to the FDA through <a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda" rel="noopener noreferrer" target="_blank">MedWatch</a>, which accepts reports about dietary supplements.<sup><a href="#r-medwatch">7</a></sup></li>
+    </ol>
+
+    <h2>What we could not find</h2>
+    <ul>
+      <li>Any safety or adverse-event study of ProDentim.</li>
+      <li>Verified information on interactions, pregnancy, breastfeeding or age limits.</li>
+      <li>The manufacturer's name and a current allergen statement.</li>
+    </ul>
+    <p>Missing evidence of harm is not proof of safety. Dental symptoms such as bleeding gums or tooth pain also need a dentist, not a supplement. See the <PageLink to="review" text="full ProDentim review" /> for the wider evidence and our <PageLink to="medical" text="medical disclaimer" />.</p>
+
+    <p><AffiliateButton text="See official product information" placement="safety" alt /></p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. Check the current label and directions there.</p>
+
+    <Faq items={faq} />
+
+    <Refs ids={['nccih', 'kullar2023', 'fda2023', 'doron2015', 'nccihPeppermint', 'meurman1991', 'medwatch']} />
+  </article>
+</Base>

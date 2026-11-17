@@ -65,6 +65,31 @@ export const citations = {
     text: 'Meurman JH, Drysdale T, Frank RM. Experimental erosion of dentin. Scand J Dent Res. 1991;99(6):457-462.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/1763281/',
   },
+  doron2015: {
+    id: 'doron2015',
+    text: 'Doron S, Snydman DR. Risk and safety of probiotics. Clin Infect Dis. 2015;60 Suppl 2:S129-S134.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25922398/',
+  },
+  kullar2023: {
+    id: 'kullar2023',
+    text: 'Kullar R et al. Lactobacillus bacteremia and probiotics: a review. Microorganisms. 2023;11(4):896.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37110319/',
+  },
+  fda2023: {
+    id: 'fda2023',
+    text: 'US Food and Drug Administration. FDA raises concerns about probiotic products sold for use in hospitalized preterm infants. 26 October 2023.',
+    url: 'https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants',
+  },
+  nccihPeppermint: {
+    id: 'nccihPeppermint',
+    text: 'National Center for Complementary and Integrative Health. Peppermint oil (last updated May 2025).',
+    url: 'https://www.nccih.nih.gov/health/peppermint-oil',
+  },
+  medwatch: {
+    id: 'medwatch',
+    text: 'US Food and Drug Administration. Reporting serious problems to FDA (MedWatch).',
+    url: 'https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda',
+  },
   nccih: {
     id: 'nccih',
     text: 'National Center for Complementary and Integrative Health. Probiotics: usefulness and safety.',
