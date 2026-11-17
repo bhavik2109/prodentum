@@ -1,6 +1,7 @@
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource/dm-serif-display/latin-400.css';
 @import './components.css';
+@import './article.css';
 
 /* ---------- Design tokens ---------- */
 :root{

@@ -1,0 +1,12 @@
+---
+import { citations } from '../data/product';
+const { cite, meta, title, finding, limit } = Astro.props as { cite: keyof typeof citations; meta: string; title: string; finding: string; limit: string };
+const c = citations[cite];
+---
+<article class="study">
+  <p class="study-meta">{meta}</p>
+  <h3>{title}</h3>
+  <p>{finding}</p>
+  <p class="study-lim"><strong>Limit:</strong> {limit}</p>
+  <a href={c.url} rel="noopener noreferrer" target="_blank">View on PubMed<span class="sr-only"> (opens in a new tab)</span></a>
+</article>

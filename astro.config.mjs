@@ -16,7 +16,7 @@ function readingTime() {
         const minutes = {};
         for (const f of files) {
           const html = readFileSync(f, 'utf8');
-          const m = html.match(/<article[\s\S]*?<\/article>/);
+          const m = html.match(/<article[\s\S]*<\/article>/);
           if (!m) continue;
           const text = m[0].replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
           const words = text.split(/\s+/).filter(Boolean).length;

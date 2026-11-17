@@ -174,7 +174,7 @@ const faq = [
   <!-- Guides -->
   <section class="sec sec-white" aria-labelledby="guides-h"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">Read more</p><h2 id="guides-h">Featured guides</h2><p>Sourced explainers on oral probiotics and the ingredients behind ProDentim.</p></div>
-    <div class="grid grid-3">{guides.map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
+    <div class="grid grid-3">{guides.filter((g) => g.featured !== false).map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
   </div></section>
 
   <!-- FAQ -->
