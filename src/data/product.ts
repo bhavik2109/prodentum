@@ -20,6 +20,26 @@ export const product = {
 };
 
 export const citations = {
+  baker2024: {
+    id: 'baker2024',
+    text: 'Baker JL, Mark Welch JL, Kauffman KM et al. The oral microbiome: diversity, biogeography and human health. Nat Rev Microbiol. 2024;22(2):89-104.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37700024/',
+  },
+  dewhirst2010: {
+    id: 'dewhirst2010',
+    text: 'Dewhirst FE, Chen T, Izard J et al. The human oral microbiome. J Bacteriol. 2010;192(19):5002-5017.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/20656903/',
+  },
+  marsh2017: {
+    id: 'marsh2017',
+    text: 'Marsh PD, Zaura E. Dental biofilm: ecological interactions in health and disease. J Clin Periodontol. 2017;44 Suppl 18:S12-S22.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28266111/',
+  },
+  kinane2017: {
+    id: 'kinane2017',
+    text: 'Kinane DF, Stathopoulou PG, Papapanou PN. Periodontal diseases. Nat Rev Dis Primers. 2017;3:17038.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/28805207/',
+  },
   invernici2018: {
     id: 'invernici2018',
     text: 'Invernici MM et al. Effects of Bifidobacterium probiotic on the treatment of chronic periodontitis: a randomized clinical trial. J Clin Periodontol. 2018;45(10):1198-1210.',
