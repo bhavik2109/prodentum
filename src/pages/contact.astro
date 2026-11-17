@@ -2,7 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import { site } from '../data/site';
 ---
-<Legal title="Contact ProDentim Review: Corrections, Questions and Feedback" description="How to contact the ProDentim Review editorial team about corrections or questions. We cannot take orders or give medical advice, and are not the ProDentim vendor." path="/contact/" h1="Contact us">
+<Legal title="Contact ProDentim Review: Corrections, Questions and Feedback" description="How to contact the ProDentim Review editorial team about corrections or questions. We cannot take orders or give medical advice, and we are not the vendor." path="/contact/" h1="Contact us">
   <p>Use this page for corrections, questions about our content or privacy requests.</p>
   {site.contactEmail ? <p>Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p> : null}
   <h2>What we cannot help with</h2>

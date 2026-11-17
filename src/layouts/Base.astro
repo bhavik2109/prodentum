@@ -4,6 +4,7 @@ import { site } from '../data/site';
 import { pages } from '../data/pages';
 import { product, checkedOnLabel } from '../data/product';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Header from '../components/Header.astro';
 
 interface Props {
   title: string;
@@ -24,7 +25,6 @@ if (path === '/') graph.push({ '@type': 'WebSite', '@id': site.url + '/#website'
 if (type === 'article' && datePublished) graph.push({ '@type': 'Article', headline: schemaHeadline ?? title, description, mainEntityOfPage: canonical, datePublished, dateModified: dateModified ?? datePublished, author: { '@id': site.url + '/#org' }, publisher: { '@id': site.url + '/#org' } });
 if (crumbs && crumbs.length > 1) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href })) });
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
-const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as const).map((k) => pages[k]).filter((p) => p.live);
 ---
 <!doctype html>
 <html lang="en">
@@ -35,7 +35,7 @@ const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as 
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {!site.launched && <meta name="robots" content="noindex, nofollow" />}
-  <meta name="theme-color" content="#1d6b67" />
+  <meta name="theme-color" content="#123F42" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={site.name} />
@@ -51,13 +51,11 @@ const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as 
   <script type="application/ld+json" set:html={ld} />
   {site.ga4Id && <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
   {site.ga4Id && <script is:inline define:vars={{ id: site.ga4Id }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',id);</script>}
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header class="site"><div class="wrap">
-    <a class="brand" href="/"><img src="/logo.svg" alt="" width="40" height="40" /><span>{site.name}<small>{site.tagline}</small></span></a>
-    <nav class="main" aria-label="Main"><ul>{nav.map((p) => <li><a href={p.path}>{p.label.replace('ProDentim ', '').replace(/^./, (c) => c.toUpperCase())}</a></li>)}</ul></nav>
-  </div></header>
+  <Header />
   <main id="content"><div class="wrap">
     {crumbs && crumbs.length > 1 && <Breadcrumbs items={crumbs} />}
     <slot />
