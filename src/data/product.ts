@@ -35,6 +35,36 @@ export const citations = {
     text: 'Turner RB et al. Effect of Bifidobacterium animalis spp. lactis Bl-04 on rhinovirus-induced colds: a randomized, placebo-controlled phase II trial. EClinicalMedicine. 2022;43:101224.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/34927036/',
   },
+  wuri2023: {
+    id: 'wuri2023',
+    text: 'Wuri G et al. Lactobacillus paracasei ET-22 and derived postbiotics reduce halitosis and modulate oral microbiome dysregulation: a randomized, double-blind placebo-controlled clinical trial. Food Funct. 2023;14(16):7335-7346.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/37493204/',
+  },
+  manmontri2020: {
+    id: 'manmontri2020',
+    text: 'Manmontri C et al. Reduction of Streptococcus mutans by probiotic milk: a multicenter randomized controlled trial. Clin Oral Investig. 2020;24(7):2363-2374.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31838596/',
+  },
+  benavides2025: {
+    id: 'benavides2025',
+    text: 'Benavides-Reyes C et al. Clinical effects of probiotics on the treatment of gingivitis and periodontitis: a systematic review and meta-analysis. BMC Oral Health. 2025;25(1):490.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/40186219/',
+  },
+  huang2022: {
+    id: 'huang2022',
+    text: 'Huang N et al. Efficacy of probiotics in the management of halitosis: a systematic review and meta-analysis. BMJ Open. 2022;12(12):e060753.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36600415/',
+  },
+  fernandez2025: {
+    id: 'fernandez2025',
+    text: 'Fernandez CE et al. Potential effects of prebiotic fibers on dental caries: a systematic review. J Sci Food Agric. 2025;105(11):5640-5651.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/39812321/',
+  },
+  meurman1991: {
+    id: 'meurman1991',
+    text: 'Meurman JH, Drysdale T, Frank RM. Experimental erosion of dentin. Scand J Dent Res. 1991;99(6):457-462.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/1763281/',
+  },
   nccih: {
     id: 'nccih',
     text: 'National Center for Complementary and Integrative Health. Probiotics: usefulness and safety.',

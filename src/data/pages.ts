@@ -3,7 +3,7 @@ export type PageKey = keyof typeof pages;
 export const pages = {
   home: { path: '/', label: 'Home', live: true },
   review: { path: '/prodentim-review/', label: 'ProDentim review', live: true },
-  ingredients: { path: '/prodentim-ingredients/', label: 'ProDentim ingredients', live: false },
+  ingredients: { path: '/prodentim-ingredients/', label: 'ProDentim ingredients', live: true },
   benefits: { path: '/prodentim-benefits/', label: 'ProDentim benefits', live: false },
   price: { path: '/prodentim-price/', label: 'ProDentim price and packages', live: false },
   safety: { path: '/prodentim-side-effects/', label: 'ProDentim side effects and safety', live: false },
