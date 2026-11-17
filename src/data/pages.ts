@@ -12,6 +12,7 @@ export const pages = {
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: true },
   oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: true },
   reuteri: { path: '/lactobacillus-reuteri-oral-health/', label: 'Lactobacillus reuteri for oral health', live: true },
+  bl04: { path: '/bifidobacterium-lactis-bl-04/', label: 'Bifidobacterium lactis BL-04', live: true },
   about: { path: '/about/', label: 'About', live: true },
   contact: { path: '/contact/', label: 'Contact', live: true },
   editorial: { path: '/editorial-policy/', label: 'Editorial policy', live: true },

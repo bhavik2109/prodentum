@@ -27,8 +27,9 @@ export const ingredients: Ingredient[] = [
   {
     name: 'B. lactis BL-04',
     category: 'Probiotic strain',
-    summary: 'The one human trial we found tested BL-04 against colds and found no effect. We found no oral-health trial of this strain.',
-    ref: 'turner2022',
+    summary: 'Two human trials in respiratory illness gave different results: fewer upper-respiratory episodes in active adults in one, no effect on rhinovirus colds in the other. We found no oral-health trial of this strain.',
+    ref: 'west2014',
+    more: '/bifidobacterium-lactis-bl-04/',
   },
   {
     name: 'Inulin',

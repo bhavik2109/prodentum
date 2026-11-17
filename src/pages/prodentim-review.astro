@@ -63,7 +63,7 @@ const toc = [
       <thead><tr><th>Ingredient</th><th>Status</th><th>What we found</th></tr></thead>
       <tbody>
         <tr><td>Lactobacillus reuteri</td><td><span class="tag">Seller claim</span></td><td>Small oral-health trial of a lozenge product exists (30 participants).<sup><a href="#r-teughels2013">1</a></sup></td></tr>
-        <tr><td>B. lactis BL-04</td><td><span class="tag">Seller claim</span></td><td>Cold-prevention trial found no effect.<sup><a href="#r-turner2022">2</a></sup> No oral trial found.</td></tr>
+        <tr><td>B. lactis BL-04</td><td><span class="tag">Seller claim</span></td><td>Two respiratory trials with different results.<sup><a href="#r-west2014">2</a></sup><sup><a href="#r-turner2022">3</a></sup> No oral trial found.</td></tr>
         <tr><td>Lactobacillus paracasei</td><td><span class="tag">Seller claim</span></td><td>Other strains have oral trials, but the sales page names no strain for ProDentim, so they cannot be applied.</td></tr>
         <tr><td>Inulin, malic acid, tricalcium phosphate, peppermint</td><td><span class="tag">Seller claim</span></td><td>We found no human trial showing an oral-health benefit from any of these four in a tablet. Sources disagree on whether the label lists them as active or "other" ingredients.</td></tr>
         <tr><td>Total count</td><td><span class="tag">Unverified</span></td><td>"{product.strainTotal}"</td></tr>
@@ -81,6 +81,13 @@ const toc = [
         title="L. reuteri lozenges after professional cleaning"
         finding="In a randomised trial of people with chronic periodontitis, those given L. reuteri lozenges after professional cleaning showed more pocket-depth reduction and attachment gain at 12 weeks than those on placebo."
         limit="Small and short, and it concerned a different product used as an add-on to treatment."
+      />
+      <StudyCard
+        cite="west2014"
+        meta="2014 · B. lactis BL-04 · 465 healthy active adults"
+        title="BL-04 and upper-respiratory illness"
+        finding="Adults taking BL-04 at 2 billion CFU a day had a lower risk of an upper-respiratory illness episode than those on placebo."
+        limit="It studied colds in active adults, not teeth, and the dose used is not stated to match ProDentim's."
       />
       <StudyCard
         cite="turner2022"
@@ -105,7 +112,7 @@ const toc = [
         <h2>What the evidence supports</h2>
         <ul>
           <li>Some probiotic strains, including L. reuteri, have shown extra improvement in periodontitis when added to professional treatment in small trials.</li>
-          <li>Probiotics are generally considered safe for healthy people.<sup><a href="#r-nccih">4</a></sup></li>
+          <li>Probiotics are generally considered safe for healthy people.<sup><a href="#r-nccih">5</a></sup></li>
         </ul>
       </div>
       <div class="eval eval-b">
@@ -118,7 +125,7 @@ const toc = [
         </ul>
       </div>
     </div>
-    <p>Under US advertising guidance, health-benefit claims need competent and reliable scientific evidence, usually human clinical trials.<sup><a href="#r-ftcHealth">5</a></sup></p>
+    <p>Under US advertising guidance, health-benefit claims need competent and reliable scientific evidence, usually human clinical trials.<sup><a href="#r-ftcHealth">6</a></sup></p>
   </section>
 
   <section class="art-sec" id="benefits">
@@ -146,7 +153,7 @@ const toc = [
 
   <section class="art-sec" id="safety">
     <h2>Safety and precautions</h2>
-    <p>The NIH says probiotics have a long history of apparent safety in healthy people, but risk is higher for those with severe illness or weakened immune systems, and serious infections have been reported in premature infants.<sup><a href="#r-nccih">4</a></sup> Ask a doctor or pharmacist first if you are immunocompromised, pregnant, nursing or taking medication. Stop and seek advice if you have a reaction. More is on the <PageLink to="safety" text="side effects and safety" /> page.</p>
+    <p>The NIH says probiotics have a long history of apparent safety in healthy people, but risk is higher for those with severe illness or weakened immune systems, and serious infections have been reported in premature infants.<sup><a href="#r-nccih">5</a></sup> Ask a doctor or pharmacist first if you are immunocompromised, pregnant, nursing or taking medication. Stop and seek advice if you have a reaction. More is on the <PageLink to="safety" text="side effects and safety" /> page.</p>
   </section>
 
   <section class="art-sec" id="pricing">
@@ -177,6 +184,6 @@ const toc = [
   </section>
 
   <section class="art-sec">
-    <Refs ids={['teughels2013', 'turner2022', 'invernici2018', 'nccih', 'ftcHealth']} />
+    <Refs ids={['teughels2013', 'west2014', 'turner2022', 'invernici2018', 'nccih', 'ftcHealth']} />
   </section>
 </ArticleLayout>

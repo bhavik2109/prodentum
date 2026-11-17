@@ -1,0 +1,84 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Refs from '../components/Refs.astro';
+import StudyCard from '../components/StudyCard.astro';
+
+const toc = [{"id": "what-it-is", "label": "What BL-04 is"}, {"id": "seller", "label": "What the seller says"}, {"id": "trials", "label": "The human trials"}, {"id": "dose", "label": "Dose and format"}, {"id": "safety", "label": "Safety data"}, {"id": "meaning", "label": "What it means for ProDentim"}, {"id": "refs-h", "label": "References"}];
+---
+<ArticleLayout
+  title="Bifidobacterium lactis BL-04: What the Research Shows"
+  description="Bifidobacterium lactis BL-04 research: two respiratory trials with different results, a safety study, no oral-health trial, and what that means for ProDentim."
+  path="/bifidobacterium-lactis-bl-04/"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="Bifidobacterium lactis BL-04: what the research shows"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim ingredients', path: '/prodentim-ingredients/' }, { name: 'BL-04', path: '/bifidobacterium-lactis-bl-04/' }]}
+  h1="Bifidobacterium lactis BL-04: what the research shows"
+  category="Ingredient research"
+  toc={toc}
+  related={["ingredients", "reuteri", "benefits"]}
+  art="probiotic"
+>
+  <section class="art-sec">
+    <p><strong>Short answer:</strong> BL-04 is the only ProDentim strain the seller names precisely, and it has human trials behind it. Those trials are about colds and respiratory illness, not teeth, and their results differ. We found <strong>no trial of BL-04 for gums, breath or cavities</strong>, so it does not back the oral claims made for ProDentim.</p>
+  </section>
+
+  <section class="art-sec" id="what-it-is">
+    <h2>What BL-04 is</h2>
+    <p>BL-04 is a specific strain of <em>Bifidobacterium animalis</em> subspecies <em>lactis</em>, sold as an ingredient for supplements. Strain designations matter because probiotic effects are strain-specific, which is why a result for BL-04 does not carry over to another <em>B. lactis</em> strain such as HN019, the strain tested in the periodontitis trial the seller cites.</p>
+  </section>
+
+  <section class="art-sec" id="seller">
+    <h2>What the seller says it does</h2>
+    <p>The vendor's sales page lists BL-04 as supporting the balance of mouth bacteria, the respiratory tract and a healthy immune system <span class="tag">Seller claim</span>. Only the second and third have any human research behind them, and the oral claim has none that we found.</p>
+  </section>
+
+  <section class="art-sec" id="trials">
+    <h2>The human trials</h2>
+    <div class="study-grid">
+      <StudyCard
+        cite="west2014"
+        meta="2014 · 465 healthy active adults · 150 days"
+        title="Fewer upper-respiratory episodes"
+        finding="In a randomised, double-blind, placebo-controlled trial, adults taking BL-04 at 2 billion CFU a day, mixed in a drink, had a lower risk of an upper-respiratory illness episode than placebo (hazard ratio 0.73, 95% confidence interval 0.55 to 0.95). The median time to an illness episode was 3.2 months on BL-04 versus 2.5 months on placebo."
+        limit="Healthy, physically active adults, and a respiratory outcome. Not a mouth study."
+      />
+      <StudyCard
+        cite="turner2022"
+        meta="2022 · 334 healthy adults · phase II"
+        title="No effect on rhinovirus colds"
+        finding="A randomised, placebo-controlled phase II trial found no effect of BL-04 on rhinovirus-induced colds."
+        limit="A different design from the 2014 trial, funded by the strain's supplier, and again not an oral study."
+      />
+    </div>
+    <p>Two trials of the same strain, one finding a benefit and one finding none, is a normal pattern in probiotic research. It is a reason for caution, not for treating either result as settled.</p>
+  </section>
+
+  <section class="art-sec" id="dose">
+    <h2>Dose and format</h2>
+    <p>The 2014 benefit was seen at 2 billion CFU a day of BL-04 alone, in a drink. ProDentim's seller quotes 3.5 billion organisms in total across three strains <span class="tag">Seller claim</span>, and does not say how much of that is BL-04. We therefore cannot say ProDentim delivers the studied dose, and a chewable tablet is a different format from a drink.</p>
+  </section>
+
+  <section class="art-sec" id="safety">
+    <h2>Safety data</h2>
+    <p>A companion analysis of the 2014 trial followed blood measures over 150 days of BL-04. It found few differences from placebo. Plasma calcium and urea differed slightly but stayed within normal laboratory ranges, and the authors concluded the data support use over five months in healthy active adults without obvious safety or tolerability issues.<sup><a href="#r-cox2014">3</a></sup> That is reassuring for healthy adults at that dose, and it says nothing about people who are seriously ill or immunocompromised. See <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
+  </section>
+
+  <section class="art-sec" id="meaning">
+    <h2>What it means for ProDentim</h2>
+    <ul>
+      <li>BL-04 is the best-documented of ProDentim's strains, but the documentation concerns colds and safety, not the mouth.</li>
+      <li>The seller's oral claims for BL-04 are unsupported by anything we found. See <PageLink to="benefits" text="ProDentim benefits" /> for the claim-by-claim verdicts.</li>
+      <li>The seller's cited periodontitis trial tested HN019, not BL-04. Details are in the <PageLink to="review" text="full review" /> and on the <PageLink to="ingredients" text="ingredients page" />.</li>
+      <li>To judge the formula properly we would need the per-strain amounts, which the seller does not publish.</li>
+    </ul>
+    <p><AffiliateButton text="See ProDentim product information" placement="bl04" alt /></p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['west2014', 'turner2022', 'cox2014']} />
+  </section>
+</ArticleLayout>

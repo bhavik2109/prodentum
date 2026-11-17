@@ -80,6 +80,16 @@ export const citations = {
     text: 'Li Z, Li J, Fu R et al. Halitosis: etiology, prevention, and the role of microbiota. Clin Oral Investig. 2023;27(11):6383-6393.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/37843633/',
   },
+  west2014: {
+    id: 'west2014',
+    text: 'West NP et al. Probiotic supplementation for respiratory and gastrointestinal illness symptoms in healthy physically active individuals. Clin Nutr. 2014;33(4):581-587.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24268677/',
+  },
+  cox2014: {
+    id: 'cox2014',
+    text: 'Cox AJ et al. Effects of probiotic supplementation over 5 months on routine haematology and clinical chemistry measures in healthy active adults. Eur J Clin Nutr. 2014;68(11):1255-1257.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25052229/',
+  },
   invernici2018: {
     id: 'invernici2018',
     text: 'Invernici MM et al. Effects of Bifidobacterium probiotic on the treatment of chronic periodontitis: a randomized clinical trial. J Clin Periodontol. 2018;45(10):1198-1210.',
