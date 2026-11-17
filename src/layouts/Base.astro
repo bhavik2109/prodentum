@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { pages } from '../data/pages';
+import { product, checkedOnLabel } from '../data/product';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
 interface Props {
@@ -42,7 +43,7 @@ const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as 
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:alt" content="Prodentum: independent ProDentim research" />
+  <meta property="og:image:alt" content="ProDentim Review: independent research" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
@@ -53,9 +54,8 @@ const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as 
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <div class="disc-bar"><div class="wrap"><p><strong>Independent site, not the vendor.</strong> Links to the vendor's sales page are affiliate links; we may earn a commission.</p></div></div>
   <header class="site"><div class="wrap">
-    <a class="brand" href="/">{site.name}<small>{site.tagline}</small></a>
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="40" height="40" /><span>{site.name}<small>{site.tagline}</small></span></a>
     <nav class="main" aria-label="Main"><ul>{nav.map((p) => <li><a href={p.path}>{p.label.replace('ProDentim ', '').replace(/^./, (c) => c.toUpperCase())}</a></li>)}</ul></nav>
   </div></header>
   <main id="content"><div class="wrap">
@@ -63,7 +63,7 @@ const nav = (['review', 'ingredients', 'benefits', 'price', 'safety', 'faq'] as 
     <slot />
   </div></main>
   <footer class="site"><div class="wrap">
-    <p><strong>{site.name}</strong> is an independent information website. It is not owned by, operated by or endorsed by the ProDentim vendor or ClickBank. Product names belong to their owners.</p>
+    <p><strong>ProDentim at a glance:</strong> a chewable oral probiotic tablet taken once a day (seller description). Listed ingredients: <em>Lactobacillus paracasei</em>, <em>Lactobacillus reuteri</em>, <em>Bifidobacterium lactis</em> BL-04, inulin, malic acid, tricalcium phosphate and peppermint. {product.guaranteeDays}-day guarantee stated by the vendor. Details checked {checkedOnLabel}; see the <a href={pages.review.path}>full review</a>.</p>
     <p>This site does not give medical or dental advice. Dietary supplements are not a substitute for professional dental care.</p>
     <ul>{(['about', 'editorial', 'disclosure', 'medical', 'privacy', 'terms', 'contact'] as const).map((k) => <li><a href={pages[k].path}>{pages[k].label}</a></li>)}</ul>
     <p>© {new Date().getFullYear()} {site.name}</p>

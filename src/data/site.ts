@@ -1,10 +1,10 @@
 // Single source of truth for site identity. Edit here, nowhere else.
 export const site = {
-  name: 'Prodentum',
+  name: 'ProDentim Review',
   tagline: 'Independent ProDentim research',
   url: 'https://prodentum.com',
   // Honest editorial identity: no invented people or credentials.
-  editorName: 'Prodentum Editorial Team',
+  editorName: 'ProDentim Review Editorial Team',
   // LAUNCH BLOCKER: set a monitored address. qa.mjs fails while this is empty.
   contactEmail: '',
   // Optional. Leave empty to ship with no analytics script. Format G-XXXXXXXXXX.
