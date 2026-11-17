@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import Disclosure from '../components/Disclosure.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { checkedOnLabel } from '../data/product';
+
+const faq = [
+  { q: 'What are oral probiotics?', a: 'Probiotic products marketed or studied for the mouth, usually as lozenges, chewable tablets or similar formats that dissolve in the mouth. "Probiotic" itself means live microorganisms that, in adequate amounts, give a health benefit.' },
+  { q: 'Do oral probiotics work?', a: 'Reviews find modest, uncertain effects for gums and bad breath, mostly short-term and often alongside professional care. Results depend on the strain, so a result for one product does not apply to another.' },
+  { q: 'Are oral probiotics safe?', a: 'Probiotics are generally considered safe for healthy people, but the risk is higher for people who are seriously ill or immunocompromised. Ask a clinician first if that applies to you.' },
+  { q: 'Can oral probiotics replace brushing?', a: 'No. Brushing, flossing and professional dental care remain the best-supported protection.' },
+];
+---
+<Base
+  title="What Are Oral Probiotics? Types, Evidence and Limits"
+  description="What oral probiotics are, how they differ from general probiotics, what research shows for gums, breath and cavities, and how to judge any oral probiotic label."
+  path="/oral-probiotics/"
+  type="article"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="What are oral probiotics? Types, evidence and limits"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Oral probiotics', path: '/oral-probiotics/' }]}
+>
+  <article class="prose">
+    <h1>What are oral probiotics? Types, evidence and limits</h1>
+    <p class="meta">By the Prodentum Editorial Team · Published 17 November 2026 · Sources checked {checkedOnLabel}</p>
+    <Disclosure />
+
+    <p>Oral probiotics are probiotic products aimed at the mouth rather than the gut. The idea is simple and the research is early. Reviews find modest signs of benefit for gums and breath in some products, and no basis for assuming any single product works. This page explains the term, what has been studied, and how to judge a label.</p>
+
+    <h2>What "probiotic" means</h2>
+    <p>The widely used definition, reaffirmed by an expert panel of the International Scientific Association for Probiotics and Prebiotics, is "live microorganisms which when administered in adequate amounts confer a health benefit on the host". The panel said a more precise use of the term would help consumers tell the many products on the market apart.<sup><a href="#r-hill2014">1</a></sup> Strain matters: the NIH makes the point that results for one strain do not tell you how another will behave.<sup><a href="#r-nccih">2</a></sup></p>
+
+    <h2>What makes a probiotic "oral"</h2>
+    <p>There is no strict rule. Researchers and sellers use the label for strains tested or marketed for the mouth, and for formats such as lozenges and chewables that dissolve there. A review of probiotics in oral health looked at <em>Lactobacillus</em> and <em>Bifidobacterium</em> strains across tooth decay, yeast infections (candida), gum disease and bad breath, and also covered "postbiotics", which are non-living compounds derived from probiotics.<sup><a href="#r-rad2023">3</a></sup> The background to why the mouth's bacteria matter is in our <PageLink to="microbiome" text="oral microbiome explainer" />.</p>
+
+    <h2>What research has looked at</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Area</th><th>What we found</th><th>Limits</th></tr></thead>
+      <tbody>
+        <tr><td>Gum disease</td><td>A 2025 meta-analysis of 24 trials found lower plaque with probiotics added to professional treatment, and lower bleeding mainly in shorter follow-up.<sup><a href="#r-benavides2025">4</a></sup></td><td>Gingivitis results not statistically significant; add-on, not a replacement</td></tr>
+        <tr><td>Bad breath</td><td>A 2022 meta-analysis found probiotics may ease bad breath in the short term, four weeks or less.<sup><a href="#r-huang2022">5</a></sup></td><td>Limited, varied data</td></tr>
+        <tr><td>Cavity-linked bacteria</td><td>One trial of a <em>L. paracasei</em> strain in milk lowered <em>Streptococcus mutans</em> levels in preschool children.<sup><a href="#r-manmontri2020">6</a></sup></td><td>Measured bacteria, not cavities; one strain, one population</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>How to judge any oral probiotic</h2>
+    <p>This is our checklist, not a regulatory standard:</p>
+    <ol>
+      <li><strong>Are strains named?</strong> A genus and species is not enough, because research is strain-specific.</li>
+      <li><strong>Is the amount per serving stated per strain?</strong> A single total hides what each strain contributes.</li>
+      <li><strong>Has the finished product been tested in people?</strong> Trials of an ingredient are not trials of the product.</li>
+      <li><strong>Are all ingredients disclosed?</strong> A "proprietary blend" hides amounts.</li>
+      <li><strong>Are the claims modest?</strong> Be wary of promises to cure gum disease, reverse decay or whiten teeth.</li>
+    </ol>
+    <p>We apply the same checklist to ProDentim in our <PageLink to="review" text="ProDentim review" /> and <PageLink to="ingredients" text="ingredients page" />. It names one strain (BL-04), uses a proprietary blend for four other ingredients and has no published trial of the finished product that we could find.</p>
+
+    <h2>Safety</h2>
+    <p>Probiotics have a long record of apparent safety in healthy people, but the risk is higher in people who are seriously ill or have weakened immune systems. See <PageLink to="safety" text="ProDentim side effects and safety" /> for the detail, and ask a clinician if you are unsure.</p>
+
+    <div class="callout warn" role="note"><p><strong>See a dentist for symptoms.</strong> Bleeding gums, tooth pain and lasting bad breath need professional assessment, not a supplement. See our <PageLink to="medical" text="medical disclaimer" />.</p></div>
+
+    <p><AffiliateButton text="See official product information" placement="oral-probiotics" alt /></p>
+    <p class="cta-note">Affiliate link to the ProDentim vendor's sales page. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+
+    <Faq items={faq} />
+
+    <Refs ids={['hill2014', 'nccih', 'rad2023', 'benavides2025', 'huang2022', 'manmontri2020']} />
+  </article>
+</Base>

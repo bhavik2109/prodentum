@@ -40,6 +40,16 @@ export const citations = {
     text: 'Kinane DF, Stathopoulou PG, Papapanou PN. Periodontal diseases. Nat Rev Dis Primers. 2017;3:17038.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/28805207/',
   },
+  hill2014: {
+    id: 'hill2014',
+    text: 'Hill C, Guarner F, Reid G et al. Expert consensus document: the International Scientific Association for Probiotics and Prebiotics consensus statement on the scope and appropriate use of the term probiotic. Nat Rev Gastroenterol Hepatol. 2014;11(8):506-514.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/24912386/',
+  },
+  rad2023: {
+    id: 'rad2023',
+    text: 'Homayouni Rad A, Pourjafar H, Mirzakhani E. A comprehensive review of the application of probiotics and postbiotics in oral health. Front Cell Infect Microbiol. 2023;13:1120995.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/36968114/',
+  },
   invernici2018: {
     id: 'invernici2018',
     text: 'Invernici MM et al. Effects of Bifidobacterium probiotic on the treatment of chronic periodontitis: a randomized clinical trial. J Clin Periodontol. 2018;45(10):1198-1210.',

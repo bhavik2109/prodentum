@@ -10,7 +10,7 @@ export const pages = {
   safety: { path: '/prodentim-side-effects/', label: 'ProDentim side effects and safety', live: true },
   faq: { path: '/prodentim-faq/', label: 'ProDentim FAQ', live: true },
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: true },
-  oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: false },
+  oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: true },
   about: { path: '/about/', label: 'About', live: true },
   contact: { path: '/contact/', label: 'Contact', live: true },
   editorial: { path: '/editorial-policy/', label: 'Editorial policy', live: true },
