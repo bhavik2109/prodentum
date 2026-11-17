@@ -1,0 +1,102 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Refs from '../components/Refs.astro';
+import { product, checkedOnLabel } from '../data/product';
+
+const base = product.prices.packs[0].perBottle;
+const rows = product.prices.packs.map((p) => {
+  const total = p.bottles * p.perBottle;
+  const save = p.bottles * base - total;
+  return { ...p, total, save, pct: Math.round(((base - p.perBottle) / base) * 100) };
+});
+const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "label": "Bonuses"}, {"id": "discounts", "label": "Discounts and coupon codes"}, {"id": "which-pack", "label": "Which package to choose"}, {"id": "refund", "label": "Refund conditions"}, {"id": "where-to-buy", "label": "Where to buy"}, {"id": "before-you-order", "label": "Before you order"}, {"id": "refs-h", "label": "References"}];
+---
+<ArticleLayout
+  title="ProDentim Price and Packages: Current Costs and Refund Terms"
+  description="ProDentim price per bottle for the 1, 3 and 6-bottle packs as shown on the vendor's page, plus shipping, bonuses, refund conditions and where to buy."
+  path="/prodentim-price/"
+  datePublished="2026-11-17"
+  dateModified="2026-11-17"
+  schemaHeadline="ProDentim price and packages: current costs and refund terms"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Price and packages', path: '/prodentim-price/' }]}
+  h1="ProDentim price and packages: what it costs and what to check"
+  category="Price and buying"
+  toc={toc}
+  related={["review", "faq", "benefits"]}
+  art="benefits"
+>
+  <section class="art-sec">
+    <p><strong>Short answer:</strong> on {checkedOnLabel} the vendor's sales page showed <strong>$69 per bottle for one bottle, $59 each for three and $49 each for six</strong>, with free shipping to US addresses. That is $69, $177 and $294 in total by our arithmetic. We read these from the vendor's own page, not from third-party listings, and prices can change, so confirm the total at checkout before you pay.</p>
+    <div class="callout warn" role="note"><p><strong>Check before you buy:</strong> no trial of ProDentim itself exists, so the price buys an untested product with a refund policy, not a proven result. The refund conditions below matter as much as the price.</p></div>
+  </section>
+
+  <section class="art-sec" id="prices">
+    <h2>Prices by package</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Package</th><th>Per bottle</th><th>Total</th><th>Saving versus buying singles</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><td>{r.bottles} {r.bottles === 1 ? 'bottle' : 'bottles'}</td><td>${r.perBottle}</td><td>${r.total}</td><td>{r.save === 0 ? '-' : `$${r.save} (${r.pct}% off per bottle)`}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p class="meta">Per-bottle prices: the vendor's sales page, read {checkedOnLabel}. Totals and savings: our arithmetic. Shipping: the sales page marks all three packs "free shipping", and the vendor's shipping policy lists US delivery as free in 5 to 7 working days. Canada, the UK, Ireland, Australia and New Zealand are listed at $15.95 and 10 to 15 working days. Some third-party sites list a shipping fee on the single bottle, which does not match the vendor's page, so check the checkout total.</p>
+    <p>The sales page lists a "day supply" for each pack, but that figure did not display in the page text we could read, and the page does not state the number of tablets per bottle. We therefore do not state how long each pack lasts or a cost per day.</p>
+  </section>
+
+  <section class="art-sec" id="bonuses">
+    <h2>Bonuses</h2>
+    <p>The vendor says the 3-bottle and 6-bottle packs come with two free bonuses, named on the page as "Bad Breath Gone. One Day Detox" and "Hollywood White Teeth at Home". It gives each a "RRP" of $109, which we cannot verify, and we have not reviewed their content. Treat them as extras, not as a reason to choose a larger pack.</p>
+  </section>
+
+  <section class="art-sec" id="discounts">
+    <h2>Discounts and coupon codes</h2>
+    <p>We did not find a verified discount code. The only saving on the vendor's page is the lower per-bottle price on larger packs, at most {rows[rows.length - 1].pct}% against the single-bottle price. Some third-party pages advertise "up to 75% off" or "save 83%". Those figures compare against a "regular price" that we could not find on the vendor's page, so we cannot confirm them, and they do not match the three prices above.</p>
+  </section>
+
+  <section class="art-sec" id="which-pack">
+    <h2>Which package to choose</h2>
+    <p>The right size depends on how much you want to commit before you know whether you like it. Three facts from the vendor's own pages shape that choice:</p>
+    <ul>
+      <li>The refund window is {product.guaranteeDays} days from the day your package is delivered.</li>
+      <li>The refund policy page advises using the product for at least 3 months before judging it, which is longer than the window.</li>
+      <li>A refund requires you to send back all bottles and pay the return postage yourself.</li>
+    </ul>
+    <p>That means a larger pack costs less per bottle but puts more money at risk before you can reasonably judge the product, and it means more bottles to post back if you want a refund. A single bottle limits the risk and may not be enough time to form a view. If you are unsure, ask your dentist first and decide on the smallest pack you are comfortable with. We do not recommend a pack size, because we cannot show that the product works.</p>
+  </section>
+
+  <section class="art-sec" id="refund">
+    <h2>Refund conditions</h2>
+    <p>From the vendor's refund policy page, read {checkedOnLabel}:</p>
+    <ol>
+      <li>You have {product.guaranteeDays} days from delivery. Check the tracking page for the delivery date.</li>
+      <li>Email the support address with "Refund Request" in the subject line.</li>
+      <li>Send back all the bottles, empty or not, opened or not, with the packing slip, to the address on that page. The vendor says it does not cover return shipping.</li>
+      <li>The vendor says the refund is processed 5 to 10 days after it receives the package, and that you will get an email when it is done.</li>
+    </ol>
+    <p><strong>One inconsistency to be aware of:</strong> the FAQ on the sales page says you can "return what you haven't used", while the refund policy page says to return all bottles whether opened or not. Ask the vendor to confirm in writing before you order if this matters to you, and keep your order confirmation, tracking details and any reply.</p>
+    <p>Order support goes through ClickBank, the retailer that processes the sale, and product questions go to the vendor's support email, both listed on the vendor's refund page.</p>
+  </section>
+
+  <section class="art-sec" id="where-to-buy">
+    <h2>Where to buy</h2>
+    <p>The only seller we can verify is the vendor's own sales page, which is where the button below leads. Buying elsewhere means we cannot tell you whether the product matches the label or whether the guarantee applies. NIH notes that some probiotic products have been found to contain microorganisms other than those on the label,<sup><a href="#r-nccih">1</a></sup> and we found no authoritative confirmation of where else the vendor authorises sales. If a listing is priced well below the vendor's $49 lowest per-bottle price, ask why before buying.</p>
+    <p><AffiliateButton text="Check current ProDentim packages" placement="price" /></p>
+    <p class="cta-note">Affiliate link to the vendor's sales page, which opens in a new tab. We may earn a commission at no extra cost to you. We are not the vendor. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  </section>
+
+  <section class="art-sec" id="before-you-order">
+    <h2>Before you order</h2>
+    <ul>
+      <li>Read <PageLink to="safety" text="the safety information" />, and ask a clinician first if you are unwell, pregnant, breastfeeding, immunocompromised or take medicine.</li>
+      <li>Remember the evidence: see <PageLink to="benefits" text="what the product may and may not do" /> and our <PageLink to="review" text="full review" />.</li>
+      <li>Take a screenshot of the price and shipping total at checkout.</li>
+      <li>Save the order confirmation and tracking email, and note the delivery date, because the {product.guaranteeDays} days start then.</li>
+      <li>When the bottle arrives, compare the label with the <PageLink to="what" text="fact ledger" /> and tell us if it differs.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nccih']} />
+  </section>
+</ArticleLayout>

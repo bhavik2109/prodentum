@@ -6,6 +6,7 @@ import FeatureArt from '../components/FeatureArt.astro';
 import Thumb from '../components/Thumb.astro';
 import AuthorPanel from '../components/AuthorPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
+import StickyCta from '../components/StickyCta.astro';
 import { site } from '../data/site';
 import { guides } from '../data/guides';
 import { rt } from '../lib/rt';
@@ -73,6 +74,7 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
       <div class="grid grid-3">{relatedGuides.map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
     </div></section>
   )}
+  <StickyCta />
   <script is:inline>
   (function(){
     var bar=document.querySelector('.progress span'),art=document.querySelector('.art-main');

@@ -133,3 +133,5 @@ main.bleed{padding:0}
 .cta-final a:not(.btn){color:#d4ebe5}
 
 .prose-narrow{max-width:var(--reading);margin-inline:auto}
+
+.hero-facts{margin:0 0 1.1rem;font-size:.92rem;color:var(--ink)}.hero-facts span{color:var(--muted)}

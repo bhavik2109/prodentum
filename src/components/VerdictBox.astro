@@ -1,0 +1,43 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+import PageLink from './PageLink.astro';
+import { product, checkedOnLabel } from '../data/product';
+const { placement = 'verdict' } = Astro.props as { placement?: string };
+const low = Math.min(...product.prices.packs.map((p) => p.perBottle));
+const high = Math.max(...product.prices.packs.map((p) => p.perBottle));
+---
+<section class="verdict" aria-labelledby={`vb-h-${placement}`}>
+  <h2 id={`vb-h-${placement}`}>Our verdict in 30 seconds</h2>
+  <div class="verdict-grid">
+    <div>
+      <h3>What we know</h3>
+      <ul>
+        <li>A once-a-day chewable probiotic with three named strains, plus inulin, malic acid, tricalcium phosphate and peppermint (seller description).</li>
+        <li>${low} to ${high} per bottle depending on pack size, free US shipping, and a {product.guaranteeDays}-day refund if you post all bottles back (vendor's page, {checkedOnLabel}).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What nobody has shown</h3>
+      <ul>
+        <li>No trial of ProDentim itself, so no proven effect on gums, breath or teeth.</li>
+        <li>Per-strain amounts and a bottle label we could check.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>It may suit you if</h3>
+      <ul>
+        <li>You want a daily oral probiotic <em>in addition to</em> brushing, flossing and dental visits.</li>
+        <li>You accept uncertain evidence and are comfortable paying return postage if you ask for a refund.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ask a professional first if</h3>
+      <ul>
+        <li>You are seriously ill, immunocompromised, pregnant, breastfeeding or take medicine.</li>
+        <li>You have bleeding gums, tooth pain or lasting bad breath. See a dentist rather than a supplement.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="verdict-actions"><AffiliateButton text="Check current ProDentim packages" placement={placement} /> <a class="btn alt" href="/prodentim-price/">See price and refund details</a></p>
+  <p class="cta-note">The first button is an affiliate link that opens the vendor's sales page in a new tab. We may earn a commission at no extra cost to you. We are not the vendor. See the <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+</section>

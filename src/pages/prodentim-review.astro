@@ -4,6 +4,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
 import QuickFacts from '../components/QuickFacts.astro';
+import VerdictBox from '../components/VerdictBox.astro';
 import StudyCard from '../components/StudyCard.astro';
 import { product, checkedOnLabel } from '../data/product';
 
@@ -17,6 +18,7 @@ const toc = [
   { id: 'evidence', label: 'What the evidence shows' },
   { id: 'benefits', label: 'Benefits and limitations' },
   { id: 'safety', label: 'Safety and precautions' },
+  { id: 'customer-feedback', label: 'What customers report elsewhere' },
   { id: 'pricing', label: 'Pricing and packages' },
   { id: 'shipping', label: 'Shipping and guarantee' },
   { id: 'assessment', label: 'Our independent assessment' },
@@ -39,6 +41,7 @@ const toc = [
   <section class="art-sec" id="summary">
     <h2>Summary</h2>
     <p>ProDentim is a chewable probiotic supplement marketed for gum and tooth health. <strong>No clinical trial of ProDentim itself exists in PubMed or ClinicalTrials.gov.</strong> Research on some of its individual ingredients is real but limited, uses other products, and mostly looks at probiotics used alongside professional dental treatment. We have not tested the product ourselves.</p>
+    <VerdictBox placement="review-verdict" />
     <QuickFacts />
   </section>
 
@@ -156,9 +159,15 @@ const toc = [
     <p>The NIH says probiotics have a long history of apparent safety in healthy people, but risk is higher for those with severe illness or weakened immune systems, and serious infections have been reported in premature infants.<sup><a href="#r-nccih">5</a></sup> Ask a doctor or pharmacist first if you are immunocompromised, pregnant, nursing or taking medication. Stop and seek advice if you have a reaction. More is on the <PageLink to="safety" text="side effects and safety" /> page.</p>
   </section>
 
+  <section class="art-sec" id="customer-feedback">
+    <h2>What customers report elsewhere</h2>
+    <p>The vendor's sales page shows testimonials and says its customers rate it "based on 95,000 reviews" <span class="tag">Seller claim</span>. We cannot verify those figures and do not reproduce the testimonials. Independent review sites give a different picture. In search results we saw on {checkedOnLabel}, Trustpilot's page for prodentim.com showed a rating of about 2 out of 5 from roughly 100 reviews, with many one-star reviews. The most common complaints concerned no noticeable results, difficulty getting refunds, and unanswered customer-service messages. A minority of reviewers reported benefits.</p>
+    <p>We could not open Trustpilot directly to confirm the current figures, ratings differ between its country pages, and we cannot verify any individual report. Read recent reviews yourself on <a href="https://www.trustpilot.com/review/prodentim.com" rel="noopener noreferrer nofollow" target="_blank">Trustpilot<span class="sr-only"> (opens in a new tab)</span></a>, and keep your order and delivery records, because the refund window runs from delivery. Our <PageLink to="price" text="price and refund page" /> explains the conditions.</p>
+  </section>
+
   <section class="art-sec" id="pricing">
     <h2>Pricing and packages</h2>
-    <p>We are not listing prices because the vendor's page did not display readable figures when we checked on {checkedOnLabel}, and third-party listings disagree. The vendor offers multi-bottle packages with bonus items. Check the current packages and total cost at checkout. See <PageLink to="price" text="ProDentim price and packages" />.</p>
+    <p>On {checkedOnLabel} the vendor's page showed $69 per bottle for one bottle, $59 each for three and $49 each for six, with free US shipping and two bonuses on the larger packs. That is $69, $177 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
   </section>
 
   <section class="art-sec" id="shipping">
@@ -168,12 +177,12 @@ const toc = [
         <tr><th scope="row">US shipping</th><td>{product.shipping.us}</td></tr>
         <tr><th scope="row">Other regions</th><td>{product.shipping.intl}</td></tr>
         <tr><th scope="row">Guarantee</th><td>{product.guaranteeDays} days from delivery. Email support, return all bottles and the packing slip; refund is processed 5 to 10 days after the vendor receives them. You pay return shipping.</td></tr>
-        <tr><th scope="row">Unclear</th><td>The vendor's pages disagree on whether opened bottles qualify, and on whether shipping is refunded. Ask the vendor before buying.</td></tr>
+        <tr><th scope="row">Unclear</th><td>The sales page FAQ says to return what you have not used, while the refund policy page says to return all bottles, opened or not. Confirm with the vendor before buying.</td></tr>
       </tbody>
     </table></div>
     <p class="meta">Source: the vendor's shipping and refund pages, read {checkedOnLabel}. Terms can change.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="review-pricing" /></p>
-    <p class="cta-note">Affiliate link to the vendor's sales page.</p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you.</p>
   </section>
 
   <section class="art-sec" id="assessment">

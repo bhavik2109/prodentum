@@ -3,13 +3,14 @@ import { site } from '../data/site';
 import { pages } from '../data/pages';
 
 const path = Astro.url.pathname;
-const guides = ['/oral-probiotics/', '/oral-microbiome/', '/lactobacillus-reuteri-oral-health/'];
+const guides = ['/oral-probiotics/', '/oral-microbiome/', '/lactobacillus-reuteri-oral-health/', '/bifidobacterium-lactis-bl-04/'];
 const items = [
   { label: 'Home', href: pages.home.path, active: path === '/' },
   { label: 'ProDentim Review', href: pages.review.path, active: path === pages.review.path },
   { label: 'Ingredients', href: pages.ingredients.path, active: path === pages.ingredients.path },
   { label: 'Benefits', href: pages.benefits.path, active: path === pages.benefits.path },
   { label: 'Safety', href: pages.safety.path, active: path === pages.safety.path },
+  { label: 'Price', href: pages.price.path, active: path === pages.price.path },
   { label: 'Oral Health Guides', href: pages.oralProbiotics.path, active: guides.includes(path) },
 ];
 ---

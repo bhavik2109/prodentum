@@ -1,0 +1,28 @@
+---
+import { affiliateUrl, affiliateRel } from '../data/affiliate';
+import { product, checkedOnLabel } from '../data/product';
+const low = Math.min(...product.prices.packs.map((p) => p.perBottle));
+---
+<div class="sticky-cta" id="sticky-cta" role="region" aria-label="Product link" hidden>
+  <p class="sc-text"><strong>ProDentim from ${low} per bottle</strong> <span>(vendor's page, {checkedOnLabel}). Affiliate link, opens the vendor's page.</span></p>
+  <a class="btn sc-btn" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="sticky">Check current packages<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+  <button type="button" class="sc-close" aria-label="Dismiss this bar">&times;</button>
+</div>
+<script is:inline>
+(function(){
+  var bar=document.getElementById('sticky-cta');if(!bar)return;
+  var dismissed=false;try{dismissed=sessionStorage.getItem('sc-off')==='1'}catch(e){}
+  if(dismissed)return;
+  var shown=false;
+  function check(){
+    if(dismissed)return;
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?window.scrollY/h:0;
+    var nearEnd=p>0.92;
+    var on=p>0.25&&!nearEnd;
+    if(on!==shown){shown=on;bar.hidden=!on;document.body.classList.toggle('has-sticky',on)}
+  }
+  var t=false;window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;check()})}},{passive:true});
+  bar.querySelector('.sc-close').addEventListener('click',function(){dismissed=true;bar.hidden=true;document.body.classList.remove('has-sticky');try{sessionStorage.setItem('sc-off','1')}catch(e){}});
+})();
+</script>

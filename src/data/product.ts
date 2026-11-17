@@ -14,8 +14,16 @@ export const product = {
     us: 'Free, 5 to 7 working days (seller page)',
     intl: 'Canada, UK, Ireland, Australia and New Zealand: $15.95, 10 to 15 working days (seller page)',
   },
-  // null = not verified. Never type a price here from a third-party site.
-  prices: null as null | Record<string, string>,
+  // Per-bottle prices as shown in the price graphics on the vendor's own sales page (read 2026-11-17).
+  // Totals and savings are our arithmetic. Never type a price here from a third-party site.
+  prices: {
+    checkedOn: '2026-11-17',
+    packs: [
+      { bottles: 1, perBottle: 69 },
+      { bottles: 3, perBottle: 59 },
+      { bottles: 6, perBottle: 49 },
+    ],
+  },
   retailer: 'ClickBank (Click Sales, Inc.)',
 };
 
