@@ -10,3 +10,20 @@ Drop the vendor's images here (bottle renders, pack shots, seals, ebook covers).
 
 | file | source page or url | date added |
 |---|---|---|
+| product-hero.webp | vendor offer page, image "introducting_prodentim.png" | 2026-11-18 |
+| strain-paracasei.webp | vendor offer page, image "pro_b1.png" | 2026-11-18 |
+| strain-bl04.webp | vendor offer page, image "pro_b2.png" | 2026-11-18 |
+| strain-reuteri.webp | vendor offer page, image "pro_b3.png" | 2026-11-18 |
+| blend.webp | vendor offer page, image "blend.png" | 2026-11-18 |
+| pack-2-bottles.webp | vendor offer page, image "prod_2_bottle.png" | 2026-11-18 |
+| pack-3-bottles.webp | vendor offer page, image "prodentim3-bottle.png" | 2026-11-18 |
+| pack-6-bottles.webp | vendor offer page, image "fe_6_bottle.png" | 2026-11-18 |
+| guarantee-60-days.webp | vendor offer page, image "guarantee_badge.png" | 2026-11-18 |
+| free-shipping.webp | vendor offer page, image "free-shipping.png" | 2026-11-18 |
+| seller-badges.webp | vendor offer page, image "certifications.png" | 2026-11-18 |
+| payment-cards.webp | vendor offer page, image "credit-cards.png" | 2026-11-18 |
+| bonus-1-bad-breath-gone.webp | vendor offer page, image "bonus1.png" | 2026-11-18 |
+| bonus-2-hollywood-white-teeth.webp | vendor offer page, image "bonus2.png" | 2026-11-18 |
+| bonus-3-at-home-oral-reset.webp | vendor offer page, image "bonus3.png" | 2026-11-18 |
+
+Not used on purpose: testimonial photos and star ratings, the "doctor" photo, the news and reference logo wall, review collage images. They would present unverifiable proof or endorsements as ours.

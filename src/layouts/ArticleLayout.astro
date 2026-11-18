@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Disclosure from '../components/Disclosure.astro';
 import FeatureArt from '../components/FeatureArt.astro';
 import Thumb from '../components/Thumb.astro';
-import HeroArt from '../components/HeroArt.astro';
+import HeroProduct from '../components/HeroProduct.astro';
 import AuthorPanel from '../components/AuthorPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
@@ -54,7 +54,7 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
           </p>
           <slot name="hero" />
         </div>
-        {heroArt === 'jar' ? <HeroArt /> : art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art hero-card-art" />}
+        {heroArt === 'jar' ? <HeroProduct /> : art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art hero-card-art" />}
       </div>
     </div>
   </section>

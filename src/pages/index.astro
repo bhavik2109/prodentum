@@ -5,7 +5,7 @@ import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
-import HeroArt from '../components/HeroArt.astro';
+import HeroProduct from '../components/HeroProduct.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import PriceCards from '../components/PriceCards.astro';
 import StrainCards from '../components/StrainCards.astro';
@@ -52,7 +52,7 @@ const faq = [
         <li>Sources linked</li><li>Claims checked</li><li>Prices dated</li><li>Refund explained</li><li>Safety notes</li>
       </ul>
     </div>
-    <HeroArt />
+    <HeroProduct />
   </div></section>
 
   <div class="wrap disc-strip"><Disclosure /></div>
@@ -185,7 +185,7 @@ const faq = [
     <div class="sec-head"><p class="eyebrow">Price and packages</p><h2 id="price-h">Pricing, shipping and guarantee</h2><p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Prices can change, so confirm at checkout.</p></div>
     <PriceCards placement="home" />
     <div class="guar-card">
-      <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="60-day refund window, per the vendor" width="104" height="104"><circle cx="60" cy="60" r="56" fill="#123F42"/><circle cx="60" cy="60" r="48" fill="none" stroke="#E3C688" stroke-width="3"/><text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#fff">60</text><text x="60" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#E3C688">DAY REFUND</text><text x="60" y="90" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" fill="#c9ddd8">VENDOR TERMS</text></svg>
+      <img class="seal" src="/vendor/guarantee-60-days.webp" width="260" height="260" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:124px;height:124px" />
       <div>
         <h3>The refund window, in plain terms</h3>
         <p>{product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping. The vendor's refund page advises using the product for 3 months, which is longer than the window.</p>
@@ -202,6 +202,8 @@ const faq = [
     <div class="sec-head"><p class="eyebrow">Read more</p><h2 id="guides-h">Featured guides</h2><p>Sourced explainers on oral probiotics and the ingredients behind ProDentim.</p></div>
     <div class="grid grid-3">{guides.filter((g) => g.featured !== false).map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
   </div></section>
+
+  <section class="sec sec-white"><div class="wrap"><figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption><span class="tag">Seller claim</span> Badges as shown on the seller's page. We have not verified any of them.</figcaption></figure></div></section>
 
   <!-- FAQ -->
   <section class="sec sec-mint"><div class="wrap"><Faq items={faq} /></div></section>

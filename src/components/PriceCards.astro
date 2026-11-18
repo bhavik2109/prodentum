@@ -4,6 +4,11 @@ import { product } from '../data/product';
 const { placement = 'price-card' } = Astro.props as { placement?: string };
 const base = product.prices.packs[0].perBottle;
 const perDay = (n: number) => (n / product.tabletsPerBottle).toFixed(2);
+const packImg: Record<number, { src: string; w: number; h: number }> = {
+  2: { src: 'pack-2-bottles.webp', w: 372, h: 446 },
+  3: { src: 'pack-3-bottles.webp', w: 700, h: 667 },
+  6: { src: 'pack-6-bottles.webp', w: 800, h: 611 },
+};
 const rows = product.prices.packs.map((p) => {
   const total = p.bottles * p.perBottle;
   const save = p.bottles * base - total;
@@ -16,6 +21,7 @@ const rows = product.prices.packs.map((p) => {
       <p class="pcard-tag">Vendor label: {r.tag}</p>
       <h3 id={`${placement}-h-${i}`}>{r.label}</h3>
       <p class="pcard-supply">{r.bottles} bottles · {r.supplyDays}-day supply</p>
+      {packImg[r.bottles] && <img class="pcard-img" src={`/vendor/${packImg[r.bottles].src}`} width={packImg[r.bottles].w} height={packImg[r.bottles].h} alt={`${r.bottles} bottles of ProDentim, product image from the vendor`} loading="lazy" decoding="async" />}
       <p class="pcard-price"><span class="amt">${r.perBottle}</span><span class="per"> per bottle</span></p>
       <dl class="pcard-facts">
         <div><dt>Total</dt><dd>${r.total}</dd></div>
@@ -30,3 +36,4 @@ const rows = product.prices.packs.map((p) => {
   ))}
 </div>
 <p class="meta">*Per day assumes 30 tablets per bottle and one a day.</p>
+<p class="pay"><img class="pay-img" src="/vendor/payment-cards.webp" width="400" height="52" alt="Payment cards shown on the vendor page: Visa, PayPal, Mastercard, Discover and American Express" loading="lazy" decoding="async" /> <span>Payment methods as shown on the vendor's page.</span></p>
