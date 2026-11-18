@@ -9,6 +9,8 @@ export const product = {
   strains: ['Lactobacillus paracasei', 'Lactobacillus reuteri', 'Bifidobacterium lactis BL-04'],
   strainTotal: '3.5 billion (seller figure; not yet confirmed against a bottle label)',
   otherIngredients: ['Inulin', 'Malic acid', 'Tricalcium phosphate', 'Peppermint'],
+  // Front-of-pack image supplied by the site owner on 2026-11-18 (marketing render, not a photo of a physical bottle).
+  tabletsPerBottle: 30,
   guaranteeDays: 60,
   shipping: {
     us: 'Free, 5 to 7 working days (seller page)',
