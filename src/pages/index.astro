@@ -17,25 +17,25 @@ import { pages } from '../data/pages';
 
 const faq = [
   { q: 'Is there clinical proof that ProDentim works?', a: 'We found no clinical trial of ProDentim itself on PubMed or ClinicalTrials.gov (searched 17 November 2026). Some individual probiotic strains have been studied for oral health, but in other products and usually alongside professional dental treatment.' },
-  { q: 'Is this the official ProDentim website?', a: 'No. This is an independent information site. We earn a commission if you buy through our links, which is why we disclose it on every page.' },
+  { q: 'Is this the official ProDentim website?', a: 'No. This is an information site, not the vendor. We earn a commission if you buy through our links, which is why we disclose it on every page.' },
   { q: 'Who should talk to a clinician first?', a: 'Anyone with a weakened immune system or serious illness, and anyone who is pregnant, nursing or taking medication. Authoritative guidance on probiotic safety is in the references below.' },
 ];
 ---
 <Base
-  title="ProDentim: Independent Ingredient and Evidence Overview"
-  description="An independent look at ProDentim: what is in it, what research does and does not show, safety notes and how the guarantee works. Not the vendor's site."
+  title="ProDentim: Ingredient and Evidence Overview"
+  description="A look at ProDentim: what is in it, what research does and does not show, safety notes and how the guarantee works. Not the vendor's site."
   path="/"
   type="article"
   datePublished="2026-11-17"
   dateModified="2026-11-17"
-  schemaHeadline="ProDentim: an independent review of ingredients, evidence and safety"
+  schemaHeadline="ProDentim: a review of ingredients, evidence and safety"
   bleed
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="h1"><div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Dental wellness &amp; oral health</p>
-      <h1 id="h1">ProDentim: an independent look at the ingredients, evidence and safety</h1>
+      <h1 id="h1">ProDentim: a look at the ingredients, evidence and safety</h1>
       <p class="hero-sub">Understanding ProDentim and the science of oral probiotics</p>
       <p class="lead">Explore ProDentim's ingredients, the research behind oral probiotics, product information and important considerations before making a decision.</p>
       <div class="hero-actions">
@@ -44,7 +44,7 @@ const faq = [
       </div>
       <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free US shipping <span>(vendor's page, {checkedOnLabel}) <a href={pages.price.path}>Price and refund details</a></span></p>
       <ul class="trust" aria-label="Our approach">
-        <li>Independent research</li><li>Evidence-focused information</li><li>Transparent affiliate disclosure</li>
+        <li>Research-based</li><li>Evidence-focused information</li><li>Transparent affiliate disclosure</li>
       </ul>
     </div>
     <HeroArt />
@@ -90,7 +90,7 @@ const faq = [
 
   <!-- Ingredients -->
   <section class="sec sec-white" aria-labelledby="ing-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Ingredient breakdown</p><h2 id="ing-h">Ingredients and what research shows</h2><p>The seller lists three probiotic strains and four other ingredients. Here is what independent research says about each. The list comes from the seller's sales page, and we have not confirmed it against a bottle label.</p></div>
+    <div class="sec-head"><p class="eyebrow">Ingredient breakdown</p><h2 id="ing-h">Ingredients and what research shows</h2><p>The seller lists three probiotic strains and four other ingredients. Here is what published research says about each. The list comes from the seller's sales page, and we have not confirmed it against a bottle label.</p></div>
     <div class="ing-grid">
       {ingredients.map((i) => <IngredientCard item={i} />)}
       <div class="ing-note">
@@ -192,7 +192,7 @@ const faq = [
     <h2 id="cta-h">Want to see the current ProDentim product details?</h2>
     <p>Review the current product details, packages and purchasing information on the vendor's sales page.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="conclusion" /></p>
-    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. This is an independent site, not the vendor. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. This site is not the vendor. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
   </div></section>
 
   <section class="sec sec-cream"><div class="wrap prose-narrow">

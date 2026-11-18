@@ -1,5 +1,5 @@
 // Product facts with provenance. class: A seller claim, B label-confirmed,
-// C independent research, D cannot verify. Update only from an authoritative source.
+// C published research, D cannot verify. Update only from an authoritative source.
 export const checkedOn = '2026-11-17';
 export const checkedOnLabel = '17 November 2026';
 

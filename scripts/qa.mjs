@@ -75,7 +75,7 @@ for (const f of htmlFiles) {
   // fragment links within same page checked after all ids known
   for (const m of h.matchAll(/href="#([^"]+)"/g)) if (m[1] !== 'content' && !idsByUrl[url].has(m[1])) fail(url, `missing in-page anchor #${m[1]}`);
   // affiliate disclosure near any page with an affiliate link
-  if (h.includes('data-affiliate="true"') && !/not the vendor|not the ProDentim vendor/i.test(text)) fail(url, 'affiliate link without independence disclosure');
+  if (h.includes('data-affiliate="true"') && !/not the vendor|not the ProDentim vendor/i.test(text)) fail(url, 'affiliate link without non-vendor disclosure');
 }
 
 // robots / sitemap

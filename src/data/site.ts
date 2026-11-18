@@ -1,7 +1,7 @@
 // Single source of truth for site identity. Edit here, nowhere else.
 export const site = {
   name: 'ProDentim Review',
-  tagline: 'Independent ProDentim research',
+  tagline: 'ProDentim research',
   url: 'https://prodentum.com',
   // Honest editorial identity: no invented people or credentials.
   editorName: 'ProDentim Review Editorial Team',
