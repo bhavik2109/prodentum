@@ -8,6 +8,8 @@ import HeroArt from '../components/HeroArt.astro';
 import AuthorPanel from '../components/AuthorPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import { pages } from '../data/pages';
 import { site } from '../data/site';
 import { guides } from '../data/guides';
 import { rt } from '../lib/rt';
@@ -28,9 +30,10 @@ interface Props {
   related?: PageKey[];
   art?: 'evidence' | 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits';
   heroArt?: 'jar';
+  closing?: boolean;
   sourcesLabel?: string;
 }
-const { title, description, path, h1, category, datePublished, dateModified, schemaHeadline, crumbs, toc = [], jump, related = [], art = 'evidence', heroArt } = Astro.props;
+const { title, description, path, h1, category, datePublished, dateModified, schemaHeadline, crumbs, toc = [], jump, related = [], art = 'evidence', heroArt, closing = true } = Astro.props;
 const pills = (jump ?? toc).filter((t) => t.id !== 'refs-h');
 const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter(Boolean) as typeof guides;
@@ -60,6 +63,14 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
   )}
   <div class="wrap disc-strip"><Disclosure /></div>
   <div class="art-body art-bands"><slot /></div>
+  {closing && (
+    <section class="sec cta-final art-closing" aria-labelledby="closing-h"><div class="wrap">
+      <h2 id="closing-h">Ready to see the current offer?</h2>
+      <p>Read the price and refund terms first, then check the vendor's page for the current packages.</p>
+      <p><AffiliateButton text="Check current packages" placement="closing" /></p>
+      <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. This site is not the vendor. <a href={pages.price.path}>Price and refund terms</a> · <a href={pages.disclosure.path}>Affiliate disclosure</a></p>
+    </div></section>
+  )}
   <div class="wrap rv-author"><AuthorPanel /></div>
   {relatedGuides.length > 0 && (
     <section class="sec sec-mint related" aria-labelledby="related-h"><div class="wrap">

@@ -179,3 +179,15 @@ main.bleed{padding:0}
 .faq summary{padding:1rem 1.1rem;font-size:1.05rem}
 .faq summary:hover{background:#e4e4e4;border-radius:11px}
 .faq details p{padding:0 1.1rem 1.1rem}
+
+/* ---------- remaining pages ---------- */
+.art-closing{margin:0}
+.claim-badges{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0;margin:1.25rem 0 1.5rem}
+.claim-badges li{display:flex;flex-direction:column;align-items:center;gap:.4rem;width:6.4rem;text-align:center}
+.cb-circle{display:flex;align-items:center;justify-content:center;width:5.8rem;height:5.8rem;padding:.55rem;border-radius:50%;border:2px dashed var(--teal);background:#fff;color:var(--teal-900);font-size:.64rem;font-weight:700;letter-spacing:.04em;line-height:1.25;text-transform:uppercase}
+.nf-links{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.nf-links a{display:block;padding:.85rem 1.1rem;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);font-weight:600;text-decoration:none;color:var(--teal-900)}
+.nf-links a:hover{background:var(--mint)}
+.contact-card{margin:1.25rem 0;padding:1.5rem;background:var(--mint);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--r)}
+.contact-card p{margin:0}.cc-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.cc-mail{font:400 1.5rem var(--font-head);margin-top:.3rem}

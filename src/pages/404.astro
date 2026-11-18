@@ -1,6 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pages } from '../data/pages';
 ---
-<Base title="Page Not Found | ProDentim Review" description="The page you requested does not exist on ProDentim Review. Return to the homepage for our ProDentim research." path="/404/">
-  <div class="prose"><h1>Page not found</h1><p>That page does not exist. Try the <a href="/">homepage</a>.</p></div>
+<Base title="Page Not Found | ProDentim Review" description="The page you requested does not exist on ProDentim Review. Return to the homepage for our ProDentim research." path="/404/" bleed>
+  <section class="hero hero-dark hero-compact rv-hero" aria-labelledby="h1">
+    <div class="wrap">
+      <h1 id="h1">Page not found</h1>
+      <p class="hero-verdict">That page does not exist, or it has moved. These pages may help:</p>
+    </div>
+  </section>
+  <section class="sec sec-white"><div class="wrap prose-narrow">
+    <ul class="nf-links">
+      <li><a href="/">Home</a></li>
+      <li><a href={pages.review.path}>ProDentim review</a></li>
+      <li><a href={pages.ingredients.path}>ProDentim ingredients</a></li>
+      <li><a href={pages.price.path}>Price and packages</a></li>
+      <li><a href={pages.safety.path}>Side effects and safety</a></li>
+      <li><a href={pages.faq.path}>ProDentim FAQ</a></li>
+    </ul>
+  </div></section>
 </Base>
