@@ -85,3 +85,4 @@
 .sc-close:hover{color:#fff;background:rgba(255,255,255,.12)}
 body.has-sticky{padding-bottom:4.5rem}
 @media(min-width:62rem){.sticky-cta{left:auto;right:1.25rem;bottom:1.25rem;width:max-content;max-width:min(52rem,calc(100vw - 2.5rem));padding:.75rem 1rem .75rem 1.25rem;border-radius:var(--r);box-shadow:var(--shadow)}.sc-text{flex:1 1 auto}.sc-text strong{display:inline;margin-right:.35rem}body.has-sticky{padding-bottom:0}}
+.sc-tag{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.7rem;font-weight:600;color:#d4e6e1;vertical-align:middle}
