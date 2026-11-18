@@ -11,7 +11,7 @@ import IngredientCard from '../components/IngredientCard.astro';
 import GuideCard from '../components/GuideCard.astro';
 import VerdictBox from '../components/VerdictBox.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { product, checkedOnLabel } from '../data/product';
+import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 import { affiliateUrl, affiliateRel } from '../data/affiliate';
 import { ingredients } from '../data/ingredients';
 import { guides } from '../data/guides';
@@ -46,7 +46,7 @@ const faq = [
         <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="home-hero">Check the price at the vendor's site<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
       </div>
       <p class="hero-verdict"><strong>Short answer:</strong> no clinical trial of ProDentim itself exists. Research on some of its individual strains is mixed, and the seller's claims go further than that research. <a href={pages.review.path}>Read the full verdict</a></p>
-      <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free US shipping <span>(vendor's page, {checkedOnLabel}) <a href={pages.price.path}>Price and refund details</a></span></p>
+      <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free shipping on 3- and 6-bottle packs <span>(vendor's page, {pricesCheckedLabel}) <a href={pages.price.path}>Price and refund details</a></span></p>
       <ul class="trust" aria-label="Our approach">
         <li>Research-based</li><li>Evidence-focused information</li><li>Transparent affiliate disclosure</li>
       </ul>
@@ -163,7 +163,7 @@ const faq = [
       <div>
         <p class="eyebrow">Price and packages</p>
         <h2>Pricing, shipping and guarantee</h2>
-        <p>The vendor's sales page shows $69 per bottle for one bottle, $59 each for three and $49 each for six, as read on {checkedOnLabel}. Prices can change, so confirm at checkout. The vendor also states:</p>
+        <p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Prices can change, so confirm at checkout. The vendor also states:</p>
         <div class="grid">
           <div class="fact"><h3>Guarantee</h3><p>{product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping.</p></div>
           <div class="fact"><h3>US shipping</h3><p>{product.shipping.us}</p></div>

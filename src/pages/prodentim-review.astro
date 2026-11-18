@@ -6,7 +6,7 @@ import Refs from '../components/Refs.astro';
 import QuickFacts from '../components/QuickFacts.astro';
 import VerdictBox from '../components/VerdictBox.astro';
 import StudyCard from '../components/StudyCard.astro';
-import { product, checkedOnLabel } from '../data/product';
+import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 
 const toc = [
   { id: 'summary', label: 'Summary' },
@@ -179,7 +179,7 @@ const toc = [
 
   <section class="art-sec" id="pricing">
     <h2>Pricing and packages</h2>
-    <p>On {checkedOnLabel} the vendor's page showed $69 per bottle for one bottle, $59 each for three and $49 each for six, with free US shipping and two bonuses on the larger packs. That is $69, $177 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
+    <p>On {pricesCheckedLabel} the vendor's offer page showed $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, with free shipping on the 3- and 6-bottle packs and three ebooks on the largest. That is $158, $207 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
   </section>
 
   <section class="art-sec" id="shipping">

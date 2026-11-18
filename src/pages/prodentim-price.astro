@@ -3,9 +3,10 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
-import { product, checkedOnLabel } from '../data/product';
+import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 
 const base = product.prices.packs[0].perBottle;
+const perDay = (n) => (n / product.tabletsPerBottle).toFixed(2);
 const rows = product.prices.packs.map((p) => {
   const total = p.bottles * p.perBottle;
   const save = p.bottles * base - total;
@@ -15,10 +16,10 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
 ---
 <ArticleLayout
   title="ProDentim Price and Packages: Current Costs and Refund Terms"
-  description="ProDentim price per bottle for the 1, 3 and 6-bottle packs as shown on the vendor's page, plus shipping, bonuses, refund conditions and where to buy."
+  description="ProDentim price per bottle for the 2, 3 and 6-bottle packs on the vendor's offer page, plus shipping, bonuses, refund conditions and where to buy."
   path="/prodentim-price/"
   datePublished="2026-11-17"
-  dateModified="2026-11-17"
+  dateModified="2026-11-18"
   schemaHeadline="ProDentim price and packages: current costs and refund terms"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Price and packages', path: '/prodentim-price/' }]}
   h1="ProDentim price and packages: what it costs and what to check"
@@ -28,30 +29,32 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
   art="benefits"
 >
   <section class="art-sec">
-    <p><strong>Short answer:</strong> on {checkedOnLabel} the vendor's sales page showed <strong>$69 per bottle for one bottle, $59 each for three and $49 each for six</strong>, with free shipping to US addresses. That is $69, $177 and $294 in total by our arithmetic. We read these from the vendor's own page, not from third-party listings, and prices can change, so confirm the total at checkout before you pay.</p>
+    <p><strong>Short answer:</strong> on {pricesCheckedLabel} the vendor's offer page, which our button opens, showed <strong>$79 per bottle for 2 bottles, $69 each for 3 bottles and $49 each for 6 bottles</strong>. That is $158 (plus $9.99 shipping), $207 and $294 in total by our arithmetic. The 3- and 6-bottle packs show free shipping, and the 6-bottle pack adds three ebooks. We read these prices from the vendor's own page, not from third-party listings.</p>
     <div class="callout warn" role="note"><p><strong>Check before you buy:</strong> no trial of ProDentim itself exists, so the price buys an untested product with a refund policy, not a proven result. The refund conditions below matter as much as the price.</p></div>
   </section>
 
   <section class="art-sec" id="prices">
     <h2>Prices by package</h2>
     <div class="tbl"><table>
-      <thead><tr><th>Package</th><th>Per bottle</th><th>Total</th><th>Saving versus buying singles</th></tr></thead>
+      <thead><tr><th>Package</th><th>Supply (vendor)</th><th>Per bottle</th><th>Total</th><th>Shipping</th><th>Saving versus the 2-bottle pack</th></tr></thead>
       <tbody>
-        {rows.map((r) => <tr><td>{r.bottles} {r.bottles === 1 ? 'bottle' : 'bottles'}</td><td>${r.perBottle}</td><td>${r.total}</td><td>{r.save === 0 ? '-' : `$${r.save} (${r.pct}% off per bottle)`}</td></tr>)}
+        {rows.map((r) => <tr><td>{r.label} <span class="meta">({r.tag}{r.label === `${r.bottles} bottles` ? '' : `; ${r.bottles} bottles`})</span></td><td>{r.supplyDays} days</td><td>${r.perBottle}</td><td>${r.total}</td><td>{r.shipping}</td><td>{r.save === 0 ? '-' : `$${r.save} (${r.pct}% off per bottle)`}</td></tr>)}
       </tbody>
     </table></div>
-    <p class="meta">Per-bottle prices: the vendor's sales page, read {checkedOnLabel}. Totals and savings: our arithmetic. Shipping: the sales page marks all three packs "free shipping", and the vendor's shipping policy lists US delivery as free in 5 to 7 working days. Canada, the UK, Ireland, Australia and New Zealand are listed at $15.95 and 10 to 15 working days. Some third-party sites list a shipping fee on the single bottle, which does not match the vendor's page, so check the checkout total.</p>
-    <p>The pack image we were shown says "30 Soft Tablets" per bottle, and the vendor's price page shows a "60 day supply" for two bottles. At one tablet a day, that is about 30 days per bottle. By our arithmetic, $49 per bottle works out to about $1.63 a day, and $69 per bottle to about $2.30 a day. This assumes the 30-tablet count and once-a-day use, which we have not confirmed on a physical bottle.</p>
+    <p class="meta">Per-bottle prices, supply and shipping: the vendor's offer page, viewed {pricesCheckedLabel}. "2 + 1" means three bottles for the price shown, and "3 + 3" means six. Totals and savings: our arithmetic. The vendor also shows crossed-out "regular" totals and "you save" figures; we cannot verify the regular prices, so we do not repeat them.</p>
+    <p><strong>Shipping:</strong> the offer page shows $9.99 on the 2-bottle pack and free shipping on the other two, with an asterisk. The vendor's shipping policy lists US delivery as free in 5 to 7 working days, and Canada, the UK, Ireland, Australia and New Zealand at $15.95 in 10 to 15 working days. The two do not match for the 2-bottle pack, so check the shipping line at checkout.</p>
+    <p><strong>Cost per day:</strong> the pack image we were shown says "30 Soft Tablets" per bottle, and the vendor lists a "60 day supply" for two bottles. At one tablet a day, that is about 30 days per bottle. By our arithmetic, that is about ${perDay(79)} a day at $79 per bottle, ${perDay(69)} at $69 and ${perDay(49)} at $49. This assumes the 30-tablet count and once-a-day use, which we have not confirmed on a physical bottle.</p>
+    <p><strong>Offers differ between vendor pages.</strong> On 17 November 2026 the vendor's main sales page showed single bottles at $69, three at $59 each and six at $49 each. The offer page reached through our button on 18 November showed the pack sizes above. Only the $49 six-bottle price matched. Prices and pack sizes can change by page, region or date, so use the checkout total, not ours, as the final figure.</p>
   </section>
 
   <section class="art-sec" id="bonuses">
     <h2>Bonuses</h2>
-    <p>The vendor says the 3-bottle and 6-bottle packs come with two free bonuses, named on the page as "Bad Breath Gone. One Day Detox" and "Hollywood White Teeth at Home". It gives each a "RRP" of $109, which we cannot verify, and we have not reviewed their content. Treat them as extras, not as a reason to choose a larger pack.</p>
+    <p>The offer page says the 6-bottle pack comes with three free digital ebooks: "Bad Breath Gone. One Day Detox", "Hollywood White Teeth at Home" and "At-Home Oral Reset". It gives them "RRP" values of $55, $54 and $54, which we cannot verify, and we have not reviewed their content. Treat them as extras, not as a reason to choose a larger pack.</p>
   </section>
 
   <section class="art-sec" id="discounts">
     <h2>Discounts and coupon codes</h2>
-    <p>We did not find a verified discount code. The only saving on the vendor's page is the lower per-bottle price on larger packs, at most {rows[rows.length - 1].pct}% against the single-bottle price. Some third-party pages advertise "up to 75% off" or "save 83%". Those figures compare against a "regular price" that we could not find on the vendor's page, so we cannot confirm them, and they do not match the three prices above.</p>
+    <p>We did not find a verified discount code. The only saving on the offer page is the lower per-bottle price on larger packs, at most {rows[rows.length - 1].pct}% against the 2-bottle price. Some third-party pages advertise "up to 75% off" or "save 83%", and the offer page itself shows "you save $200 / $330 / $780". Those figures compare against a "regular price" that we could not verify. The "while stocks last" wording is the vendor's, and we could not confirm any stock limit.</p>
   </section>
 
   <section class="art-sec" id="which-pack">
@@ -62,7 +65,7 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
       <li>The refund policy page advises using the product for at least 3 months before judging it, which is longer than the window.</li>
       <li>A refund requires you to send back all bottles and pay the return postage yourself.</li>
     </ul>
-    <p>That means a larger pack costs less per bottle but puts more money at risk before you can reasonably judge the product, and it means more bottles to post back if you want a refund. A single bottle limits the risk and may not be enough time to form a view. If you are unsure, ask your dentist first and decide on the smallest pack you are comfortable with. We do not recommend a pack size, because we cannot show that the product works.</p>
+    <p>The smallest pack on this page is 2 bottles, a 60-day supply at one tablet a day, so the whole refund window is spent on a single pack. A larger pack costs less per bottle but puts more money at risk before you can reasonably judge the product, and it means more bottles to post back if you want a refund. The vendor says 97% of customers choose 6 bottles; we cannot verify that figure and it should not decide the matter. If you are unsure, ask your dentist first and decide on the smallest pack that suits you.</p>
   </section>
 
   <section class="art-sec" id="refund">
@@ -80,8 +83,8 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
 
   <section class="art-sec" id="where-to-buy">
     <h2>Where to buy</h2>
-    <p>The only seller we can verify is the vendor's own sales page, which is where the button below leads. Buying elsewhere means we cannot tell you whether the product matches the label or whether the guarantee applies. NIH notes that some probiotic products have been found to contain microorganisms other than those on the label,<sup><a href="#r-nccih">1</a></sup> and we found no authoritative confirmation of where else the vendor authorises sales. If a listing is priced well below the vendor's $49 lowest per-bottle price, ask why before buying.</p>
-    <p>Look-alike sites with "official" in their titles are common, and some use domain names that differ from the vendor's by a single letter. The vendor's sales page that our button opens is hosted at prodentim.com, and its refund page names ClickBank as the order-support channel. Check the address bar before you enter payment details.</p>
+    <p>The only seller we can verify is the vendor's own offer page, which is where the button below leads. Buying elsewhere means we cannot tell you whether the product matches the label or whether the guarantee applies. NIH notes that some probiotic products have been found to contain microorganisms other than those on the label,<sup><a href="#r-nccih">1</a></sup> and we found no authoritative confirmation of where else the vendor authorises sales. If a listing is priced well below the vendor's $49 lowest per-bottle price on the offer page, ask why before buying.</p>
+    <p>Look-alike sites with "official" in their titles are common, and some use domain names that differ from the vendor's by a single letter. When we followed our button on 18 November 2026, it opened a page on prodentim101.com. The vendor's refund page names ClickBank as the order-support channel. We have no connection to that page, and its address can change. Check the address bar before you enter payment details.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="price" /></p>
     <p class="cta-note">Affiliate link to the vendor's sales page, which opens in a new tab. We may earn a commission at no extra cost to you. We are not the vendor. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
   </section>

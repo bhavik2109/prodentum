@@ -2,6 +2,8 @@
 // C published research, D cannot verify. Update only from an authoritative source.
 export const checkedOn = '2026-11-17';
 export const checkedOnLabel = '17 November 2026';
+// Prices were last checked on the offer page reached through the affiliate link.
+export const pricesCheckedLabel = '18 November 2026';
 
 export const product = {
   name: 'ProDentim',
@@ -13,17 +15,19 @@ export const product = {
   tabletsPerBottle: 30,
   guaranteeDays: 60,
   shipping: {
-    us: 'Free, 5 to 7 working days (seller page)',
+    us: 'Free on the 3- and 6-bottle packs, $9.99 on the 2-bottle pack (offer page). The vendor shipping table lists US delivery as free, 5 to 7 working days.',
     intl: 'Canada, UK, Ireland, Australia and New Zealand: $15.95, 10 to 15 working days (seller page)',
   },
-  // Per-bottle prices as shown in the price graphics on the vendor's own sales page (read 2026-11-17).
-  // Totals and savings are our arithmetic. Never type a price here from a third-party site.
+  // Per-bottle prices as shown on the vendor's offer page reached through the affiliate link
+  // (prodentim101.com/text.php), viewed in a browser on 2026-11-18. Totals and savings are our
+  // arithmetic. Never type a price here from a third-party site. The vendor runs different offer
+  // pages: on 2026-11-17 its main sales page showed 1/3/6 bottles at $69/$59/$49.
   prices: {
-    checkedOn: '2026-11-17',
+    checkedOn: '2026-11-18',
     packs: [
-      { bottles: 1, perBottle: 69 },
-      { bottles: 3, perBottle: 59 },
-      { bottles: 6, perBottle: 49 },
+      { bottles: 2, label: '2 bottles', perBottle: 79, supplyDays: 60, shipping: '$9.99', tag: 'Basic' },
+      { bottles: 3, label: '2 + 1 bottles', perBottle: 69, supplyDays: 90, shipping: 'Free', tag: 'Most popular' },
+      { bottles: 6, label: '3 + 3 bottles', perBottle: 49, supplyDays: 180, shipping: 'Free', tag: 'Best value' },
     ],
   },
   retailer: 'ClickBank (Click Sales, Inc.)',

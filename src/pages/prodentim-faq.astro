@@ -3,7 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
-import { product, checkedOnLabel } from '../data/product';
+import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 const toc = [{"id": "use", "label": "Using ProDentim"}, {"id": "what", "label": "What it is and what is in it"}, {"id": "works", "label": "Does it work?"}, {"id": "safety", "label": "Safety"}, {"id": "buying", "label": "Buying, shipping and refunds"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
@@ -69,7 +69,7 @@ const toc = [{"id": "use", "label": "Using ProDentim"}, {"id": "what", "label": 
   <section class="art-sec">
     <h2 id="buying">Buying, shipping and refunds</h2>
     <h3>How much does it cost?</h3>
-    <p>The vendor's page shows $69 per bottle for one bottle, $59 each for three and $49 each for six, as read on {checkedOnLabel}. Totals, shipping and bonuses are on our <PageLink to="price" text="price and packages" /> page. Confirm the price at checkout.</p>
+    <p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Totals, shipping and bonuses are on our <PageLink to="price" text="price and packages" /> page. Confirm the price at checkout.</p>
     <h3>Where should I buy it?</h3>
     <p>From the vendor's own sales page. Resellers can sell product that does not match the label, and the vendor's guarantee may not cover them. Our button below is an affiliate link to that page.</p>
     <h3>How long does shipping take?</h3>
