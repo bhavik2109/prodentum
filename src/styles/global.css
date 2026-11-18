@@ -1,5 +1,9 @@
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource/dm-serif-display/latin-400.css';
+/* Fallback faces sized to match the web fonts, so the swap does not move the layout.
+   Values come from the font files' own metrics (average letter width, ascent, descent). */
+@font-face{font-family:'DM Serif Fallback';src:local('Georgia');size-adjust:101.26%;ascent-override:102.31%;descent-override:33.08%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.47%;ascent-override:90.14%;descent-override:22.44%;line-gap-override:0%}
 @import './components.css';
 @import './article.css';
 
@@ -12,8 +16,8 @@
   /* legacy aliases used by existing pages */
   --bg:var(--cream);--surface:var(--white);--teal-d:var(--teal-900);--sage:var(--mint);
   /* type */
-  --font-head:'DM Serif Display',Georgia,'Times New Roman',serif;
-  --font-body:'Inter Variable',Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-head:'DM Serif Display','DM Serif Fallback',Georgia,'Times New Roman',serif;
+  --font-body:'Inter Variable','Inter Fallback',Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --fs-body:1.0625rem;--fs-small:.9rem;
   --fs-h1:clamp(2rem,4.6vw + .6rem,3.25rem);--fs-h2:clamp(1.55rem,2.2vw + 1rem,2.15rem);--fs-h3:1.3rem;
   /* space + shape */
