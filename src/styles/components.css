@@ -135,6 +135,5 @@ main.bleed{padding:0}
 .prose-narrow{max-width:var(--reading);margin-inline:auto}
 
 .hero-facts{margin:0 0 1.1rem;font-size:.92rem;color:var(--ink)}.hero-facts span{color:var(--muted)}
-.hero-note{margin:0 0 1rem;padding:.6rem .85rem;border-left:3px solid var(--teal);background:rgba(255,255,255,.6);border-radius:0 8px 8px 0;font-size:.88rem;color:var(--ink);max-width:40rem}
 .hero-verdict{margin:0 0 .9rem;font-size:.98rem;max-width:40rem}.hero-verdict a{white-space:nowrap}
 .hero-seller{align-self:center;font-weight:600;font-size:.95rem;color:var(--teal-900);text-decoration:underline;text-underline-offset:3px}
