@@ -155,3 +155,27 @@ main.bleed{padding:0}
 @media(min-width:60rem){.hero-dark .hero-grid{grid-template-columns:.9fr 1.1fr}.hero-dark .hero-grid>:first-child{order:2}.hero-dark .hero-grid>.hero-art{order:1}}
 .hero-badges{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0;margin:1.4rem 0 0}
 .hero-badges li{width:5.1rem;height:5.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem;background:rgba(255,255,255,.08);border:2px solid rgba(227,198,136,.75);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.05em;line-height:1.25;text-transform:uppercase}
+
+/* ---------- home: vendor-style blocks ---------- */
+.presell-grid{display:grid;gap:2rem;align-items:center}
+@media(min-width:60rem){.presell-grid{grid-template-columns:.9fr 1.1fr;gap:3.5rem}}
+.presell-frame{border:5px solid var(--teal-900);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.presell-frame svg,.presell-frame img{display:block;width:100%;height:auto}
+.presell-kicker{margin:0 0 .5rem;font-weight:700;color:#a4402f;font-size:1.05rem}
+.presell h2{font-size:clamp(1.6rem,2.4vw + 1rem,2.4rem);margin:0 0 .8rem}
+.feat-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(1.5rem,3vw,2.5rem);max-width:60rem;margin:0 auto}
+.feat-panel h2{text-align:center;margin:0 0 1.5rem}
+.feat-grid{list-style:none;margin:0;padding:0;display:grid;gap:1rem 2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.feat-grid li{position:relative;padding-left:2.1rem;font-size:1.02rem}
+.feat-grid li::before{content:"";position:absolute;left:0;top:.2rem;width:1.3rem;height:1.3rem;background:#2f9e5b;transform:rotate(45deg) scale(.78);border-radius:3px}
+.feat-grid li::after{content:"";position:absolute;left:.42rem;top:.42rem;width:.5rem;height:.28rem;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+@media(max-width:44rem){.feat-grid{grid-template-columns:1fr}}
+.ing-note-wide{margin-top:1.25rem}
+.guar-card{display:flex;gap:1.5rem;align-items:center;margin:2rem auto 0;max-width:60rem;padding:clamp(1.25rem,3vw,2rem);background:var(--mint);border:1px solid var(--line);border-radius:var(--r-lg)}
+.guar-card h3{margin:0 0 .5rem}.guar-card p{margin:.4rem 0}.guar-card .seal{flex:none}
+@media(max-width:44rem){.guar-card{flex-direction:column;align-items:flex-start}}
+/* vendor-style FAQ rows */
+.faq details{background:#efefef;border:0;border-radius:11px;margin-bottom:.7rem}
+.faq summary{padding:1rem 1.1rem;font-size:1.05rem}
+.faq summary:hover{background:#e4e4e4;border-radius:11px}
+.faq details p{padding:0 1.1rem 1.1rem}

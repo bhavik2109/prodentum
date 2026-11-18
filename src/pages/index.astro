@@ -7,13 +7,14 @@ import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
 import HeroArt from '../components/HeroArt.astro';
 import ResearchCard from '../components/ResearchCard.astro';
-import IngredientCard from '../components/IngredientCard.astro';
+import PriceCards from '../components/PriceCards.astro';
+import StrainCards from '../components/StrainCards.astro';
+import FeatureArt from '../components/FeatureArt.astro';
 import GuideCard from '../components/GuideCard.astro';
 import VerdictBox from '../components/VerdictBox.astro';
 import StickyCta from '../components/StickyCta.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 import { affiliateUrl, affiliateRel } from '../data/affiliate';
-import { ingredients } from '../data/ingredients';
 import { guides } from '../data/guides';
 import { pages } from '../data/pages';
 
@@ -57,6 +58,17 @@ const faq = [
   <div class="wrap disc-strip"><Disclosure /></div>
   <div class="wrap"><VerdictBox placement="home-verdict" /></div>
 
+  <!-- Key finding (pre-sell style block) -->
+  <section class="sec sec-white presell"><div class="wrap presell-grid">
+    <div class="presell-frame"><FeatureArt /></div>
+    <div>
+      <p class="presell-kicker">Key finding · searched {checkedOnLabel}</p>
+      <h2>No clinical trial of ProDentim itself exists</h2>
+      <p><strong>We found none in PubMed or ClinicalTrials.gov</strong> (searched {checkedOnLabel}). The vendor's sales page cites a periodontitis trial as support, but that 2018 study tested a different Bifidobacterium strain (HN019), not BL-04.<sup><a href="#r-invernici2018">1</a></sup></p>
+      <p><a class="btn" href={pages.review.path}>See how we checked</a></p>
+    </div>
+  </div></section>
+
   <!-- What it is + product overview -->
   <section class="sec sec-white"><div class="wrap split">
     <div>
@@ -95,9 +107,8 @@ const faq = [
   <!-- Ingredients -->
   <section class="sec sec-white" aria-labelledby="ing-h"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">Ingredient breakdown</p><h2 id="ing-h">Ingredients and what research shows</h2><p>The seller lists three probiotic strains and four other ingredients. Here is what published research says about each. The list comes from the seller's sales page, and we have not confirmed it against a bottle label.</p></div>
-    <div class="ing-grid">
-      {ingredients.map((i) => <IngredientCard item={i} />)}
-      <div class="ing-note">
+    <StrainCards nums={[5, 6, 7]} />
+    <div class="ing-note ing-note-wide">
         <h3>Questions to ask the vendor before buying</h3>
         <ul>
           <li>Which exact strains of L. reuteri and L. paracasei are used, and at what dose?</li>
@@ -105,18 +116,28 @@ const faq = [
           <li>Can you provide the current Supplement Facts panel and the manufacturer's name?</li>
           <li>Is there any clinical study of the finished product?</li>
         </ul>
-      </div>
     </div>
     <p class="meta" style="margin-top:1.5rem">More detail on the <PageLink to="ingredients" text="ProDentim ingredients" /> page.</p>
+  </div></section>
+
+  <!-- What this site checks -->
+  <section class="sec sec-cream"><div class="wrap">
+    <div class="feat-panel">
+      <h2>How every page on this site is built</h2>
+      <ul class="feat-grid">
+        <li>Every product claim is labelled as a seller claim, label fact, research or unknown</li>
+        <li>Research is linked to its source</li>
+        <li>Prices carry the date we read them</li>
+        <li>Refund conditions are spelled out, including the awkward ones</li>
+        <li>No invented reviews, ratings or testimonials</li>
+        <li>Affiliate links are disclosed next to the button</li>
+      </ul>
+    </div>
   </div></section>
 
   <!-- Research -->
   <section class="sec sec-mint" aria-labelledby="sci-h"><div class="wrap">
     <div class="sec-head"><p class="eyebrow">Evidence</p><h2 id="sci-h">Scientific research and evidence</h2></div>
-    <div class="finding">
-      <p class="eyebrow">Key finding</p>
-      <p><strong>No clinical trial of ProDentim itself exists in PubMed or ClinicalTrials.gov</strong> (searched {checkedOnLabel}). The vendor's sales page cites a periodontitis trial as support, but that 2018 study tested a different Bifidobacterium strain (HN019), not BL-04.<sup><a href="#r-invernici2018">1</a></sup></p>
-    </div>
     <div class="grid grid-3">
       <div class="ev-card"><h3>Gum health</h3><p>A 2025 meta-analysis of 24 trials found lower plaque when probiotics were added to professional treatment in periodontitis, and lower bleeding mainly in shorter follow-up.<sup><a href="#r-benavides2025">2</a></sup></p><span class="lim">Limit: gingivitis results were not statistically significant, and these were other products.</span></div>
       <div class="ev-card"><h3>Bad breath</h3><p>A 2022 meta-analysis found probiotics may ease bad breath in the short term, four weeks or less.<sup><a href="#r-huang2022">3</a></sup></p><span class="lim">Limit: data were limited and varied.</span></div>
@@ -152,24 +173,25 @@ const faq = [
     <p style="margin-top:1.25rem">More on the <PageLink to="benefits" text="possible benefits and limits" />.</p>
   </div></section>
 
-  <!-- Safety + pricing -->
-  <section class="sec sec-cream"><div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Before you decide</p>
-        <h2>Safety information</h2>
+  <!-- Safety -->
+  <section class="sec sec-cream"><div class="wrap prose-narrow">
+    <p class="eyebrow">Before you decide</p>
+    <h2>Safety information</h2>
         <p>The US National Institutes of Health describes probiotics as having a long history of apparent safety in healthy people. Risk is higher for people with severe illness or weakened immune systems.<sup><a href="#r-nccih">4</a></sup> If you have a medical condition, take medication, or are pregnant or nursing, ask a doctor or pharmacist before starting any supplement. Details are on the <PageLink to="safety" text="ProDentim safety" /> page.</p>
-      </div>
+  </div></section>
+
+  <!-- Pricing, shipping and guarantee -->
+  <section class="sec sec-white" id="pricing" aria-labelledby="price-h"><div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Price and packages</p><h2 id="price-h">Pricing, shipping and guarantee</h2><p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Prices can change, so confirm at checkout.</p></div>
+    <PriceCards placement="home" />
+    <div class="guar-card">
+      <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="60-day refund window, per the vendor" width="104" height="104"><circle cx="60" cy="60" r="56" fill="#123F42"/><circle cx="60" cy="60" r="48" fill="none" stroke="#E3C688" stroke-width="3"/><text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#fff">60</text><text x="60" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#E3C688">DAY REFUND</text><text x="60" y="90" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" fill="#c9ddd8">VENDOR TERMS</text></svg>
       <div>
-        <p class="eyebrow">Price and packages</p>
-        <h2>Pricing, shipping and guarantee</h2>
-        <p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Prices can change, so confirm at checkout. The vendor also states:</p>
-        <div class="grid">
-          <div class="fact"><h3>Guarantee</h3><p>{product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping.</p></div>
-          <div class="fact"><h3>US shipping</h3><p>{product.shipping.us}</p></div>
-          <div class="fact"><h3>Other regions</h3><p>{product.shipping.intl}</p></div>
-        </div>
-        <p style="margin-top:1rem"><AffiliateButton text="Check current ProDentim packages" placement="pricing" /></p>
+        <h3>The refund window, in plain terms</h3>
+        <p>{product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping. The vendor's refund page advises using the product for 3 months, which is longer than the window.</p>
+        <p><strong>US shipping:</strong> {product.shipping.us}</p>
+        <p><strong>Other regions:</strong> {product.shipping.intl}</p>
+        <p><AffiliateButton text="Check current ProDentim packages" placement="pricing" /></p>
         <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. The vendor sets the price; check it at checkout.</p>
       </div>
     </div>
@@ -200,7 +222,7 @@ const faq = [
   </div></section>
 
   <section class="sec sec-cream"><div class="wrap prose-narrow">
-    <Refs ids={['invernici2018', 'benavides2025', 'huang2022', 'nccih']} />
+    <Refs ids={['invernici2018', 'benavides2025', 'huang2022', 'nccih', 'teughels2013', 'west2014', 'turner2022']} />
   </div></section>
   <StickyCta />
 </Base>
