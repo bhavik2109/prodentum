@@ -2,8 +2,8 @@
 footer.site{background:var(--teal-900);color:#dbe9e5;padding:3.5rem 0 2rem;font-size:.93rem}
 footer.site a{color:#d4ebe5;text-decoration:none}footer.site a:hover{color:#fff;text-decoration:underline}
 footer.site .brand{color:#fff;font-size:1.3rem}
-footer.site h2{font:600 .74rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin:0 0 1rem}
-footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:.5rem 0}
+footer.site h2{font:600 .8125rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin:0 0 1rem}
+footer.site ul{list-style:none;padding:0;margin:0}footer.site li{margin:0}footer.site li a{display:flex;align-items:center;min-height:44px}
 footer.site p{max-width:62rem}
 .foot-grid{display:grid;gap:2rem;grid-template-columns:1fr}
 .foot-brand p{margin:1rem 0 0;max-width:24rem;color:#c3d8d2}
@@ -70,7 +70,7 @@ main.bleed{padding:0}
 @media(min-width:64rem){.ing-grid{grid-template-columns:repeat(3,1fr)}}
 .ing-card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:var(--r);padding:1.35rem 1.4rem;display:flex;flex-direction:column}
 .sec-white .ing-card{background:var(--cream)}
-.ing-cat{font:600 .72rem/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .6rem}
+.ing-cat{font:600 .8125rem/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .6rem}
 .ing-card h3{margin:0 0 .5rem;font-size:1.25rem}
 .ing-card p{font-size:.95rem;margin:0 0 .75rem}
 .ing-card .ing-links{margin:auto 0 0;display:flex;gap:1.1rem;font-size:.9rem;font-weight:600}
@@ -106,7 +106,7 @@ main.bleed{padding:0}
 .guide-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);color:var(--ink)}
 .guide-card .thumb{display:block;width:100%;aspect-ratio:16/9;height:auto}
 .guide-body{padding:1.2rem 1.35rem 1.4rem;display:flex;flex-direction:column;flex:1}
-.guide-meta{display:flex;gap:.45rem;font-size:.76rem;color:var(--muted);margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.guide-meta{display:flex;gap:.45rem;font-size:.8125rem;color:var(--muted);margin:0 0 .5rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .guide-body h3{margin:0 0 .45rem;font-size:1.2rem}
 .guide-body p:not(.guide-meta){font-size:.94rem;color:var(--muted);margin:0 0 1rem}
 .guide-more{margin-top:auto}
@@ -154,7 +154,7 @@ main.bleed{padding:0}
 .hero-dark .hero-art{max-width:29rem;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
 @media(min-width:60rem){.hero-dark .hero-grid{grid-template-columns:.9fr 1.1fr}.hero-dark .hero-grid>:first-child{order:2}.hero-dark .hero-grid>.hero-art{order:1}}
 .hero-badges{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0;margin:1.4rem 0 0}
-.hero-badges li{width:5.1rem;height:5.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem;background:rgba(255,255,255,.08);border:2px solid rgba(227,198,136,.75);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.05em;line-height:1.25;text-transform:uppercase}
+.hero-badges li{min-height:2.5rem;border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.4rem 1rem;background:rgba(255,255,255,.08);border:2px solid rgba(227,198,136,.75);color:#fff;font-size:.8125rem;font-weight:700;letter-spacing:.04em;line-height:1.25;text-transform:uppercase}
 
 /* ---------- home: vendor-style blocks ---------- */
 .presell-grid{display:grid;gap:2rem;align-items:center}
@@ -189,13 +189,13 @@ main.bleed{padding:0}
 .nf-links a{display:block;padding:.85rem 1.1rem;background:var(--cream);border:1px solid var(--line);border-radius:var(--r);font-weight:600;text-decoration:none;color:var(--teal-900)}
 .nf-links a:hover{background:var(--mint)}
 .contact-card{margin:1.25rem 0;padding:1.5rem;background:var(--mint);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--r)}
-.contact-card p{margin:0}.cc-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.contact-card p{margin:0}.cc-label{font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
 .cc-mail{font:400 1.5rem var(--font-head);margin-top:.3rem}
 
 /* ---------- vendor images ---------- */
 figure.hero-product{margin:0;text-align:center}
 figure.hero-product img{width:100%;max-width:30rem;height:auto;margin:0 auto;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.3))}
-figure.hero-product figcaption{margin-top:.5rem;font-size:.75rem;color:#c9ddd8}
+figure.hero-product figcaption{margin-top:.5rem;font-size:.8125rem;color:#c9ddd8}
 .ing-pic{display:block;width:6.5rem;height:6.5rem;margin:1.25rem auto .75rem;object-fit:contain}
 .ing-blend{display:flex;gap:1.5rem;align-items:center}
 .blend-img{flex:none;width:11rem;height:auto;border-radius:var(--r)}
@@ -229,3 +229,19 @@ figure.hero-product figcaption{margin-top:.5rem;font-size:.75rem;color:#c9ddd8}
 .guide-media{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(circle at 30% 40%,#2f8f88 0%,#1C7772 20%,#14504f 60%,#123F42 100%);overflow:hidden}
 .guide-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .guide-media.cover{padding:0}.guide-media.cover img{width:100%;height:100%;object-fit:cover}
+.hero-seller{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- phones: tighter first screen and vertical rhythm ---------- */
+@media(max-width:34rem){
+  figure.hero-product img{width:auto;max-width:100%;max-height:14rem}
+  .hero-dark{padding:1.75rem 0 2rem}
+  .hero-dark .hero-grid{gap:1.25rem}
+  .sec{padding:clamp(2.25rem,9vw,3rem) 0}
+  .art-body.art-bands>section.art-sec,.art-body.art-bands>section.art-sec:first-child{padding-block:2rem}
+  .art-meta{gap:.15rem .7rem;font-size:.84rem}
+  .art-meta span+span::before{margin-right:.7rem}
+  .hero-dark p{line-height:1.6}
+  .guide-media{aspect-ratio:21/9;padding:.75rem}
+  .ing-pic{width:5rem;height:5rem;margin:1rem auto .5rem}
+  .pcard-img{height:7rem}
+}

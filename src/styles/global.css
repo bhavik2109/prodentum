@@ -44,7 +44,7 @@ img,svg{max-width:100%;height:auto}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:100;border-radius:var(--r-sm)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.eyebrow{font:600 .78rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 .8rem}
+.eyebrow{font:600 .8125rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 .8rem}
 
 /* ---------- Header ---------- */
 header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
@@ -99,7 +99,7 @@ main{padding:2.25rem 0 var(--s5)}
 .callout{background:var(--mint);border:1px solid #cfe3da;border-left:4px solid var(--teal);border-radius:var(--r-sm);padding:1rem 1.25rem;margin:1.5rem 0}
 .callout.warn{background:var(--warn-bg);border-color:#ecd9ae;border-left-color:var(--gold)}
 .callout>:first-child{margin-top:0}.callout>:last-child{margin-bottom:0}
-.tag{display:inline-block;font:600 .74rem/1.5 var(--font-body);padding:.05rem .55rem;border-radius:99px;background:var(--mint);color:var(--teal-900);border:1px solid #cfe3da;white-space:nowrap}
+.tag{display:inline-block;font:600 .8125rem/1.5 var(--font-body);padding:.05rem .55rem;border-radius:99px;background:var(--mint);color:var(--teal-900);border:1px solid #cfe3da;white-space:nowrap}
 
 /* ---------- Tables ---------- */
 .tbl{overflow-x:auto;margin:1.4rem 0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white)}
@@ -115,3 +115,11 @@ tr:last-child td,tr:last-child th{border-bottom:0}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+/* Mobile: menu panel scrolls inside itself, page behind stays put, links are 44px+ */
+@media(max-width:71.99rem){
+  nav.main{max-height:calc(100dvh - var(--header-h));overflow-y:auto;overscroll-behavior:contain}
+  html.nav-open{overflow:hidden}
+}
+.brand{min-height:44px}
+sup{font-size:.8125rem;line-height:0}
+sup a{padding:.45rem .3rem;margin:-.45rem -.3rem}
