@@ -10,6 +10,7 @@ import ResearchCard from '../components/ResearchCard.astro';
 import IngredientCard from '../components/IngredientCard.astro';
 import GuideCard from '../components/GuideCard.astro';
 import VerdictBox from '../components/VerdictBox.astro';
+import StickyCta from '../components/StickyCta.astro';
 import { product, checkedOnLabel } from '../data/product';
 import { ingredients } from '../data/ingredients';
 import { guides } from '../data/guides';
@@ -198,4 +199,5 @@ const faq = [
   <section class="sec sec-cream"><div class="wrap prose-narrow">
     <Refs ids={['invernici2018', 'benavides2025', 'huang2022', 'nccih']} />
   </div></section>
+  <StickyCta />
 </Base>
