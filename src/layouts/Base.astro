@@ -70,7 +70,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     </div></main>
   )}
   <Footer />
-  <script is:inline>(function(){function f(){document.querySelectorAll('.tbl').forEach(function(t){if(t.scrollWidth>t.clientWidth+1){t.setAttribute('tabindex','0');t.setAttribute('role','region');t.setAttribute('aria-label','Scrollable table')}else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}})}var t;function d(){clearTimeout(t);t=setTimeout(f,150)}window.addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)});window.addEventListener('resize',d)})();</script>
+  <script is:inline>(function(){function f(){document.querySelectorAll('.tbl').forEach(function(t,i){if(t.scrollWidth>t.clientWidth+1){var s=t.closest('section'),h=s&&s.querySelector('h2'),n=h?h.textContent.trim().slice(0,40):'';t.setAttribute('tabindex','0');t.setAttribute('role','region');t.setAttribute('aria-label','Scrollable table '+(i+1)+(n?': '+n:''))}else{t.removeAttribute('tabindex');t.removeAttribute('role');t.removeAttribute('aria-label')}})}var t;function d(){clearTimeout(t);t=setTimeout(f,150)}window.addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)});window.addEventListener('resize',d)})();</script>
   <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-affiliate]');if(a&&typeof window.gtag==='function'){window.gtag('event','affiliate_click',{placement:a.getAttribute('data-placement'),page_path:location.pathname,transport_type:'beacon'})}});</script>
 </body>
 </html>

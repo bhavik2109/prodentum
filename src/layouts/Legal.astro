@@ -1,9 +1,17 @@
 ---
 import Base from './Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 const { title, description, path, h1, updated = '2026-11-17' } = Astro.props;
 const crumbs = [{ name: 'Home', path: '/' }, { name: h1, path }];
 const shown = new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={title} description={description} path={path} crumbs={crumbs}>
-  <article class="prose"><h1>{h1}</h1><p class="meta">Last updated {shown}</p><slot /></article>
+<Base title={title} description={description} path={path} crumbs={crumbs} bleed>
+  <section class="hero hero-dark hero-compact rv-hero" aria-labelledby="h1">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1 id="h1">{h1}</h1>
+      <p class="art-meta"><span>Last updated {shown}</span></p>
+    </div>
+  </section>
+  <div class="legal-body"><article class="prose"><slot /></article></div>
 </Base>

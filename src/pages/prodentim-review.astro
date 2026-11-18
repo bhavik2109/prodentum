@@ -1,6 +1,8 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
+import PriceCards from '../components/PriceCards.astro';
+import { affiliateUrl, affiliateRel } from '../data/affiliate';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
 import QuickFacts from '../components/QuickFacts.astro';
@@ -8,6 +10,16 @@ import VerdictBox from '../components/VerdictBox.astro';
 import StudyCard from '../components/StudyCard.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 
+const jump = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'ingredients', label: 'Ingredients' },
+  { id: 'strain-research', label: 'Research' },
+  { id: 'evidence', label: 'Evidence' },
+  { id: 'safety', label: 'Safety' },
+  { id: 'pricing', label: 'Price' },
+  { id: 'shipping', label: 'Guarantee' },
+  { id: 'assessment', label: 'Verdict' },
+];
 const toc = [
   { id: 'summary', label: 'Summary' },
   { id: 'what-is', label: 'What is ProDentim?' },
@@ -37,8 +49,19 @@ const toc = [
   schemaHeadline="ProDentim review: what the evidence does and does not show"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }]}
   toc={toc}
+  jump={jump}
+  heroArt="jar"
   related={['ingredients', 'benefits', 'safety']}
 >
+  <Fragment slot="hero">
+    <p class="hero-verdict"><strong>Short answer:</strong> no clinical trial of ProDentim itself exists. Research on some of its individual strains is mixed, and the seller's claims go further than that research.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#pricing">See prices and refund terms</a>
+      <a class="btn alt" href="#ingredients">Ingredient breakdown</a>
+      <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="review-hero">Check the price at the vendor's site<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+    </div>
+  </Fragment>
+
   <section class="art-sec" id="summary">
     <h2>Summary</h2>
     <p>ProDentim is a chewable probiotic supplement marketed for gum and tooth health. <strong>No clinical trial of ProDentim itself exists in PubMed or ClinicalTrials.gov.</strong> Research on some of its individual ingredients is real but limited, uses other products, and mostly looks at probiotics used alongside professional dental treatment. We have not tested the product ourselves.</p>
@@ -63,16 +86,32 @@ const toc = [
 
   <section class="art-sec" id="ingredients">
     <h2>Ingredient analysis</h2>
-    <div class="tbl"><table>
-      <thead><tr><th>Ingredient</th><th>Status</th><th>What we found</th></tr></thead>
-      <tbody>
-        <tr><td>Lactobacillus reuteri</td><td><span class="tag">Seller claim</span></td><td>Small oral-health trial of a lozenge product exists (30 participants).<sup><a href="#r-teughels2013">1</a></sup></td></tr>
-        <tr><td>B. lactis BL-04</td><td><span class="tag">Seller claim</span></td><td>Two respiratory trials with different results.<sup><a href="#r-west2014">2</a></sup><sup><a href="#r-turner2022">3</a></sup> No oral trial found.</td></tr>
-        <tr><td>Lactobacillus paracasei</td><td><span class="tag">Seller claim</span></td><td>Other strains have oral trials, but the sales page names no strain for ProDentim, so they cannot be applied.</td></tr>
-        <tr><td>Inulin, malic acid, tricalcium phosphate, peppermint</td><td><span class="tag">Seller claim</span></td><td>We found no human trial showing an oral-health benefit from any of these four in a tablet. Sources disagree on whether the label lists them as active or "other" ingredients.</td></tr>
-        <tr><td>Total count</td><td><span class="tag">Unverified</span></td><td>"{product.strainTotal}"</td></tr>
-      </tbody>
-    </table></div>
+    <p>The seller lists three probiotic strains and four other ingredients. For each one, here is what the seller says and what we found.</p>
+    <div class="ing-cards">
+      <article class="ing-card">
+        <div class="ing-emblem" aria-hidden="true">Lr</div>
+        <h3 class="ing-bar">Lactobacillus reuteri</h3>
+        <p class="ing-says"><strong>Seller says:</strong> helps with inflammation; supports a healthy mouth environment.</p>
+        <p><span class="tag">Seller claim</span> A small oral-health trial of a lozenge product exists (30 participants).<sup><a href="#r-teughels2013">1</a></sup> The seller names no strain.</p>
+      </article>
+      <article class="ing-card">
+        <div class="ing-emblem" aria-hidden="true">Bl</div>
+        <h3 class="ing-bar">B. lactis BL-04</h3>
+        <p class="ing-says"><strong>Seller says:</strong> supports the balance of mouth bacteria, the respiratory tract and the immune system.</p>
+        <p><span class="tag">Seller claim</span> Two respiratory trials with different results.<sup><a href="#r-west2014">2</a></sup><sup><a href="#r-turner2022">3</a></sup> No oral trial found.</p>
+      </article>
+      <article class="ing-card">
+        <div class="ing-emblem" aria-hidden="true">Lp</div>
+        <h3 class="ing-bar">Lactobacillus paracasei</h3>
+        <p class="ing-says"><strong>Seller says:</strong> supports the health of your gums; helps sinuses stay free and open.</p>
+        <p><span class="tag">Seller claim</span> Other strains have oral trials, but the sales page names no strain for ProDentim, so those results cannot be applied.</p>
+      </article>
+    </div>
+    <div class="ing-blend">
+      <h3>The four other ingredients</h3>
+      <p><strong>Inulin, malic acid, tricalcium phosphate and peppermint.</strong> The seller describes a "proprietary blend", so the amounts are hidden. We found no human trial showing an oral-health benefit from any of these four in a tablet. Sources disagree on whether the label lists them as active or "other" ingredients.</p>
+      <p class="meta"><span class="tag">Unverified</span> Total count: "{product.strainTotal}". Seller descriptions are from the vendor's offer page, viewed 18 November 2026.</p>
+    </div>
     <p>The full breakdown is on the <PageLink to="ingredients" text="ProDentim ingredients" /> page.</p>
   </section>
 
@@ -180,10 +219,14 @@ const toc = [
   <section class="art-sec" id="pricing">
     <h2>Pricing and packages</h2>
     <p>On {pricesCheckedLabel} the vendor's offer page showed $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, with free shipping on the 3- and 6-bottle packs and three ebooks on the largest. That is $158, $207 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
+    <PriceCards placement="rv" />
   </section>
 
   <section class="art-sec" id="shipping">
-    <h2>Shipping and guarantee</h2>
+    <div class="guar">
+      <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="60-day refund window, per the vendor" width="96" height="96"><circle cx="60" cy="60" r="56" fill="#123F42"/><circle cx="60" cy="60" r="48" fill="none" stroke="#E3C688" stroke-width="3"/><text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#fff">60</text><text x="60" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#E3C688">DAY REFUND</text><text x="60" y="90" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" fill="#c9ddd8">VENDOR TERMS</text></svg>
+      <div><h2>Shipping and guarantee</h2><p>The vendor offers a {product.guaranteeDays}-day refund window from delivery. The conditions matter as much as the number.</p></div>
+    </div>
     <div class="tbl"><table>
       <tbody>
         <tr><th scope="row">US shipping</th><td>{product.shipping.us}</td></tr>
@@ -197,7 +240,7 @@ const toc = [
     <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you.</p>
   </section>
 
-  <section class="art-sec" id="assessment">
+  <section class="art-sec art-dark" id="assessment">
     <h2>Our assessment</h2>
     <p>ProDentim is a plausible product to consider as an extra, not a replacement for dental care, if you accept that its own evidence is thin. The most honest summary is that the ingredients have some research behind them, the finished product has none, and the vendor's main citation is for a different strain. If you have gum disease, bleeding gums or persistent bad breath, book a dentist appointment first.</p>
     <p><AffiliateButton text="See ProDentim product information" placement="review-conclusion" /></p>

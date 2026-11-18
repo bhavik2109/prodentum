@@ -1,0 +1,32 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+import { product } from '../data/product';
+const { placement = 'price-card' } = Astro.props as { placement?: string };
+const base = product.prices.packs[0].perBottle;
+const perDay = (n: number) => (n / product.tabletsPerBottle).toFixed(2);
+const rows = product.prices.packs.map((p) => {
+  const total = p.bottles * p.perBottle;
+  const save = p.bottles * base - total;
+  return { ...p, total, save, pct: Math.round(((base - p.perBottle) / base) * 100) };
+});
+---
+<div class="pcards">
+  {rows.map((r, i) => (
+    <article class="pcard" aria-labelledby={`${placement}-h-${i}`}>
+      <p class="pcard-tag">Vendor label: {r.tag}</p>
+      <h3 id={`${placement}-h-${i}`}>{r.label}</h3>
+      <p class="pcard-supply">{r.bottles} bottles · {r.supplyDays}-day supply</p>
+      <p class="pcard-price"><span class="amt">${r.perBottle}</span><span class="per"> per bottle</span></p>
+      <dl class="pcard-facts">
+        <div><dt>Total</dt><dd>${r.total}</dd></div>
+        <div><dt>Shipping</dt><dd>{r.shipping}</dd></div>
+        <div><dt>Per day*</dt><dd>about ${perDay(r.perBottle)}</dd></div>
+        <div><dt>Saves vs 2</dt><dd>{r.save === 0 ? 'none' : `$${r.save} (${r.pct}%)`}</dd></div>
+        {r.bottles === 6 ? <div><dt>Extras</dt><dd>3 ebooks</dd></div> : null}
+      </dl>
+      <AffiliateButton text="See this offer at the vendor" placement={`${placement}-${r.bottles}`} />
+      <p class="pcard-note">Affiliate link. The vendor's page opens in a new tab and shows its own checkout total.</p>
+    </article>
+  ))}
+</div>
+<p class="meta">*Per day assumes 30 tablets per bottle and one a day.</p>

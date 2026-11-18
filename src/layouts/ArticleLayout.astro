@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Disclosure from '../components/Disclosure.astro';
 import FeatureArt from '../components/FeatureArt.astro';
 import Thumb from '../components/Thumb.astro';
+import HeroArt from '../components/HeroArt.astro';
 import AuthorPanel from '../components/AuthorPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
@@ -23,51 +24,43 @@ interface Props {
   schemaHeadline: string;
   crumbs: { name: string; path: string }[];
   toc?: { id: string; label: string }[];
+  jump?: { id: string; label: string }[];
   related?: PageKey[];
   art?: 'evidence' | 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits';
+  heroArt?: 'jar';
   sourcesLabel?: string;
 }
-const { title, description, path, h1, category, datePublished, dateModified, schemaHeadline, crumbs, toc = [], related = [], art = 'evidence', sourcesLabel = 'Facts checked' } = Astro.props;
+const { title, description, path, h1, category, datePublished, dateModified, schemaHeadline, crumbs, toc = [], jump, related = [], art = 'evidence', heroArt } = Astro.props;
+const pills = (jump ?? toc).filter((t) => t.id !== 'refs-h');
 const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter(Boolean) as typeof guides;
 ---
 <Base title={title} description={description} path={path} crumbs={crumbs} type="article" datePublished={datePublished} dateModified={dateModified} schemaHeadline={schemaHeadline} bleed>
-  <div class="progress" aria-hidden="true"><span></span></div>
-  <div class="art-wrap">
-    <Breadcrumbs items={crumbs} />
-    <div class="art-grid">
-      <article class="art-main">
-        <header class="art-head">
+  <section class="hero hero-dark rv-hero" aria-labelledby="h1">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="hero-grid">
+        <div>
           <p class="eyebrow">{category}</p>
-          <h1>{h1}</h1>
+          <h1 id="h1">{h1}</h1>
           <p class="art-meta">
             <span>By {site.editorName}</span>
             <span>Published {fmt(datePublished)}</span>
             {dateModified !== datePublished && <span>Updated {fmt(dateModified)}</span>}
             <span>{rt(path)}</span>
           </p>
-        </header>
-        {art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art" />}
-        <Disclosure />
-        {toc.length > 0 && (
-          <details class="toc-m">
-            <summary>On this page</summary>
-            <nav aria-label="On this page (mobile)"><ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol></nav>
-          </details>
-        )}
-        <div class="art-body"><slot /></div>
-        <AuthorPanel />
-      </article>
-      {toc.length > 0 && (
-        <aside class="toc-d" aria-label="Table of contents">
-          <div class="toc-inner">
-            <p class="eyebrow">On this page</p>
-            <nav aria-label="On this page"><ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol></nav>
-          </div>
-        </aside>
-      )}
+          <slot name="hero" />
+        </div>
+        {heroArt === 'jar' ? <HeroArt /> : art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art hero-card-art" />}
+      </div>
     </div>
-  </div>
+  </section>
+  {pills.length > 0 && (
+    <nav class="rv-jump" aria-label="Jump to a section"><div class="wrap"><ul>{pills.map((j) => <li><a href={`#${j.id}`}>{j.label}</a></li>)}</ul></div></nav>
+  )}
+  <div class="wrap disc-strip"><Disclosure /></div>
+  <div class="art-body art-bands"><slot /></div>
+  <div class="wrap rv-author"><AuthorPanel /></div>
   {relatedGuides.length > 0 && (
     <section class="sec sec-mint related" aria-labelledby="related-h"><div class="wrap">
       <div class="sec-head"><p class="eyebrow">Keep reading</p><h2 id="related-h">Related articles</h2></div>
@@ -75,17 +68,4 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
     </div></section>
   )}
   <StickyCta />
-  <script is:inline>
-  (function(){
-    var bar=document.querySelector('.progress span'),art=document.querySelector('.art-main');
-    if(bar&&art){var t=false;function u(){t=false;var r=art.getBoundingClientRect(),h=r.height-window.innerHeight;var p=h>0?Math.min(1,Math.max(0,-r.top/h)):0;bar.style.transform='scaleX('+p+')'}
-      window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});u()}
-    var links=document.querySelectorAll('.toc-d a');
-    if(links.length&&'IntersectionObserver' in window){
-      var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-20% 0px -70% 0px'});
-      Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-    }
-  })();
-  </script>
 </Base>
