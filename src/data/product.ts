@@ -15,8 +15,8 @@ export const product = {
   tabletsPerBottle: 30,
   guaranteeDays: 60,
   shipping: {
-    us: 'Free on the 3- and 6-bottle packs, $9.99 on the 2-bottle pack (offer page). The vendor shipping table lists US delivery as free, 5 to 7 working days.',
-    intl: 'Canada, UK, Ireland, Australia and New Zealand: $15.95, 10 to 15 working days (seller page)',
+    us: 'Free on the 3- and 6-bottle packs, $9.99 on the 2-bottle pack. The shipping policy lists US delivery as free, 5 to 7 working days.',
+    intl: 'Canada, UK, Ireland, Australia and New Zealand: $15.95, 10 to 15 working days',
   },
   // Per-bottle prices as shown on the vendor's offer page reached through the affiliate link
   // (prodentim101.com/text.php), viewed in a browser on 2026-11-18. Totals and savings are our

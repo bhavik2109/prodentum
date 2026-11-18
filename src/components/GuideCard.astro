@@ -1,12 +1,27 @@
 ---
-import Thumb from './Thumb.astro';
 import { pages, type PageKey } from '../data/pages';
 import { rt } from '../lib/rt';
-const { pageKey, category, title, text, kind } = Astro.props as { pageKey: PageKey; category: string; title: string; text: string; kind: 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits' };
+const { pageKey, category, title, text } = Astro.props as { pageKey: PageKey; category: string; title: string; text: string; kind?: string };
 const href = pages[pageKey].path;
+const media: Record<string, { src: string; w: number; h: number; cover?: boolean }> = {
+  microbiome: { src: 'strain-paracasei.webp', w: 280, h: 280 },
+  oralProbiotics: { src: 'strains-trio.webp', w: 792, h: 280 },
+  reuteri: { src: 'strain-reuteri.webp', w: 280, h: 280 },
+  bl04: { src: 'strain-bl04.webp', w: 280, h: 280 },
+  safety: { src: 'pack-3-bottles.webp', w: 700, h: 667 },
+  benefits: { src: 'product-hero.webp', w: 900, h: 768 },
+  faq: { src: 'product-hero.webp', w: 900, h: 768 },
+  review: { src: 'product-hero.webp', w: 900, h: 768 },
+  ingredients: { src: 'blend.webp', w: 640, h: 497, cover: true },
+  price: { src: 'pack-6-bottles.webp', w: 800, h: 611 },
+  what: { src: 'pack-3-bottles.webp', w: 700, h: 667 },
+};
+const m = media[pageKey] ?? media.review;
 ---
 <a class="guide-card" href={href}>
-  <Thumb kind={kind} />
+  <div class:list={['guide-media', { cover: m.cover }]}>
+    <img src={`/vendor/${m.src}`} width={m.w} height={m.h} alt="" loading="lazy" decoding="async" />
+  </div>
   <div class="guide-body">
     <p class="guide-meta"><span>{category}</span><span aria-hidden="true">·</span><span>{rt(href)}</span></p>
     <h3>{title}</h3>
