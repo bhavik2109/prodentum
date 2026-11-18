@@ -137,3 +137,21 @@ main.bleed{padding:0}
 .hero-facts{margin:0 0 1.1rem;font-size:.92rem;color:var(--ink)}.hero-facts span{color:var(--muted)}
 .hero-verdict{margin:0 0 .9rem;font-size:.98rem;max-width:40rem}.hero-verdict a{white-space:nowrap}
 .hero-seller{align-self:center;font-weight:600;font-size:.95rem;color:var(--teal-900);text-decoration:underline;text-underline-offset:3px}
+
+/* hero (dark teal, product-led) */
+.hero-dark{background:radial-gradient(circle at 27% 50%,#2f8f88 0%,#1C7772 18%,#14504f 52%,#123F42 100%);color:#e8f3ef;padding:clamp(2.5rem,6vw,5rem) 0 clamp(2.5rem,5vw,4.5rem)}
+.hero-dark .eyebrow{color:var(--gold-l)}
+.hero-dark h1{color:#fff}
+.hero-dark .hero-sub{color:var(--gold-l)}
+.hero-dark .lead{color:#e8f3ef}
+.hero-dark .hero-verdict{color:#e8f3ef}.hero-dark .hero-verdict strong{color:#fff}.hero-dark .hero-verdict a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hero-dark .hero-facts{color:#fff}.hero-dark .hero-facts span{color:#c9ddd8}.hero-dark .hero-facts a{color:#fff}
+.hero-dark .btn{background:var(--gold-l);border-color:var(--gold-l);color:var(--teal-900);min-height:3.25rem;padding-inline:1.5rem;font-weight:700}
+.hero-dark .btn:hover{background:#efd6a3;border-color:#efd6a3;color:var(--teal-900)}
+.hero-dark .btn.alt{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.hero-dark .btn.alt:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero-dark .hero-seller{color:#fff}
+.hero-dark .hero-art{max-width:29rem;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+@media(min-width:60rem){.hero-dark .hero-grid{grid-template-columns:.9fr 1.1fr}.hero-dark .hero-grid>:first-child{order:2}.hero-dark .hero-grid>.hero-art{order:1}}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0;margin:1.4rem 0 0}
+.hero-badges li{width:5.1rem;height:5.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem;background:rgba(255,255,255,.08);border:2px solid rgba(227,198,136,.75);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.05em;line-height:1.25;text-transform:uppercase}
