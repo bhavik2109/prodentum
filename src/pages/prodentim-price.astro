@@ -35,12 +35,26 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
 
   <section class="art-sec" id="prices">
     <h2>Prices by package</h2>
-    <div class="tbl"><table>
-      <thead><tr><th>Package</th><th>Supply (vendor)</th><th>Per bottle</th><th>Total</th><th>Shipping</th><th>Saving versus the 2-bottle pack</th></tr></thead>
-      <tbody>
-        {rows.map((r) => <tr><td>{r.label} <span class="meta">({r.tag}{r.label === `${r.bottles} bottles` ? '' : `; ${r.bottles} bottles`})</span></td><td>{r.supplyDays} days</td><td>${r.perBottle}</td><td>${r.total}</td><td>{r.shipping}</td><td>{r.save === 0 ? '-' : `$${r.save} (${r.pct}% off per bottle)`}</td></tr>)}
-      </tbody>
-    </table></div>
+    <div class="pcards">
+      {rows.map((r, i) => (
+        <article class="pcard" aria-labelledby={`pc-h-${i}`}>
+          <p class="pcard-tag">Vendor label: {r.tag}</p>
+          <h3 id={`pc-h-${i}`}>{r.label}</h3>
+          <p class="pcard-supply">{r.bottles} bottles · {r.supplyDays}-day supply</p>
+          <p class="pcard-price"><span class="amt">${r.perBottle}</span><span class="per"> per bottle</span></p>
+          <dl class="pcard-facts">
+            <div><dt>Total</dt><dd>${r.total}</dd></div>
+            <div><dt>Shipping</dt><dd>{r.shipping}</dd></div>
+            <div><dt>Per day*</dt><dd>about ${perDay(r.perBottle)}</dd></div>
+            <div><dt>Saves vs 2</dt><dd>{r.save === 0 ? 'none' : `$${r.save} (${r.pct}%)`}</dd></div>
+            {r.bottles === 6 ? <div><dt>Extras</dt><dd>3 ebooks</dd></div> : null}
+          </dl>
+          <AffiliateButton text="See this offer at the vendor" placement={`price-card-${r.bottles}`} />
+          <p class="pcard-note">Affiliate link. The vendor's page opens in a new tab and shows its own checkout total.</p>
+        </article>
+      ))}
+    </div>
+    <p class="meta">*Per day assumes 30 tablets per bottle and one a day (see below).</p>
     <p class="meta">Per-bottle prices, supply and shipping: the vendor's offer page, viewed {pricesCheckedLabel}. "2 + 1" means three bottles for the price shown, and "3 + 3" means six. Totals and savings: our arithmetic. The vendor also shows crossed-out "regular" totals and "you save" figures; we cannot verify the regular prices, so we do not repeat them.</p>
     <p><strong>Shipping:</strong> the offer page shows $9.99 on the 2-bottle pack and free shipping on the other two, with an asterisk. The vendor's shipping policy lists US delivery as free in 5 to 7 working days, and Canada, the UK, Ireland, Australia and New Zealand at $15.95 in 10 to 15 working days. The two do not match for the 2-bottle pack, so check the shipping line at checkout.</p>
     <p><strong>Cost per day:</strong> the pack image we were shown says "30 Soft Tablets" per bottle, and the vendor lists a "60 day supply" for two bottles. At one tablet a day, that is about 30 days per bottle. By our arithmetic, that is about ${perDay(79)} a day at $79 per bottle, ${perDay(69)} at $69 and ${perDay(49)} at $49. This assumes the 30-tablet count and once-a-day use, which we have not confirmed on a physical bottle.</p>
