@@ -135,3 +135,4 @@ main.bleed{padding:0}
 .prose-narrow{max-width:var(--reading);margin-inline:auto}
 
 .hero-facts{margin:0 0 1.1rem;font-size:.92rem;color:var(--ink)}.hero-facts span{color:var(--muted)}
+.hero-note{margin:0 0 1rem;padding:.6rem .85rem;border-left:3px solid var(--teal);background:rgba(255,255,255,.6);border-radius:0 8px 8px 0;font-size:.88rem;color:var(--ink);max-width:40rem}
