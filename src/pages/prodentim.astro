@@ -4,7 +4,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import { product, checkedOnLabel } from '../data/product';
 
-const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "the-idea-behind-it", "label": "How ProDentim is meant to work"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}];
+const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "quality-badges", "label": "Quality badges the seller shows"}, {"id": "the-idea-behind-it", "label": "How ProDentim is meant to work"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}];
 ---
 <ArticleLayout
   title="What Is ProDentim? Plain-English Explainer and Fact Check"
@@ -45,6 +45,22 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "la
       </tbody>
     </table></div>
     <p class="meta">From the vendor's sales, shipping and refund pages, read {checkedOnLabel}. Sold through {product.retailer}, not by this site.</p>
+  </section>
+
+  <section class="art-sec" id="quality-badges">
+    <h2>Quality badges the seller shows</h2>
+    <p>The seller's sales material shows five badges: "GMP Certified", "Made in a FDA Registered Facility", "100% Natural Ingredients", "Made in USA" and "GMO Free". We list them here as <span class="tag">Seller claim</span>, with what each phrase does and does not tell you. We have not seen certificates, a manufacturer name or a bottle label, so we have not confirmed any of them, and we do not reproduce the badge graphics.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Badge</th><th>What the phrase can mean</th><th>What we could not confirm</th></tr></thead>
+      <tbody>
+        <tr><td>GMP Certified</td><td>GMP means good manufacturing practice, a set of quality rules for making supplements. A facility can follow them and can be inspected.</td><td>Who certified it, which facility, and when. No certificate was shown.</td></tr>
+        <tr><td>Made in a FDA Registered Facility</td><td>Food and supplement facilities register with the FDA. Registration is not the same as approval, and the FDA does not approve supplements or their factories.</td><td>The facility's name and registration. The seller's pages use "approved" and "accredited" in other places, which is not the same claim.</td></tr>
+        <tr><td>100% Natural Ingredients</td><td>A marketing phrase. It has no single legal definition for supplements, and "natural" does not mean "proven safe" or "effective".</td><td>What "natural" is meant to cover, given that the listed ingredients include a mineral salt and an acid.</td></tr>
+        <tr><td>Made in USA</td><td>Usually means the product is made in the United States.</td><td>Where each ingredient comes from and where the bottle is filled. No manufacturer was named.</td></tr>
+        <tr><td>GMO Free</td><td>A statement that the ingredients are not genetically modified.</td><td>Any third-party test or verification. No certificate was shown.</td></tr>
+      </tbody>
+    </table></div>
+    <p>If these matter to you, ask the seller for the manufacturer's name, the GMP certificate and the facility's FDA registration, and compare them with the label on the bottle you receive.</p>
   </section>
 
   <section class="art-sec" id="the-idea-behind-it">
