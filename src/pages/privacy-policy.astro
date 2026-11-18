@@ -1,9 +1,14 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import PageLink from '../components/PageLink.astro';
 import { site } from '../data/site';
 ---
 <Legal title="Privacy Policy: What Data ProDentim Review Collects and Why" description="Plain-language privacy policy for ProDentim Review: what data the site collects, how outbound affiliate clicks are measured and your data rights." path="/privacy-policy/" h1="Privacy policy">
-  <p>This policy explains what happens to your data when you visit {site.url.replace('https://', '')}.</p>
+  <p>This policy explains what happens to your data when you visit {site.url.replace('https://', '')}. We have tried to keep it short and plain, and to describe only what the site actually does.</p>
+
+  <h2>Who is responsible</h2>
+  <p>The site is run by the {site.editorName}. For any question about your data, use the details on the <PageLink to="contact" text="contact page" />.</p>
+
   <h2>What we collect</h2>
   <ul>
     <li><strong>Server logs.</strong> Our hosting provider records technical data such as IP address, browser type and the pages requested, for security and reliability.</li>
@@ -13,10 +18,28 @@ import { site } from '../data/site';
     <li><strong>On-device storage.</strong> If you dismiss the price bar that appears while you read, your browser stores a short note in session storage so the bar stays hidden during that visit. It is not sent to us and is cleared when you close the tab.</li>
     <li><strong>Messages.</strong> If you email us we keep your message and address in order to reply.</li>
   </ul>
+
+  <h2>Cookies and fonts</h2>
+  <p>We do not set cookies of our own. The fonts used on the site are served from the site itself, so your browser does not contact a font provider when you read a page.</p>
+
+  <h2>Why we use data</h2>
+  <p>We use server logs to keep the site secure and working, and we use messages to answer you and to check and correct our pages. We do not use your data for advertising profiles.</p>
+
+  <h2>Hosting and sharing</h2>
+  <p>The site is hosted by a third-party provider, which processes the technical data described above on our behalf and may do so in other countries. We do not sell your personal data and we do not share it with anyone else except where the law requires it.</p>
+
   <h2>Leaving this site</h2>
-  <p>Affiliate links take you to the vendor's sales page and the ClickBank network, which have their own privacy policies and may set cookies, including one that records that you came from us so the commission can be credited.</p>
+  <p>Affiliate links take you to the vendor's sales page and the ClickBank network, which have their own privacy policies and may set cookies, including one that records that you came from us so the commission can be credited. Links to research and government pages also lead to sites with their own policies. See the <PageLink to="disclosure" text="affiliate disclosure" /> for how this works.</p>
+
+  <h2>How long we keep messages</h2>
+  <p>We keep an email conversation only as long as needed to reply and to keep a record of corrections we made because of it. You can ask us to delete it sooner.</p>
+
   <h2>We do not</h2>
   <ul><li>sell your personal data;</li><li>take orders or payment details;</li><li>knowingly collect data from children.</li></ul>
+
   <h2>Your rights</h2>
-  <p>Depending on where you live, you may have rights to access, correct or delete your data, or to object to processing. Contact us using the details on the contact page.</p>
+  <p>Depending on where you live, you may have rights to access, correct or delete your data, or to object to processing. Contact us using the details on the contact page, from the address you wrote to us from, and we will respond to a valid request. If you are in the European Economic Area or the United Kingdom, you can also complain to your local data protection authority.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If what the site does with data changes, for example if we add analytics, we will update this policy first. The date at the top shows the latest version.</p>
 </Legal>

@@ -1,14 +1,36 @@
 ---
 import Legal from '../layouts/Legal.astro';
+import PageLink from '../components/PageLink.astro';
 import { site } from '../data/site';
 ---
 <Legal title="Contact ProDentim Review: Corrections, Questions and Feedback" description="How to contact the ProDentim Review editorial team about corrections or questions. We cannot take orders or give medical advice, and we are not the vendor." path="/contact/" h1="Contact us">
-  <p>Use this page for corrections, questions about our content or privacy requests.</p>
+  <p>Use this page for corrections, questions about our content, privacy requests or feedback on how the site works. Every message goes to the same small editorial team, so a short, specific note is the quickest way to get a useful answer.</p>
   {site.contactEmail ? <div class="contact-card"><p class="cc-label">Email us</p><p class="cc-mail"><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p></div> : null}
+
+  <h2>What to include when you write</h2>
+  <p>The more precise you are, the faster we can check the point and fix it.</p>
+  <ul>
+    <li><strong>The page.</strong> Paste the address, for example the ingredients or price page.</li>
+    <li><strong>The sentence.</strong> Quote the exact wording you think is wrong, unclear or out of date.</li>
+    <li><strong>Why.</strong> Say what you believe is correct and, if you can, link to the source. A PubMed record, a government health page or the vendor's own policy page is ideal.</li>
+    <li><strong>What changed.</strong> For prices, shipping or refund terms, a screenshot of the vendor's page showing the date helps us confirm it.</li>
+  </ul>
+  <p>Please do not send medical details, payment information or order numbers. We cannot use them and do not want to hold them.</p>
+
+  <h2>What happens next</h2>
+  <p>We read every message. If a point is a verified error, we correct the page and change its update date so you can see that something changed. If we cannot verify it, we may ask for a source or leave the page as it is and tell you why. We cannot promise a reply within a fixed time, and we may not answer messages that are not about the site's content.</p>
+  <p>Our standards for evidence and corrections are set out in the <PageLink to="editorial" text="editorial policy" />, and the way we earn money is explained in the <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+
+  <h2>Privacy requests</h2>
+  <p>If you want to see, correct or delete the message history we hold with you, email us from the same address and say so. The <PageLink to="privacy" text="privacy policy" /> explains what we keep and why.</p>
+
   <h2>What we cannot help with</h2>
   <ul>
-    <li><strong>Orders, shipping and refunds.</strong> We are not the vendor and have no access to orders. Use the support details on your order confirmation, or the retailer, ClickBank.</li>
-    <li><strong>Medical or dental advice.</strong> Please speak to a dentist, doctor or pharmacist.</li>
+    <li><strong>Orders, shipping and refunds.</strong> We are not the vendor and have no access to orders. Use the support details on your order confirmation, or the retailer, ClickBank, whose details also appear on your receipt. The vendor's refund page lists the steps and the support address for refund requests.</li>
+    <li><strong>Product questions.</strong> Questions about ingredients, amounts or manufacturing are best sent to the vendor. We have listed the questions worth asking on the <PageLink to="ingredients" text="ingredients page" />.</li>
+    <li><strong>Medical or dental advice.</strong> Please speak to a dentist, doctor or pharmacist. Our <PageLink to="medical" text="medical disclaimer" /> explains when to do that.</li>
   </ul>
-  <p>If you spot an error, tell us which page and what is wrong, ideally with a source. We correct verified errors and show the update date.</p>
+
+  <h2>If you think a product has harmed you</h2>
+  <p>Stop using it and speak to a clinician. In the United States you can also report a serious problem with a supplement to the FDA through its <a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda" rel="noopener noreferrer" target="_blank">MedWatch reporting page</a>. We cannot investigate or record adverse reactions ourselves.</p>
 </Legal>

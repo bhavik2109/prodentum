@@ -7,19 +7,19 @@ const { nums = [1, 2, 3] } = Astro.props as { nums?: number[] };
     <img class="ing-pic" src="/vendor/strain-reuteri.webp" width="280" height="280" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <h3 class="ing-bar">Lactobacillus reuteri</h3>
     <p class="ing-says"><strong>Seller says:</strong> helps with inflammation; supports a healthy mouth environment.</p>
-    <p><span class="tag">Seller claim</span> A small oral-health trial of a lozenge product exists (30 participants).<sup><a href="#r-teughels2013">{nums[0]}</a></sup> The seller names no strain.</p>
+    <p>A small oral-health trial of a lozenge product exists (30 participants).<sup><a href="#r-teughels2013">{nums[0]}</a></sup> The seller names no strain.</p>
   </article>
   <article class="ing-card">
     <img class="ing-pic" src="/vendor/strain-bl04.webp" width="280" height="280" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <h3 class="ing-bar">B. lactis BL-04</h3>
     <p class="ing-says"><strong>Seller says:</strong> supports the balance of mouth bacteria, the respiratory tract and the immune system.</p>
-    <p><span class="tag">Seller claim</span> Two respiratory trials with different results.<sup><a href="#r-west2014">{nums[1]}</a></sup><sup><a href="#r-turner2022">{nums[2]}</a></sup> No oral trial found.</p>
+    <p>Two respiratory trials with different results.<sup><a href="#r-west2014">{nums[1]}</a></sup><sup><a href="#r-turner2022">{nums[2]}</a></sup> No oral trial found.</p>
   </article>
   <article class="ing-card">
     <img class="ing-pic" src="/vendor/strain-paracasei.webp" width="280" height="280" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     <h3 class="ing-bar">Lactobacillus paracasei</h3>
     <p class="ing-says"><strong>Seller says:</strong> supports the health of your gums; helps sinuses stay free and open.</p>
-    <p><span class="tag">Seller claim</span> Other strains have oral trials, but the sales page names no strain for ProDentim, so those results cannot be applied.</p>
+    <p>Other strains have oral trials, but the sales page names no strain for ProDentim, so those results cannot be applied.</p>
   </article>
 </div>
 <div class="ing-blend">
@@ -27,6 +27,6 @@ const { nums = [1, 2, 3] } = Astro.props as { nums?: number[] };
   <div class="ing-blend-text">
   <h3>The four other ingredients</h3>
   <p><strong>Inulin, malic acid, tricalcium phosphate and peppermint.</strong> The seller describes a "proprietary blend", so the amounts are hidden. We found no human trial showing an oral-health benefit from any of these four in a tablet. Sources disagree on whether the label lists them as active or "other" ingredients.</p>
-  <p class="meta"><span class="tag">Unverified</span> Total count: "{product.strainTotal}". Seller descriptions are from the vendor's offer page, viewed 18 November 2026.</p>
+  <p class="meta"><span class="tag">Unverified</span> Total count: "{product.strainTotal}". Seller descriptions are from the vendor's offer page.</p>
   </div>
 </div>

@@ -1,6 +1,16 @@
 ---
-// Product image supplied by the vendor (see public/vendor/README.md).
+const { kind = 'product' } = Astro.props as { kind?: string };
+const imgs: Record<string, { src: string; w: number; h: number; alt: string; cls?: string }> = {
+  product: { src: 'product-hero.webp', w: 900, h: 768, alt: 'ProDentim bottle with mint leaves and strawberries' },
+  pack3: { src: 'pack-3-bottles.webp', w: 700, h: 667, alt: 'Three bottles of ProDentim' },
+  pack6: { src: 'pack-6-bottles.webp', w: 800, h: 611, alt: 'Six bottles of ProDentim with three ebooks' },
+  blend: { src: 'blend.webp', w: 640, h: 497, alt: 'Powdered ingredients in measuring scoops', cls: 'hp-card' },
+  strains: { src: 'strains-trio.webp', w: 792, h: 280, alt: 'Microscope images of three probiotic strains' },
+  reuteri: { src: 'strain-reuteri.webp', w: 280, h: 280, alt: 'Microscope image of a probiotic strain', cls: 'hp-small' },
+  bl04: { src: 'strain-bl04.webp', w: 280, h: 280, alt: 'Microscope image of a probiotic strain', cls: 'hp-small' },
+};
+const i = imgs[kind] ?? imgs.product;
 ---
 <figure class="hero-art hero-product">
-  <img src="/vendor/product-hero.webp" width="900" height="768" alt="ProDentim bottle with mint leaves and strawberries" loading="eager" decoding="async" fetchpriority="high" />
+  <img class={i.cls} src={`/vendor/${i.src}`} width={i.w} height={i.h} alt={i.alt} loading="eager" decoding="async" fetchpriority="high" />
 </figure>

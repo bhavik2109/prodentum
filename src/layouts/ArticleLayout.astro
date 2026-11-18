@@ -29,7 +29,7 @@ interface Props {
   jump?: { id: string; label: string }[];
   related?: PageKey[];
   art?: 'evidence' | 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits';
-  heroArt?: 'jar';
+  heroArt?: string;
   closing?: boolean;
   sourcesLabel?: string;
 }
@@ -54,7 +54,7 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
           </p>
           <slot name="hero" />
         </div>
-        {heroArt === 'jar' ? <HeroProduct /> : art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art hero-card-art" />}
+        {heroArt ? <HeroProduct kind={heroArt} /> : art === 'evidence' ? <FeatureArt /> : <Thumb kind={art} cls="feature-art hero-card-art" />}
       </div>
     </div>
   </section>
@@ -68,7 +68,7 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
       <h2 id="closing-h">Ready to see the current offer?</h2>
       <p>Read the price and refund terms first, then check the vendor's page for the current packages.</p>
       <p><AffiliateButton text="Check current packages" placement="closing" /></p>
-      <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. This site is not the vendor. <a href={pages.price.path}>Price and refund terms</a> · <a href={pages.disclosure.path}>Affiliate disclosure</a></p>
+      <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
     </div></section>
   )}
   <div class="wrap rv-author"><AuthorPanel /></div>

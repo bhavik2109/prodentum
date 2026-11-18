@@ -4,16 +4,38 @@ import PageLink from '../components/PageLink.astro';
 import { site } from '../data/site';
 ---
 <Legal title="Editorial Policy: How We Research and Update Pages" description="How the ProDentim Review editorial team sources claims, labels evidence, handles affiliate income, reviews health content and corrects mistakes on this site." path="/editorial-policy/" h1="Editorial policy">
+  <p>This page sets out the rules we follow when we write about ProDentim and oral probiotics, so you can judge whether a page meets them.</p>
+
   <h2>How we label information</h2>
-  <p>Every product statement falls into one of four groups: a claim made by the seller, a fact confirmed by the product label, published scientific research, or something that cannot currently be verified. We say which one applies.</p>
+  <p>Every product statement falls into one of four groups, and we say which one applies:</p>
+  <ul>
+    <li><strong>Claimed by the seller.</strong> Something the vendor says on its sales or policy pages. We attribute it to the seller and do not repeat it as fact.</li>
+    <li><strong>Confirmed by the label.</strong> A fact printed on the product itself, such as an ingredient amount. We have not yet seen the Supplement Facts panel, so we use this group sparingly.</li>
+    <li><strong>Published research.</strong> A finding from a study or review, with a link to the record and a note on what was tested.</li>
+    <li><strong>Unverified.</strong> Something we looked for and could not confirm. We say so plainly instead of guessing.</li>
+  </ul>
+
+  <h2>How we research a page</h2>
+  <p>We read the vendor's own pages first, then search PubMed and ClinicalTrials.gov for the ingredients and for the finished product. We read the abstract and, where we can access it, the study details such as the number of participants, the dose, the length and whether the probiotic was used alongside professional treatment. Where a source cannot be opened, we do not claim to have read it.</p>
+
   <h2>Sources</h2>
   <p>We prefer PubMed records, NIH and other government health pages, peer-reviewed research and the vendor's current policy pages. We do not rely on other affiliate review sites or press releases as evidence. We never invent product facts; when information is missing we say so.</p>
+
+  <h2>Judging evidence for a product</h2>
+  <p>Probiotic research is strain-specific, so a benefit shown for one strain does not carry over to another strain of the same species. A trial of a different product tells you little about this one, and a small or short trial gives only a hint. We say when a study tested a different strain, a different dose or a different group of people, and we say when no study of the finished product exists.</p>
+
   <h2>Health claims</h2>
   <p>We do not state or imply that ProDentim cures, treats or prevents any disease. We do not treat studies of other probiotic products as proof of this one. Under US advertising guidance, health-benefit claims need competent and reliable scientific evidence.</p>
+
   <h2>Authorship and review</h2>
-  <p>Pages are written by the {site.editorName}. The team has no dental or medical qualification and the site has no medical reviewer. Content is therefore informational and links to its sources so readers can check them.</p>
-  <h2>Affiliate income</h2>
-  <p>We earn commissions on purchases made through our links. We do not use fake urgency, fake scarcity or fake reviews. See the <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+  <p>Pages are written by the {site.editorName}. The team has no dental or medical qualification and the site has no medical reviewer. Content is therefore informational and links to its sources so readers can check them. Each article shows who wrote it, when it was published and when it was last updated.</p>
+
+  <h2>Affiliate income and how we handle it</h2>
+  <p>We earn commissions on purchases made through our links. That is a conflict of interest, and we manage it in the open: we disclose it on every article, we include the weaknesses and unknowns, and we do not use fake urgency, fake scarcity or fake reviews. See the <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+
+  <h2>Images</h2>
+  <p>Illustrations on this site are drawn by us. Product images and badges belong to the vendor and are used to show the product, not to suggest the vendor endorses this site. A badge shown on the vendor's material is reported as the seller's statement and not as something we verified.</p>
+
   <h2>Updates and corrections</h2>
-  <p>Each page shows when it was last checked. Prices, shipping and refund terms are re-checked against the vendor before they are changed. Report errors via <PageLink to="contact" text="our contact page" />.</p>
+  <p>Each page shows when it was last updated. Prices, shipping and refund terms are re-checked against the vendor before we change them, and the update date changes when they do. If you find an error, report it through <PageLink to="contact" text="our contact page" />. We correct verified errors promptly and do not quietly remove a wrong statement without correcting the page.</p>
 </Legal>

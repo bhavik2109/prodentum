@@ -18,7 +18,6 @@ const rows = product.prices.packs.map((p) => {
 <div class="pcards">
   {rows.map((r, i) => (
     <article class="pcard" aria-labelledby={`${placement}-h-${i}`}>
-      <p class="pcard-tag">Vendor label: {r.tag}</p>
       <h3 id={`${placement}-h-${i}`}>{r.label}</h3>
       <p class="pcard-supply">{r.bottles} bottles · {r.supplyDays}-day supply</p>
       {packImg[r.bottles] && <img class="pcard-img" src={`/vendor/${packImg[r.bottles].src}`} width={packImg[r.bottles].w} height={packImg[r.bottles].h} alt={`${r.bottles} bottles of ProDentim, product image from the vendor`} loading="lazy" decoding="async" />}
@@ -30,10 +29,10 @@ const rows = product.prices.packs.map((p) => {
         <div><dt>Saves vs 2</dt><dd>{r.save === 0 ? 'none' : `$${r.save} (${r.pct}%)`}</dd></div>
         {r.bottles === 6 ? <div><dt>Extras</dt><dd>3 ebooks</dd></div> : null}
       </dl>
-      <AffiliateButton text="See this offer at the vendor" placement={`${placement}-${r.bottles}`} />
-      <p class="pcard-note">Affiliate link. The vendor's page opens in a new tab and shows its own checkout total.</p>
+      <AffiliateButton text="See this offer" placement={`${placement}-${r.bottles}`} />
+      <p class="pcard-note">Affiliate link</p>
     </article>
   ))}
 </div>
 <p class="meta">*Per day assumes 30 tablets per bottle and one a day.</p>
-<p class="pay"><img class="pay-img" src="/vendor/payment-cards.webp" width="400" height="52" alt="Payment cards shown on the vendor page: Visa, PayPal, Mastercard, Discover and American Express" loading="lazy" decoding="async" /> <span>Payment methods as shown on the vendor's page.</span></p>
+<p class="pay"><img class="pay-img" src="/vendor/payment-cards.webp" width="400" height="52" alt="Payment cards shown on the vendor page: Visa, PayPal, Mastercard, Discover and American Express" loading="lazy" decoding="async" /> <span>Accepted payment methods</span></p>

@@ -7,6 +7,7 @@ import { product, checkedOnLabel } from '../data/product';
 const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "quality-badges", "label": "Quality badges the seller shows"}, {"id": "the-idea-behind-it", "label": "How ProDentim is meant to work"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}];
 ---
 <ArticleLayout
+  heroArt="pack3"
   title="What Is ProDentim? Plain-English Explainer and Fact Check"
   description="What is ProDentim? A plain-English explainer of the chewable oral probiotic, plus a fact-by-fact ledger of what the seller states and what we could not verify."
   path="/prodentim/"
@@ -28,29 +29,29 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "la
   <section class="art-sec" id="verified">
     <h2>What we could and could not verify</h2>
     <div class="tbl"><table>
-      <thead><tr><th>Fact</th><th>What is stated</th><th>Status</th></tr></thead>
+      <thead><tr><th>Fact</th><th>What is stated</th></tr></thead>
       <tbody>
-        <tr><td>Format and use</td><td>{product.format}</td><td><span class="tag">Seller claim</span></td></tr>
-        <tr><td>Probiotic strains</td><td>Three: {product.strains.join(', ')}. Only BL-04 carries a strain designation.</td><td><span class="tag">Seller claim</span> No bottle label seen</td></tr>
-        <tr><td>Live organisms</td><td>{product.strainTotal.split(' (')[0]} in total. Per-strain amounts not given.</td><td><span class="tag">Unverified</span></td></tr>
-        <tr><td>Other ingredients</td><td>{product.otherIngredients.join(', ')}, sold as a "proprietary blend", so amounts are hidden.</td><td><span class="tag">Unverified</span> Sources disagree on whether the label lists them as active or "other"</td></tr>
-        <tr><td>Tablets per bottle</td><td>"30 Soft Tablets", printed on the front of the pack image supplied to us (a vendor marketing render). The vendor's price page also gives a "60 day supply" for two bottles, which fits one tablet a day. The Supplement Facts panel was not shown.</td><td><span class="tag">Seller claim</span> Pack image, not a physical label</td></tr>
-        <tr><td>Manufacturer</td><td>Not named on the pages we read. The seller says "FDA-approved" facility; another page says "FDA accredited".</td><td><span class="tag">Unverified</span></td></tr>
-        <tr><td>Seller identity and support</td><td>Legal name, address and support contact not recorded in the pages we read. The product is sold through {product.retailer}; support details appear on your order confirmation.</td><td><span class="tag">Not found</span> Check before ordering</td></tr>
-        <tr><td>Allergen statement</td><td>None found.</td><td><span class="tag">Not found</span></td></tr>
-        <tr><td>"Clinically proven"</td><td>The seller cites a periodontitis trial.</td><td><span class="tag">Unverified</span> No trial of the product exists; the cited study tested a different strain</td></tr>
-        <tr><td>Price</td><td>$79 per bottle for 2 bottles, $69 each for 3, $49 each for 6, on the vendor's offer page viewed 18 November 2026. The main sales page showed different packs on 17 November.</td><td><span class="tag">Seller claim</span> Confirm at checkout</td></tr>
-        <tr><td>Guarantee</td><td>{product.guaranteeDays} days. Return all bottles and pay return postage.</td><td><span class="tag">Seller claim</span> Sales page FAQ and refund policy page word the returns rule differently</td></tr>
-        <tr><td>Shipping</td><td>US free, 5 to 7 working days; other regions $15.95, 10 to 15 working days.</td><td><span class="tag">Seller claim</span></td></tr>
+        <tr><td>Format and use</td><td>{product.format}</td></tr>
+        <tr><td>Probiotic strains</td><td>Three: {product.strains.join(', ')}. Only BL-04 carries a strain designation. No bottle label seen.</td></tr>
+        <tr><td>Live organisms</td><td>{product.strainTotal.split(' (')[0]} in total. Per-strain amounts not given.</td></tr>
+        <tr><td>Other ingredients</td><td>{product.otherIngredients.join(', ')}, sold as a "proprietary blend", so amounts are hidden. Sources disagree on whether the label lists them as active or "other".</td></tr>
+        <tr><td>Tablets per bottle</td><td>"30 Soft Tablets", printed on the front of the pack image supplied to us. The vendor's price page also gives a "60 day supply" for two bottles, which fits one tablet a day. The Supplement Facts panel was not shown. Pack image, not a physical label.</td></tr>
+        <tr><td>Manufacturer</td><td>Not named on the pages we read. The seller says "FDA-approved" facility; another page says "FDA accredited".</td></tr>
+        <tr><td>Seller identity and support</td><td>Legal name, address and support contact not recorded in the pages we read. The product is sold through {product.retailer}; support details appear on your order confirmation. Check before ordering.</td></tr>
+        <tr><td>Allergen statement</td><td>None found.</td></tr>
+        <tr><td>"Clinically proven"</td><td>The seller cites a periodontitis trial. No trial of the product exists; the cited study tested a different strain.</td></tr>
+        <tr><td>Price</td><td>$79 per bottle for 2 bottles, $69 each for 3, $49 each for 6, on the vendor's offer page. The vendor's main sales page has shown different packs. Confirm at checkout.</td></tr>
+        <tr><td>Guarantee</td><td>{product.guaranteeDays} days. Return all bottles and pay return postage. Sales page FAQ and refund policy page word the returns rule differently.</td></tr>
+        <tr><td>Shipping</td><td>US free, 5 to 7 working days; other regions $15.95, 10 to 15 working days.</td></tr>
       </tbody>
     </table></div>
-    <p class="meta">From the vendor's sales, shipping and refund pages, read {checkedOnLabel}. Sold through {product.retailer}, not by this site.</p>
+    <p class="meta">From the vendor's sales, shipping and refund pages. Sold through {product.retailer}, not by this site.</p>
   </section>
 
   <section class="art-sec" id="quality-badges">
     <h2>Quality badges the seller shows</h2>
-    <p>The seller's sales material shows five badges: "GMP Certified", "Made in a FDA Registered Facility", "100% Natural Ingredients", "Made in USA" and "GMO Free". We list them here as <span class="tag">Seller claim</span>, with what each phrase does and does not tell you. We have not seen certificates, a manufacturer name or a bottle label, so we have not confirmed any of them, and we do not reproduce the badge graphics.</p>
-    <figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption><span class="tag">Seller claim</span> Badges as shown on the seller's page. We have not verified any of them.</figcaption></figure>
+    <p>The seller's sales material shows five badges: "GMP Certified", "Made in a FDA Registered Facility", "100% Natural Ingredients", "Made in USA" and "GMO Free". We list them here as, with what each phrase does and does not tell you. We have not seen certificates, a manufacturer name or a bottle label, so we have not confirmed any of them, and we do not reproduce the badge graphics.</p>
+    <figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption>Badges the seller shows. We have not verified any of them.</figcaption></figure>
     <div class="tbl"><table>
       <thead><tr><th>Badge</th><th>What the phrase can mean</th><th>What we could not confirm</th></tr></thead>
       <tbody>
@@ -92,6 +93,6 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "la
     </ul>
 
     <p><AffiliateButton text="See ProDentim product information" placement="what-is" /></p>
-    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
 </ArticleLayout>

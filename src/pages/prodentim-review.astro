@@ -52,7 +52,7 @@ const toc = [
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }]}
   toc={toc}
   jump={jump}
-  heroArt="jar"
+  heroArt="product"
   related={['ingredients', 'benefits', 'safety']}
 >
   <Fragment slot="hero">
@@ -60,7 +60,7 @@ const toc = [
     <div class="hero-actions">
       <a class="btn" href="#pricing">See prices and refund terms</a>
       <a class="btn alt" href="#ingredients">Ingredient breakdown</a>
-      <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="review-hero">Check the price at the vendor's site<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+      <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="review-hero">Check the current price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
     </div>
   </Fragment>
 
@@ -78,7 +78,7 @@ const toc = [
 
   <section class="art-sec" id="marketing">
     <h2>How the product is marketed</h2>
-    <p>The seller presents it as support for gums and teeth, fresher breath and whiter teeth, and also links it to immune, sinus, digestive and sleep benefits. It describes the formula as "clinically proven" and cites a periodontitis study. We treat all of these as <span class="tag">Seller claim</span> until research supports them. As covered below, the cited study did not test this product's strain.</p>
+    <p>The seller presents it as support for gums and teeth, fresher breath and whiter teeth, and also links it to immune, sinus, digestive and sleep benefits. It describes the formula as "clinically proven" and cites a periodontitis study. We treat all of these as unproven until research supports them. As covered below, the cited study did not test this product's strain.</p>
   </section>
 
   <section class="art-sec" id="format">
@@ -129,7 +129,7 @@ const toc = [
 
   <section class="art-sec" id="vendor-references">
     <h2>What the vendor's references actually are</h2>
-    <p>The vendor's references page lists 17 sources, and the sales page uses them to say the formula is backed by clinical research <span class="tag">Seller claim</span>. Going through the list, and checking the journal links against Crossref, shows what kind of evidence it is:</p>
+    <p>The vendor's references page lists 17 sources, and the sales page uses them to say the formula is backed by clinical research. Going through the list, and checking the journal links against Crossref, shows what kind of evidence it is:</p>
     <ul>
       <li><strong>One randomised clinical trial:</strong> the 2018 periodontitis study, which tested <em>B. lactis</em> HN019, not BL-04.</li>
       <li><strong>Four other journal papers, by their titles:</strong> two probiotics reviews (a 2021 review on gingivitis and periodontitis and a 2018 review on <em>L. reuteri</em>), an inulin applications paper, and a 2020 laboratory paper on peppermint essential oil and gum-disease bacteria.</li>
@@ -190,13 +190,13 @@ const toc = [
 
   <section class="art-sec" id="customer-feedback">
     <h2>What customers report elsewhere</h2>
-    <p>The vendor's sales page shows testimonials and says its customers rate it "based on 95,000 reviews" <span class="tag">Seller claim</span>. We cannot verify those figures and do not reproduce the testimonials. Other review sites give a different picture. In search results we saw on {checkedOnLabel}, Trustpilot's page for prodentim.com showed a rating of about 2 out of 5 from roughly 100 reviews, with many one-star reviews. The most common complaints concerned no noticeable results, difficulty getting refunds, and unanswered customer-service messages. A minority of reviewers reported benefits.</p>
+    <p>The vendor's sales page shows testimonials and says its customers rate it "based on 95,000 reviews". We cannot verify those figures and do not reproduce the testimonials. Other review sites give a different picture. In search results, Trustpilot's page for prodentim.com showed a rating of about 2 out of 5 from roughly 100 reviews, with many one-star reviews. The most common complaints concerned no noticeable results, difficulty getting refunds, and unanswered customer-service messages. A minority of reviewers reported benefits.</p>
     <p>We could not open Trustpilot directly to confirm the current figures, ratings differ between its country pages, and we cannot verify any individual report. Read recent reviews yourself on <a href="https://www.trustpilot.com/review/prodentim.com" rel="noopener noreferrer nofollow" target="_blank">Trustpilot<span class="sr-only"> (opens in a new tab)</span></a>, and keep your order and delivery records, because the refund window runs from delivery. Our <PageLink to="price" text="price and refund page" /> explains the conditions.</p>
   </section>
 
   <section class="art-sec" id="pricing">
     <h2>Pricing and packages</h2>
-    <p>On {pricesCheckedLabel} the vendor's offer page showed $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, with free shipping on the 3- and 6-bottle packs and three ebooks on the largest. That is $158, $207 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
+    <p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, with free shipping on the 3- and 6-bottle packs and three ebooks on the largest. That is $158, $207 and $294 in total, by our arithmetic. Prices change, so confirm at checkout. See <PageLink to="price" text="ProDentim price and packages" /> for the comparison and refund conditions.</p>
     <PriceCards placement="rv" />
   </section>
 
@@ -213,16 +213,16 @@ const toc = [
         <tr><th scope="row">Unclear</th><td>The sales page FAQ says to return what you have not used, while the refund policy page says to return all bottles, opened or not. Confirm with the vendor before buying.</td></tr>
       </tbody>
     </table></div>
-    <p class="meta">Source: the vendor's shipping and refund pages, read {checkedOnLabel}. Terms can change.</p>
+    <p class="meta">Source: the vendor's shipping and refund pages. Terms can change.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="review-pricing" /></p>
-    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you.</p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
 
   <section class="art-sec art-dark" id="assessment">
     <h2>Our assessment</h2>
     <p>ProDentim is a plausible product to consider as an extra, not a replacement for dental care, if you accept that its own evidence is thin. The most honest summary is that the ingredients have some research behind them, the finished product has none, and the vendor's main citation is for a different strain. If you have gum disease, bleeding gums or persistent bad breath, book a dentist appointment first.</p>
     <p><AffiliateButton text="See ProDentim product information" placement="review-conclusion" /></p>
-    <p class="cta-note">Affiliate link. We may earn a commission at no extra cost to you. Read our <PageLink to="editorial" text="editorial policy" />.</p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
 
   <section class="art-sec">

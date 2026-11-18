@@ -44,10 +44,10 @@ const faq = [
       <div class="hero-actions">
         <a class="btn" href={pages.review.path}>Explore the review</a>
         <a class="btn alt" href={pages.ingredients.path}>Understand the ingredients</a>
-        <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="home-hero">Check the price at the vendor's site<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+        <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="home-hero">Check the current price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
       </div>
       <p class="hero-verdict"><strong>Short answer:</strong> no clinical trial of ProDentim itself exists. Research on some of its individual strains is mixed, and the seller's claims go further than that research. <a href={pages.review.path}>Read the full verdict</a></p>
-      <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free shipping on 3- and 6-bottle packs <span>(vendor's page, {pricesCheckedLabel}) <a href={pages.price.path}>Price and refund details</a></span></p>
+      <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free shipping on 3- and 6-bottle packs <span><a href={pages.price.path}>Price and refund details</a></span></p>
       <ul class="hero-badges" aria-label="What this site does">
         <li>Sources linked</li><li>Claims checked</li><li>Prices dated</li><li>Refund explained</li><li>Safety notes</li>
       </ul>
@@ -182,7 +182,7 @@ const faq = [
 
   <!-- Pricing, shipping and guarantee -->
   <section class="sec sec-white" id="pricing" aria-labelledby="price-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Price and packages</p><h2 id="price-h">Pricing, shipping and guarantee</h2><p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6, as read on {pricesCheckedLabel}. Prices can change, so confirm at checkout.</p></div>
+    <div class="sec-head"><p class="eyebrow">Price and packages</p><h2 id="price-h">Pricing, shipping and guarantee</h2><p>The vendor's offer page shows $79 per bottle for 2 bottles, $69 each for 3 and $49 each for 6. Prices can change, so confirm at checkout.</p></div>
     <PriceCards placement="home" />
     <div class="guar-card">
       <img class="seal" src="/vendor/guarantee-60-days.webp" width="260" height="260" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:124px;height:124px" />
@@ -192,7 +192,7 @@ const faq = [
         <p><strong>US shipping:</strong> {product.shipping.us}</p>
         <p><strong>Other regions:</strong> {product.shipping.intl}</p>
         <p><AffiliateButton text="Check current ProDentim packages" placement="pricing" /></p>
-        <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. The vendor sets the price; check it at checkout.</p>
+        <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
       </div>
     </div>
   </div></section>
@@ -203,7 +203,7 @@ const faq = [
     <div class="grid grid-3">{guides.filter((g) => g.featured !== false).map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
   </div></section>
 
-  <section class="sec sec-white"><div class="wrap"><figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption><span class="tag">Seller claim</span> Badges as shown on the seller's page. We have not verified any of them.</figcaption></figure></div></section>
+  <section class="sec sec-white"><div class="wrap"><figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption>Badges the seller shows. We have not verified any of them.</figcaption></figure></div></section>
 
   <!-- FAQ -->
   <section class="sec sec-mint"><div class="wrap"><Faq items={faq} /></div></section>
@@ -220,7 +220,7 @@ const faq = [
     <h2 id="cta-h">Want to see the current ProDentim product details?</h2>
     <p>Review the current product details, packages and purchasing information on the vendor's sales page.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="conclusion" /></p>
-    <p class="cta-note">Affiliate link to the vendor's sales page. We may earn a commission at no extra cost to you. This site is not the vendor. See our <PageLink to="disclosure" text="affiliate disclosure" />.</p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </div></section>
 
   <section class="sec sec-cream"><div class="wrap prose-narrow">
