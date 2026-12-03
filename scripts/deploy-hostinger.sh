@@ -30,7 +30,7 @@ else
 fi
 
 # Replace everything in the branch with the fresh build.
-git -C "$TMP" rm -rq --ignore-unmatch . >/dev/null
+git -C "$TMP" rm -rqf --cached --ignore-unmatch . >/dev/null
 find "$TMP" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -R "$ROOT/dist/." "$TMP/"
 
