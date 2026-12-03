@@ -37,7 +37,7 @@ for (const f of htmlFiles) {
   const h1s = (h.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) fail(url, `${h1s} H1 tags`);
   const canon = /<link rel="canonical" href="([^"]+)"/.exec(h)?.[1];
-  if (canon !== 'https://prodentum.com' + url) fail(url, `canonical is ${canon}`);
+  if (canon !== 'https://us-prodentimofficial.com' + url) fail(url, `canonical is ${canon}`);
   for (const t of ['og:title', 'og:description', 'og:url', 'og:image']) if (!h.includes(`property="${t}"`)) fail(url, `missing ${t}`);
   for (const t of ['twitter:card', 'twitter:title', 'twitter:image']) if (!h.includes(`name="${t}"`)) fail(url, `missing ${t}`);
   const noindex = /<meta name="robots" content="noindex/.test(h);
@@ -86,7 +86,7 @@ if (!launched && !/Disallow:\s*\/\s*$/m.test(robots)) fail('robots.txt', 'open w
 if (!files.some((f) => /sitemap-index\.xml$/.test(f))) fail('sitemap', 'sitemap-index.xml missing');
 else {
   const sm = readFileSync(files.find((f) => /sitemap-0\.xml$/.test(f)), 'utf8');
-  for (const u of known) if (u !== '/404' && !sm.includes(`https://prodentum.com${u}</loc>`)) fail('sitemap', `missing ${u}`);
+  for (const u of known) if (u !== '/404' && !sm.includes(`https://us-prodentimofficial.com${u}</loc>`)) fail('sitemap', `missing ${u}`);
   if (sm.includes('/404/')) fail('sitemap', 'contains 404');
 }
 if (!existsSync(join(dist, 'og-default.png'))) fail('og-default.png', 'missing');

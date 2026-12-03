@@ -2,7 +2,7 @@
 export const site = {
   name: 'ProDentim Review',
   tagline: 'ProDentim research',
-  url: 'https://prodentum.com',
+  url: 'https://us-prodentimofficial.com',
   // Honest editorial identity: no invented people or credentials.
   editorName: 'ProDentim Review Editorial Team',
   // LAUNCH BLOCKER: set a monitored address. qa.mjs fails while this is empty.
