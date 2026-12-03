@@ -1,0 +1,105 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product, pricesCheckedLabel } from '../data/product';
+
+const packs = product.prices.packs;
+const faq = [
+  { q: 'Is ProDentim sold on Amazon?', a: 'The vendor describes ordering through its own website, and its affiliate rules forbid selling through marketplaces. Listings on Amazon, eBay or Walmart that use the name are not sold by the vendor, and many we saw were capsules rather than the chewable tablet. The vendor refund terms would not cover them.' },
+  { q: 'Is ProDentim sold in stores like Walmart, CVS or Walgreens?', a: 'We found nothing on the vendor pages about stores. Its pages describe ordering online and shipping from the US.' },
+  { q: 'Who processes ProDentim orders?', a: 'ClickBank, an online retailer based in Boise, Idaho, processes the payment. The vendor sales page names ClickBank as the retailer of the products on its site.' },
+  { q: 'Is this site the official ProDentim store?', a: 'No. We are an independent review site. If you use our button and buy, we may earn a commission from the vendor, at no extra cost to you. We never sell the product ourselves.' },
+  { q: 'Does ProDentim ship outside the US?', a: `The vendor lists Canada, the UK and Ireland, Australia and New Zealand. ${product.shipping.intl}.` },
+];
+const toc = [
+  { id: 'channels', label: 'Where it is sold' },
+  { id: 'marketplaces', label: 'Amazon, eBay and Walmart' },
+  { id: 'lookalikes', label: 'Lookalike websites' },
+  { id: 'check', label: 'How to check you are buying the real product' },
+  { id: 'price', label: 'What it costs from the vendor' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="pack6"
+  title="Where to Buy ProDentim: Vendor, Amazon and Lookalikes"
+  description="Where to buy ProDentim: the vendor checkout, why Amazon and eBay listings differ, how to spot lookalike sites, and how to check you are buying the real one."
+  path="/where-to-buy-prodentim/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="Where to buy ProDentim: vendor checkout, marketplaces and lookalike sites"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim price', path: '/prodentim-price/' }, { name: 'Where to buy', path: '/where-to-buy-prodentim/' }]}
+  h1="Where to buy ProDentim (and how to avoid the wrong product)"
+  category="Buying"
+  toc={toc}
+  related={['price', 'support', 'complaints']}
+  art="safety"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> ProDentim is sold through the vendor's own sales page, and payment is processed by ClickBank. That is the only route where the vendor's {product.guaranteeDays}-day refund applies. Marketplace listings that use the name are not sold by the vendor. When we checked, many were capsule products in different counts and at much lower prices. Our button opens the vendor's sales page.</p>
+    <div class="callout" role="note"><p><strong>Who we are:</strong> an independent review site, not the vendor. If you buy through our link we may earn a commission. Read our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></div>
+  </section>
+
+  <section class="art-sec" id="channels">
+    <h2>Where it is sold</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim buying channels (checked 4 December 2026)</caption>
+      <thead><tr><th scope="col">Channel</th><th scope="col">Sold by the vendor?</th><th scope="col">Vendor refund applies?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vendor sales page, ClickBank checkout</th><td>Yes</td><td>Yes, {product.guaranteeDays} days from delivery, with conditions</td></tr>
+        <tr><th scope="row">Amazon, eBay, Walmart listings</th><td>No. The vendor's affiliate rules forbid marketplace selling</td><td>No</td></tr>
+        <tr><th scope="row">Pharmacies and stores</th><td>Not described on any vendor page we read</td><td>Unknown</td></tr>
+        <tr><th scope="row">Review and "official site" websites</th><td>No. These link to the vendor, usually as affiliates like us</td><td>Only if the link ends at the vendor's checkout</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="marketplaces">
+    <h2>Amazon, eBay and Walmart</h2>
+    <p>When we searched on 4 December 2026, shopping results showed products using the ProDentim name for about $6 to $12. They were described as capsules, in counts of 60, 180 or 600, sometimes with other words added such as "dental formula" or "anti stress drink". The vendor's product is a chewable soft tablet, 30 to a bottle, at {`$${Math.min(...packs.map((p) => p.perBottle))}`} to {`$${Math.max(...packs.map((p) => p.perBottle))}`} per bottle.</p>
+    <p>A product with a different form, count and price is a different product, whatever the name on the listing. We cannot tell you what is inside those products. The vendor's refund and support would not cover them, and the NIH has noted that some probiotic products have been found to contain microbes other than those on the label.<sup><a href="#r-nccih">1</a></sup></p>
+  </section>
+
+  <section class="art-sec" id="lookalikes">
+    <h2>Lookalike websites</h2>
+    <p>Search for ProDentim and most of the first page is websites with the product name in their address, many calling themselves the official site. Most are affiliate pages that send buyers to the vendor's checkout, as we do, but they do not say so plainly. Some show star ratings or review counts that cannot be checked. What matters is not the website you start on but where you pay.</p>
+  </section>
+
+  <section class="art-sec" id="check">
+    <h2>How to check you are buying the real product</h2>
+    <ol>
+      <li><strong>Look at the checkout address.</strong> On the vendor's sales page, the order buttons lead to a ClickBank payment page whose address ends in <code>pay.clickbank.net</code>.</li>
+      <li><strong>Check the pack details.</strong> 30 chewable tablets per bottle, sold in packs of 2, 3 or 6 bottles.</li>
+      <li><strong>Check the price.</strong> On {pricesCheckedLabel} the vendor showed {packs.map((p) => `$${p.perBottle} per bottle for ${p.bottles}`).join(', ')}. Much cheaper offers are a warning sign.</li>
+      <li><strong>Watch for the confirmation.</strong> The vendor says a tracking email arrives within 60 hours. ClickBank also runs a customer service site, clkbank.com, where you can look up an order.</li>
+      <li><strong>Never pay by bank transfer, gift card or crypto</strong> for a supplement advertised as ProDentim.</li>
+    </ol>
+    <p>More on contacting support and returns: <PageLink to="support" text="ProDentim customer service and refunds" />.</p>
+  </section>
+
+  <section class="art-sec" id="price">
+    <h2>What it costs from the vendor</h2>
+    <div class="tbl"><table>
+      <caption>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026</caption>
+      <thead><tr><th scope="col">Pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">Supply</th><th scope="col">US shipping</th></tr></thead>
+      <tbody>
+        {packs.map((p) => <tr><th scope="row">{p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.supplyDays} days</td><td>{p.shipping}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p class="meta">Totals are our arithmetic. Prices change, so confirm at checkout. Full comparison: <PageLink to="price" text="ProDentim price and packages" />.</p>
+    <p><AffiliateButton text="Go to the ProDentim sales page" placement="where-to-buy" /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nccih']} />
+  </section>
+</ArticleLayout>

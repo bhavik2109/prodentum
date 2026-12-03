@@ -184,4 +184,19 @@ export const citations = {
     text: 'Federal Trade Commission. Health Products Compliance Guidance.',
     url: 'https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance',
   },
+  trustpilot: {
+    id: 'trustpilot',
+    text: 'Trustpilot. prodentim.com reviews (unclaimed profile; 1.9 out of 5 from 101 reviews, read 4 December 2026).',
+    url: 'https://www.trustpilot.com/review/prodentim.com',
+  },
+  nidcrFluoride: {
+    id: 'nidcrFluoride',
+    text: 'National Institute of Dental and Craniofacial Research. Fluoride.',
+    url: 'https://www.nidcr.nih.gov/health-info/fluoride',
+  },
+  fdaSupplementsQa: {
+    id: 'fdaSupplementsQa',
+    text: 'US Food and Drug Administration. Questions and answers on dietary supplements (content current as of 27 August 2026).',
+    url: 'https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements',
+  },
 };

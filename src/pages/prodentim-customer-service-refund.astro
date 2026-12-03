@@ -1,0 +1,119 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'What is the ProDentim customer service phone number?', a: 'The vendor lists 1-800-390-6035 as its toll-free order support line in the US and +1 208-345-4245 for international callers. We read these on its contact page on 4 December 2026.' },
+  { q: 'Is ProDentim a subscription?', a: 'The vendor says each order is a one-time payment with no recurring shipments or charges. Check your order confirmation, and contact order support if you see a charge you do not recognise.' },
+  { q: 'How do I track my ProDentim order?', a: 'The vendor says orders ship the next business day and that a tracking email with a link arrives within 60 hours. If it does not, check your spam folder, then contact order support or look up the order on ClickBank\'s customer service site.' },
+  { q: 'Do I have to send back opened bottles to get a refund?', a: 'The refund policy page says to send back all bottles, empty or full, opened or not. The sales page FAQ says to return what you have not used. The pages conflict, so ask support in writing before you order if this matters to you.' },
+  { q: 'Is the original shipping cost refunded?', a: 'The vendor pages we read do not say. They do say that you pay the cost of return postage.' },
+  { q: 'Is there a ProDentim login or account?', a: 'We found no customer account or login on the vendor pages. Orders are handled by email, the tracking link and ClickBank order lookup.' },
+];
+const toc = [
+  { id: 'contacts', label: 'Contact details' },
+  { id: 'order', label: 'Orders, shipping and tracking' },
+  { id: 'refund-steps', label: 'How to get a refund' },
+  { id: 'conflicts', label: 'Where the vendor pages disagree' },
+  { id: 'tips', label: 'Tips that prevent disputes' },
+  { id: 'stuck', label: 'If your refund does not arrive' },
+  { id: 'faq-h', label: 'FAQ' },
+];
+---
+<ArticleLayout
+  heroArt="product"
+  title="ProDentim Customer Service, Phone Number and Refund Steps"
+  description="ProDentim customer service: phone numbers, order lookup, shipping and tracking times, and the exact refund steps and return address from the vendor's pages."
+  path="/prodentim-customer-service-refund/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim customer service, phone number and refund steps"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim price', path: '/prodentim-price/' }, { name: 'Customer service and refunds', path: '/prodentim-customer-service-refund/' }]}
+  h1="ProDentim customer service, phone number and refund steps"
+  category="Buying"
+  toc={toc}
+  related={['complaints', 'whereToBuy', 'price']}
+  art="faq"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> for order questions, the vendor lists <strong>1-800-390-6035</strong> (US toll-free) and <strong>+1 208-345-4245</strong> (international). ClickBank, which processes the payment, runs its own order lookup site. To get a refund you must be within {product.guaranteeDays} days of delivery, email support with "Refund Request" in the subject, and post back all bottles with the packing slip at your own cost. The refund is processed 5 to 10 days after the vendor receives them.</p>
+    <div class="callout" role="note"><p><strong>We are not ProDentim's customer service.</strong> We are an independent review site and cannot look up or change orders. Everything below comes from the vendor's sales, contact, shipping and refund pages, read on 4 December 2026. Terms can change.</p></div>
+  </section>
+
+  <section class="art-sec" id="contacts">
+    <h2>Contact details</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim support routes (from the vendor's pages, 4 December 2026)</caption>
+      <thead><tr><th scope="col">For</th><th scope="col">Contact</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Order support, US</th><td>1-800-390-6035 (toll-free)</td></tr>
+        <tr><th scope="row">Order support, international</th><td>+1 208-345-4245</td></tr>
+        <tr><th scope="row">Product questions</th><td>Email or the contact form on the vendor's contact page. The address is hidden behind a spam-protection script, so open the page in a browser to see it.</td></tr>
+        <tr><th scope="row">Order lookup and payment help</th><td>ClickBank customer service at clkbank.com. ClickBank is named as the retailer on the sales page.</td></tr>
+        <tr><th scope="row">Returns address</th><td>285 Northeast Ave, Tallmadge, OH 44278, United States</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="order">
+    <h2>Orders, shipping and tracking</h2>
+    <ul>
+      <li><strong>One-time payment.</strong> The vendor says there are no recurring shipments or charges.</li>
+      <li><strong>Dispatch.</strong> Orders ship the next business day after payment is confirmed.</li>
+      <li><strong>Tracking.</strong> An email with a tracking number and link arrives within 60 hours.</li>
+      <li><strong>Delivery times and costs.</strong> US: {product.shipping.us} {product.shipping.intl}.</li>
+      <li><strong>Wrong address?</strong> The vendor asks you to email support as soon as possible.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="refund-steps">
+    <h2>How to get a refund</h2>
+    <ol>
+      <li><strong>Check the date.</strong> You have {product.guaranteeDays} days from the day the order was delivered. Your tracking link shows the delivery date.</li>
+      <li><strong>Email support.</strong> Put "Refund Request" in the subject line and say you want a refund.</li>
+      <li><strong>Post back every bottle.</strong> Include empty and opened bottles, the packing slip, and a note with your full name, email and order number.</li>
+      <li><strong>Pay for tracked postage.</strong> The vendor does not cover return shipping.</li>
+      <li><strong>Wait for confirmation.</strong> The vendor says it emails you once the refund is processed, 5 to 10 days after the return arrives. Your bank may take longer to show it.</li>
+    </ol>
+  </section>
+
+  <section class="art-sec" id="conflicts">
+    <h2>Where the vendor pages disagree</h2>
+    <ul>
+      <li><strong>What to send back.</strong> The sales page FAQ says you can return what you have not used for a full refund. The refund policy says to send back all bottles, opened or not.</li>
+      <li><strong>How long to try it.</strong> The refund page advises using the product for at least 3 months, and the contact page mentions 9 to 12 weeks, but the refund window is {product.guaranteeDays} days.</li>
+      <li><strong>Shipping cost.</strong> The shipping page says US delivery costs nothing, while the sales page adds $9.99 shipping to the 2-bottle pack.</li>
+    </ul>
+    <p>If any of these matter to you, email support before ordering and keep the reply.</p>
+  </section>
+
+  <section class="art-sec" id="tips">
+    <h2>Tips that prevent disputes</h2>
+    <ul>
+      <li>Save the order confirmation, the tracking email and your postage receipt.</li>
+      <li>Set a reminder for about day 50 after delivery to decide.</li>
+      <li>Keep the packing slip and every bottle until you are sure you are keeping the product.</li>
+      <li>Use a tracked service for the return and note the tracking number in your email.</li>
+      <li>Buy through the vendor's sales page only. Marketplace listings are not covered. See <PageLink to="whereToBuy" text="where to buy ProDentim" />.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="stuck">
+    <h2>If your refund does not arrive</h2>
+    <ol>
+      <li>Reply to your original refund email with the return tracking number and the delivery date shown by the carrier.</li>
+      <li>Contact order support on the numbers above, or ClickBank customer service, with your order number.</li>
+      <li>If that fails, contact your card issuer with your records.</li>
+    </ol>
+    <p>Many public complaints about ProDentim concern refunds. See <PageLink to="complaints" text="ProDentim complaints and reviews" /> for what buyers report.</p>
+    <p><AffiliateButton text="See current ProDentim packages" placement="support" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+</ArticleLayout>

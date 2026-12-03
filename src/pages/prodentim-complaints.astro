@@ -1,0 +1,126 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'What is the most common ProDentim complaint?', a: 'On the public review page we read, the most common complaints were that buyers noticed no change, and that refunds were slow or hard to get. Many complaints are about the buying and refund process rather than the tablet itself.' },
+  { q: 'Is the "95,000 reviews" figure on the sales page real?', a: 'We cannot verify it. The vendor does not show where those reviews are or how they were collected. The only independent review page we could check, on Trustpilot, had 101 reviews and a score of 1.9 out of 5 when we read it on 4 December 2026.' },
+  { q: 'Are the testimonials on the sales page verified?', a: 'They are labelled as verified purchases, but no evidence is shown. Under FTC guidance, testimonials alone are not adequate evidence for a health claim, so we do not treat them as proof either way.' },
+  { q: 'Can I get my money back if ProDentim does nothing for me?', a: `The vendor offers a ${product.guaranteeDays}-day refund counted from delivery. You email support, post back all bottles with the packing slip at your own cost, and the refund is processed 5 to 10 days after the bottles arrive. See our customer service and refund guide for the steps.` },
+  { q: 'Did buyers report side effects?', a: 'A small number of reviewers described stomach upset such as gas or loose stools. We cannot verify individual reports. Probiotics can cause digestive side effects in some people, so stop and speak to a clinician if this happens to you.' },
+];
+const toc = [
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'no-results', label: 'Complaint 1: no noticeable results' },
+  { id: 'refunds', label: 'Complaint 2: refund problems' },
+  { id: 'support', label: 'Complaint 3: hard to reach support' },
+  { id: 'side-effects', label: 'Complaint 4: stomach upset' },
+  { id: 'wrong-product', label: 'Complaint 5: the wrong product' },
+  { id: 'weight', label: 'How much weight to give the reviews' },
+  { id: 'avoid', label: 'How to avoid the common problems' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="pack3"
+  title="ProDentim Complaints and Reviews: What Buyers Report"
+  description="ProDentim complaints and reviews checked: Trustpilot scores, the most common buyer problems, refund rules that cause disputes, and how to avoid them."
+  path="/prodentim-complaints/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim complaints and reviews: what buyers report"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Complaints and reviews', path: '/prodentim-complaints/' }]}
+  h1="ProDentim complaints and reviews: what buyers report (2026)"
+  category="Buyer reports"
+  toc={toc}
+  related={['support', 'whereToBuy', 'works']}
+  art="faq"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> on the one independent review page we could check, ProDentim scores <strong>1.9 out of 5 from 101 reviews</strong>, and 81% of those reviews give one star.<sup><a href="#r-trustpilot">1</a></sup> The main complaints are no noticeable change, refunds that are slow or hard to claim, and support that is hard to reach. A smaller group of reviewers say it helped. Most of these problems can be reduced by knowing the refund rules before you order, which we set out below.</p>
+    <div class="callout" role="note"><p><strong>How we checked:</strong> we read the Trustpilot page for prodentim.com and the vendor's sales, refund, shipping and contact pages on 4 December 2026. We summarise patterns in our own words. We cannot verify any individual review.</p></div>
+  </section>
+
+  <section class="art-sec" id="at-a-glance">
+    <h2>At a glance</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim reviews: what each source says (read 4 December 2026)</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">What it shows</th><th scope="col">How much to trust it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trustpilot (prodentim.com)</th><td>1.9 out of 5 from 101 reviews: 81% one star, 5% two stars, under 1% three stars, 2% four stars, 11% five stars. Only 2 reviews in the last 12 months.</td><td>Independent, but the profile is unclaimed and the company has never invited reviews, so it may over-represent unhappy buyers.</td></tr>
+        <tr><th scope="row">Vendor sales page</th><td>Says customers rate it "based on 95,000 reviews" and shows three testimonials marked as verified purchases.</td><td>Cannot be checked. No source, platform or date is given for the figure.</td></tr>
+        <tr><th scope="row">Clinical research</th><td>No trial of ProDentim itself.</td><td>The strongest kind of evidence is missing. See <PageLink to="works" text="does ProDentim work?" /></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="no-results">
+    <h2>Complaint 1: no noticeable results</h2>
+    <p>This was the most common theme. Reviewers described taking the tablets as directed and seeing no change in their gums, breath or dental check-ups.</p>
+    <p>Two things help explain this. First, nobody has tested ProDentim itself in a clinical trial, and the strain studies the vendor relies on used other products, doses and patients, often alongside professional dental treatment. Our <PageLink to="works" text="evidence check" /> covers each claim. Second, the vendor's own pages set expectations that are hard to meet inside its refund window. Its contact page says supplements take around 9 to 12 weeks to show results, and its refund page advises using the product for at least 3 months before deciding. The refund window, though, is {product.guaranteeDays} days from delivery. If you follow the vendor's advice, you can miss the deadline for a refund.</p>
+  </section>
+
+  <section class="art-sec" id="refunds">
+    <h2>Complaint 2: refund problems</h2>
+    <p>Several reviewers said refunds took weeks, were refused, or never arrived. We cannot confirm what happened in each case, but the terms themselves explain many disputes:</p>
+    <ul>
+      <li><strong>All bottles must go back.</strong> The refund page says to return every bottle, empty or full, opened or not, with the packing slip.</li>
+      <li><strong>You pay the postage.</strong> The vendor does not cover return shipping. On a 6-bottle order this is a real cost.</li>
+      <li><strong>The clock starts at delivery.</strong> The window is {product.guaranteeDays} days from the day the order arrives, and the refund is processed 5 to 10 days after the vendor receives the return.</li>
+      <li><strong>The pages disagree.</strong> The sales-page FAQ says you can return what you have not used for a full refund. The refund policy page says to send back all bottles. We read both on 4 December 2026. If the difference matters to you, ask support in writing before you order.</li>
+    </ul>
+    <p>Our <PageLink to="support" text="customer service and refund guide" /> lists the exact steps and the return address.</p>
+  </section>
+
+  <section class="art-sec" id="support">
+    <h2>Complaint 3: hard to reach support</h2>
+    <p>Some reviewers said emails went unanswered or phone lines did not connect. Part of the confusion is that there are two support routes. Questions about the product go to the vendor. Questions about payment, order status and refunds can also go to ClickBank, the retailer that processes the order. The vendor's pages list a US toll-free order line and an international number, and ClickBank runs its own order lookup site. Using the right route first, and keeping written records, makes a dispute much easier.</p>
+  </section>
+
+  <section class="art-sec" id="side-effects">
+    <h2>Complaint 4: stomach upset</h2>
+    <p>A small number of reviewers described gas, bloating or loose stools while taking the tablets. One report does not show the product caused the problem, but digestive side effects are a known possibility with probiotics.<sup><a href="#r-doron2015">2</a></sup> The sales page says the product was designed for all ages and medical conditions, yet the same page tells people with a medical condition or on medication to ask their doctor first. We agree with the second statement. See <PageLink to="safety" text="ProDentim side effects and safety" />.</p>
+  </section>
+
+  <section class="art-sec" id="wrong-product">
+    <h2>Complaint 5: buying the wrong product</h2>
+    <p>Some disappointment comes from buying something that is not the vendor's product at all. When we searched on 4 December 2026, shopping listings showed capsule products using the ProDentim name for $6 to $12, in counts of 60 to 600 capsules. The vendor's product is a chewable tablet, 30 to a bottle, sold through its own sales page. A product with a different form, count and price should be treated as a different product. Our <PageLink to="whereToBuy" text="where to buy guide" /> explains how to tell the difference.</p>
+  </section>
+
+  <section class="art-sec" id="weight">
+    <h2>How much weight to give the reviews</h2>
+    <ul>
+      <li><strong>Small and old sample.</strong> 101 reviews, with only 2 in the last year, is a small window on a product sold at scale.</li>
+      <li><strong>Not invited.</strong> Trustpilot notes the company has not asked its customers for reviews, so people with a problem are more likely to post.</li>
+      <li><strong>Not verifiable either way.</strong> Neither the one-star reviews, the five-star reviews nor the vendor's testimonials can be checked by us. The FTC says testimonials alone are not adequate evidence for health claims.<sup><a href="#r-ftcHealth">3</a></sup></li>
+      <li><strong>Process problems are real problems.</strong> Even if the tablet itself is harmless, refund and support friction costs buyers time and money.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="avoid">
+    <h2>How to avoid the common problems</h2>
+    <ol>
+      <li>Buy only through the vendor's sales page, so the refund terms apply.</li>
+      <li>Save your order confirmation and the tracking email, and note the delivery date.</li>
+      <li>Decide your test period before you start, and set a reminder well inside the {product.guaranteeDays}-day window.</li>
+      <li>Keep every bottle and the packing slip until you are sure you want to keep the product.</li>
+      <li>If you return it, use tracked postage and email support with "Refund Request" in the subject line.</li>
+      <li>Start with the smallest pack if you are unsure. More bottles mean more money at risk and more to post back. See <PageLink to="price" text="ProDentim price and packages" />.</li>
+    </ol>
+    <p><AffiliateButton text="See current ProDentim packages" placement="complaints" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['trustpilot', 'doron2015', 'ftcHealth']} />
+  </section>
+</ArticleLayout>

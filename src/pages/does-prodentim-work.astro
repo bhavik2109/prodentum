@@ -1,0 +1,118 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'Does ProDentim really work?', a: 'Nobody has shown that it does, because no clinical trial of ProDentim itself has been published. Some of its listed strains have small studies behind them, but those used other products, doses and people.' },
+  { q: 'How long does ProDentim take to work?', a: `The vendor says supplements take around 9 to 12 weeks to show results and advises using it for at least 3 months. Its refund window is ${product.guaranteeDays} days from delivery, so decide on your test period before you start.` },
+  { q: 'Can ProDentim replace brushing, flossing or the dentist?', a: 'No. Fluoride toothpaste has strong evidence for preventing tooth decay, and gum disease needs a dentist. At most, an oral probiotic is something taken in addition to normal care.' },
+  { q: 'Does ProDentim whiten teeth?', a: 'We found no evidence that it does. The sales page links whitening to malic acid, but we found no study of malic acid in a chewable tablet, and acids can wear tooth surface in lab tests.' },
+  { q: 'Does ProDentim help allergies, sleep or digestion?', a: 'The sales page says so but gives no evidence for these claims. One listed strain, BL-04, has two respiratory trials with conflicting results, and neither tested this product.' },
+];
+const toc = [
+  { id: 'claims', label: 'Every claim checked' },
+  { id: 'strains', label: 'The three strains' },
+  { id: 'other', label: 'The other ingredients' },
+  { id: 'references', label: 'What the vendor cites' },
+  { id: 'toothpaste', label: 'The toothpaste claim' },
+  { id: 'timing', label: 'How long to give it' },
+  { id: 'verdict', label: 'Verdict' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="strains"
+  title="Does ProDentim Work? Every Sales-Page Claim Checked"
+  description="Does ProDentim work? We check each sales-page claim against published research, strain by strain, plus what the vendor cites and how long to give it."
+  path="/does-prodentim-work/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="Does ProDentim work? Every sales-page claim checked"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Does it work?', path: '/does-prodentim-work/' }]}
+  h1="Does ProDentim work? Every sales-page claim checked (2026)"
+  category="Evidence"
+  toc={toc}
+  related={['ingredients', 'benefits', 'complaints']}
+  art="benefits"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> there is no published trial of ProDentim, so nobody has shown that it works. We searched PubMed and ClinicalTrials.gov and found none. Two of its three strains have small studies in gum disease or bad breath, but those used different products, doses and patients, often alongside professional cleaning. Claims about sinuses, allergies, sleep and digestion have no evidence offered at all. If you try it, treat it as an add-on to brushing, flossing and dental visits, and plan the test inside the {product.guaranteeDays}-day refund window.</p>
+    <div class="callout" role="note"><p><strong>How we checked:</strong> we read the sales page reached through our affiliate link on 4 December 2026, listed every health claim on it, and compared each with published research and the vendor's own reference list.</p></div>
+  </section>
+
+  <section class="art-sec" id="claims">
+    <h2>Every claim checked</h2>
+    <div class="tbl"><table>
+      <caption>Sales-page claims compared with the evidence (read 4 December 2026)</caption>
+      <thead><tr><th scope="col">What the sales page claims</th><th scope="col">What the evidence shows</th><th scope="col">Our rating</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ingredients "clinically proven" to support teeth and gums</th><td>No trial of the product. Strain studies used other products and doses.</td><td>Not shown</td></tr>
+        <tr><th scope="row"><em>L. reuteri</em> helps with inflammation</th><td>A small trial of <em>L. reuteri</em> lozenges after professional cleaning improved gum measures at 12 weeks.<sup><a href="#r-teughels2013">1</a></sup> Different product.</td><td>Some support, other product</td></tr>
+        <tr><th scope="row"><em>L. paracasei</em> supports gums and keeps sinuses open</th><td>A different <em>L. paracasei</em> strain reduced breath sulfur compounds in a 4-week trial.<sup><a href="#r-wuri2023">2</a></sup> Nothing on sinuses.</td><td>Not shown</td></tr>
+        <tr><th scope="row">BL-04 balances mouth bacteria and supports the immune system</th><td>Two respiratory trials disagreed.<sup><a href="#r-west2014">3</a></sup><sup><a href="#r-turner2022">4</a></sup> No oral-health trial of BL-04 found.</td><td>Not shown</td></tr>
+        <tr><th scope="row">Malic acid helps keep teeth white</th><td>No study in a chewable. Acid can wear tooth surface in lab tests.<sup><a href="#r-meurman1991">5</a></sup></td><td>Not shown</td></tr>
+        <tr><th scope="row">Peppermint is a natural anti-inflammatory</th><td>The vendor's source tested peppermint essential oil against bacteria in the lab, not a tablet in people.</td><td>Not shown</td></tr>
+        <tr><th scope="row">Supports allergies, sleep and digestion</th><td>No evidence offered on the page.</td><td>Not shown</td></tr>
+        <tr><th scope="row">Suitable for all ages and medical conditions</th><td>The same page tells people with conditions to ask a doctor. The FDA has warned about probiotics in preterm infants.<sup><a href="#r-fda2023">6</a></sup></td><td>Not supported</td></tr>
+        <tr><th scope="row">Made in an "FDA-approved facility"</th><td>The FDA says it does not approve dietary supplements before they are marketed,<sup><a href="#r-fdaSupplementsQa">7</a></sup> and the vendor does not name the manufacturer, so the claim cannot be checked.</td><td>Cannot verify</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="strains">
+    <h2>The three strains</h2>
+    <h3><em>Lactobacillus reuteri</em></h3>
+    <p>This is the best-studied ingredient for gums. A small trial found that <em>L. reuteri</em> lozenges used after professional cleaning gave more pocket-depth reduction and attachment gain at 12 weeks than placebo.<sup><a href="#r-teughels2013">1</a></sup> It was small, used a lozenge taken twice a day, and treated existing gum disease. ProDentim does not say which <em>L. reuteri</em> strain it uses or how much. See <PageLink to="reuteri" text="Lactobacillus reuteri for oral health" />.</p>
+    <h3><em>Bifidobacterium lactis</em> BL-04</h3>
+    <p>A 2014 trial of 465 healthy active adults found fewer upper-respiratory illness episodes on BL-04 than on placebo.<sup><a href="#r-west2014">3</a></sup> A 2022 phase II trial of 334 healthy adults found no effect on rhinovirus-induced colds.<sup><a href="#r-turner2022">4</a></sup> We found no trial of BL-04 for gums, teeth or breath. See <PageLink to="bl04" text="our BL-04 research summary" />.</p>
+    <h3><em>Lactobacillus paracasei</em></h3>
+    <p>A strain called ET-22, given as lozenges, reduced breath sulfur compounds in 68 people with bad breath over four weeks.<sup><a href="#r-wuri2023">2</a></sup> ProDentim does not name its strain, so we cannot say whether this applies.</p>
+    <h3>What reviews of oral probiotics say</h3>
+    <p>Looking at probiotics as a group, a 2025 meta-analysis found modest extra plaque reduction when probiotics were used alongside professional gum treatment, while gingivitis results were not statistically significant.<sup><a href="#r-benavides2025">8</a></sup> A 2022 meta-analysis found probiotics may ease bad breath in the short term, four weeks or less, with limited and varied data.<sup><a href="#r-huang2022">9</a></sup> These are statements about the category, not about ProDentim.</p>
+  </section>
+
+  <section class="art-sec" id="other">
+    <h2>The other ingredients</h2>
+    <p>The sales page groups inulin, malic acid, tricalcium phosphate and peppermint as a "proprietary blend", so the amounts are not disclosed. Inulin is a prebiotic fibre. A 2025 review of prebiotic fibres and tooth decay found that 13 of 20 studies were lab studies and concluded clinical studies are still needed.<sup><a href="#r-fernandez2025">10</a></sup> The whitening claim for malic acid and the anti-inflammatory claim for peppermint are discussed in the table above. Our <PageLink to="ingredients" text="ingredients guide" /> covers each one in detail.</p>
+  </section>
+
+  <section class="art-sec" id="references">
+    <h2>What the vendor cites</h2>
+    <p>The sales page lists 14 references. Five are journal articles. The rest are news stories, blog posts, lifestyle articles and a news feature in <em>Nature</em>. Three details matter:</p>
+    <ul>
+      <li><strong>The headline trial tested a different strain.</strong> The vendor lists Invernici et al. as 2012. It was published in 2018 and tested <em>B. lactis</em> HN019 lozenges, not BL-04, in 41 people having professional gum treatment.<sup><a href="#r-invernici2018">11</a></sup></li>
+      <li><strong>The phosphate source does not match.</strong> The formula lists tricalcium phosphate, but the cited article is about dicalcium phosphate.</li>
+      <li><strong>The peppermint source is a lab study</strong> of essential oil against bacteria, not a human trial.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="toothpaste">
+    <h2>The toothpaste claim</h2>
+    <p>The sales page suggests that ordinary toothpaste and mouthwash contain toxic ingredients that harm the mouth's bacteria. Its sources for this are a lifestyle magazine article and a dentist's blog. The US National Institute of Dental and Craniofacial Research says fluoride, including fluoride toothpaste, prevents tooth decay across the lifespan.<sup><a href="#r-nidcrFluoride">12</a></sup> Do not stop using fluoride toothpaste because of a supplement's marketing.</p>
+  </section>
+
+  <section class="art-sec" id="timing">
+    <h2>How long to give it</h2>
+    <p>The vendor's contact page says supplements take around 9 to 12 weeks to show results, and its refund page advises using it for at least 3 months. The refund window is {product.guaranteeDays} days from delivery. You cannot follow both. A fair personal test is to note your starting point (for example, gum bleeding when brushing, or a dentist's notes), take it daily as directed, and decide before about day 50 so you have time to post the bottles back. See our <PageLink to="support" text="refund guide" />.</p>
+  </section>
+
+  <section class="art-sec" id="verdict">
+    <h2>Verdict</h2>
+    <p>ProDentim has not been shown to work. Its best-supported ingredient, <em>L. reuteri</em>, has small studies in gum disease using other products, and its claims beyond the mouth are not backed by the evidence it offers. It may suit someone who wants to try an oral probiotic as an extra, accepts the uncertainty, and is ready to use the refund window. It is not a treatment for gum disease, tooth decay or lasting bad breath, all of which need a dentist.</p>
+    <p><AffiliateButton text="See ProDentim product information" placement="works" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['teughels2013', 'wuri2023', 'west2014', 'turner2022', 'meurman1991', 'fda2023', 'fdaSupplementsQa', 'benavides2025', 'huang2022', 'fernandez2025', 'invernici2018', 'nidcrFluoride']} />
+  </section>
+</ArticleLayout>

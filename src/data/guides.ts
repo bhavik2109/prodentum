@@ -10,5 +10,9 @@ export const guides: { key: PageKey; category: string; title: string; text: stri
   { key: 'faq', category: 'Quick answers', title: 'ProDentim FAQ', text: 'How to take it, refunds, shipping and safety, answered plainly.', kind: 'faq' },
   { key: 'ingredients', category: 'Ingredients', title: 'ProDentim ingredients: strains, evidence and unknowns', text: 'Every listed ingredient, the research behind it, and what the seller does not disclose.', kind: 'probiotic', featured: false },
   { key: 'review', category: 'Review', title: 'ProDentim review: what the evidence does and does not show', text: 'The full review: ingredients, research, safety, shipping and guarantee.', kind: 'benefits', featured: false },
+  { key: 'works', category: 'Evidence', title: 'Does ProDentim work? Every claim checked', text: 'Each sales-page claim set against the research, and what a fair trial of it looks like.', kind: 'benefits', featured: false },
+  { key: 'complaints', category: 'Buyer reports', title: 'ProDentim complaints and reviews', text: 'What buyers report most, which complaints carry weight, and how to avoid the common problems.', kind: 'faq', featured: false },
+  { key: 'whereToBuy', category: 'Buying', title: 'Where to buy ProDentim', text: 'The vendor checkout, marketplace listings, lookalike sites, and how to check you are buying the real product.', kind: 'safety', featured: false },
+  { key: 'support', category: 'Buying', title: 'ProDentim customer service and refunds', text: 'Phone numbers, order lookup, tracking and the refund steps, from the vendor pages.', kind: 'faq', featured: false },
   { key: 'bl04', category: 'Ingredient research', title: 'Bifidobacterium lactis BL-04: what the research shows', text: 'Two respiratory trials with different results, a safety study, and no oral-health trial.', kind: 'probiotic', featured: false },
 ];
