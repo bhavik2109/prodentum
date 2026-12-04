@@ -20,6 +20,7 @@ const files = walk(dist);
 const htmlFiles = files.filter((f) => f.endsWith('.html') && !readFileSync(f, 'utf8').includes('http-equiv="refresh"')); // redirect stubs are not pages
 const urlOf = (f) => '/' + relative(dist, f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\.html$/, '');
 const known = new Set(htmlFiles.map(urlOf));
+const crossAnchors = [];
 const idsByUrl = {};
 const titles = new Map(), descs = new Map();
 let affCount = 0;
@@ -79,13 +80,16 @@ for (const f of htmlFiles) {
     const [path, frag] = decoded.split('#');
     const target = path === '' ? url : path;
     if (!known.has(target)) fail(url, `broken internal link ${decoded}`);
-    else if (frag && !idsByUrl[target]?.has(frag) && target !== url) warn(url, `anchor ${decoded} not checked/found`);
+    else if (frag && target !== url) crossAnchors.push([url, target, frag, decoded]);
   }
   // fragment links within same page checked after all ids known
   for (const m of h.matchAll(/href="#([^"]+)"/g)) if (m[1] !== 'content' && !idsByUrl[url].has(m[1])) fail(url, `missing in-page anchor #${m[1]}`);
   // affiliate disclosure near any page with an affiliate link
   if (h.includes('data-affiliate="true"') && !/not the vendor|not the ProDentim vendor/i.test(text)) fail(url, 'affiliate link without non-vendor disclosure');
 }
+
+// anchors on other pages, checked once every page's ids are known
+for (const [from, to, frag, link] of crossAnchors) if (!idsByUrl[to]?.has(frag)) warn(from, `anchor ${link} not found`);
 
 // robots / sitemap
 const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';

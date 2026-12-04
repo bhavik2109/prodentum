@@ -1,0 +1,11 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+import { product } from '../data/product';
+const { placement } = Astro.props as { placement: string };
+const low = Math.min(...product.prices.packs.map((p) => p.perBottle));
+---
+<div class="early-cta">
+  <p><strong>ProDentim from ${low} a bottle</strong>, with a {product.guaranteeDays}-day refund from delivery.</p>
+  <AffiliateButton text="Check today's price" placement={placement} />
+  <p class="cta-note">Affiliate link. We are not the vendor. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+</div>

@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
@@ -42,6 +43,7 @@ const toc = [
   <section class="art-sec">
     <p><strong>Quick answer:</strong> ProDentim is sold through the vendor's own sales page, and payment is processed by ClickBank. That is the only route where the vendor's {product.guaranteeDays}-day refund applies. Marketplace listings that use the name are not sold by the vendor. When we checked, many were capsule products in different counts and at much lower prices. Our button opens the vendor's sales page.</p>
     <div class="callout" role="note"><p><strong>Who we are:</strong> not the vendor. If you buy through our link we may earn a commission. Read our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></div>
+    <EarlyCta placement="where-to-buy-top" />
   </section>
 
   <section class="art-sec" id="channels">

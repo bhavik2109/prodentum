@@ -3,7 +3,6 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PriceCards from '../components/PriceCards.astro';
 import StrainCards from '../components/StrainCards.astro';
-import { affiliateUrl, affiliateRel } from '../data/affiliate';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
 import QuickFacts from '../components/QuickFacts.astro';
@@ -58,10 +57,10 @@ const toc = [
   <Fragment slot="hero">
     <p class="hero-verdict"><strong>Short answer:</strong> no clinical trial of ProDentim itself exists. Research on some of its individual strains is mixed, and the seller's claims go further than that research.</p>
     <div class="hero-actions">
-      <a class="btn" href="#pricing">See prices and refund terms</a>
-      <a class="btn alt" href="#ingredients">Ingredient breakdown</a>
-      <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="review-hero">Check the current price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+      <AffiliateButton text="Check today's ProDentim price" placement="review-hero" />
+      <a class="btn alt" href="#pricing">See prices and refund terms</a>
     </div>
+    <p class="hero-aff">Affiliate link to the vendor's sales page. We are not the vendor.</p>
   </Fragment>
 
   <section class="art-sec" id="summary">

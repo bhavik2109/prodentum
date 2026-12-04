@@ -29,7 +29,7 @@ const items = [
       <ul>
         {items.map((i) => <li><a href={i.href} aria-current={i.active ? 'page' : undefined}>{i.label}</a></li>)}
       </ul>
-      <a class="nav-cta" href={pages.review.path}>Read the review</a>
+      <a class="nav-cta" href={`${pages.price.path}#prices`}>Check price</a>
     </nav>
   </div>
 </header>
