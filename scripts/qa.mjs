@@ -3,7 +3,9 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const dist = 'dist';
-const AFF = 'https://6b119dlfe2jmxi4ayff6vdy9f8.hop.clickbank.net/?&tid=org';
+const AFF_BASE = 'https://6b119dlfe2jmxi4ayff6vdy9f8.hop.clickbank.net/?&tid=';
+// each page has its own tid: "org" + its key in src/data/pages.ts
+const tidByPath = Object.fromEntries([...readFileSync(new URL('../src/data/pages.ts', import.meta.url), 'utf8').matchAll(/(\w+):\s*\{\s*path:\s*'([^']+)'/g)].map((m) => [m[2], 'org' + m[1].toLowerCase()]));
 const AFF_PROVADENT = 'http://dentalsugarhack.com?&shield=43a73fdfj5llj80mum25k9-r7a&tid=org';
 const siteSrc = readFileSync('src/data/site.ts', 'utf8');
 const contactEmail = /contactEmail:\s*'([^']*)'/.exec(siteSrc)?.[1] ?? '';
@@ -63,7 +65,8 @@ for (const f of htmlFiles) {
   for (const m of h.matchAll(/<a\b([^>]*)>/g)) {
     const attrs = m[1]; const href = /href="([^"]*)"/.exec(attrs)?.[1]; if (!href) continue;
     const decoded = href.replace(/&amp;/g, '&');
-    if (decoded === AFF) {
+    if (decoded.startsWith(AFF_BASE)) {
+      if (decoded !== AFF_BASE + (tidByPath[url] ?? 'org')) fail(url, `wrong tracking id: ${decoded}`);
       affCount++;
       if (!/rel="[^"]*sponsored/.test(attrs)) fail(url, 'affiliate link missing rel=sponsored');
       continue;

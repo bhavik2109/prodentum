@@ -1,11 +1,11 @@
 ---
-import { affiliateUrl, affiliateRel } from '../data/affiliate';
+import { affiliateUrlFor, affiliateRel } from '../data/affiliate';
 import { product } from '../data/product';
 const low = Math.min(...product.prices.packs.map((p) => p.perBottle));
 ---
 <div class="sticky-cta" id="sticky-cta" role="region" aria-label="Product link" hidden>
   <p class="sc-text"><strong>ProDentim from ${low} per bottle</strong> <span class="sc-tag">Affiliate link</span></p>
-  <a class="btn sc-btn" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="sticky">Check today's price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+  <a class="btn sc-btn" href={affiliateUrlFor(Astro.url.pathname)} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="sticky">Check today's price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
   <button type="button" class="sc-close" aria-label="Dismiss this bar">&times;</button>
 </div>
 <script is:inline>
