@@ -17,8 +17,7 @@ import { vendorTestimonials } from '../data/testimonials';
           </div>
         </header>
         <p class="vtest-rating">
-          <img class="vtest-stars-img" src="/vendor/testimonial-stars.webp" width="411" height="60" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <span class="sr-only">{t.stars} out of 5 stars.</span>
+          <img class="vtest-stars-img" src="/vendor/testimonial-stars.webp" width="411" height="60" alt={`${t.stars} out of 5 stars`} loading="lazy" decoding="async" />
           <span class="vtest-badge">{t.label} (vendor label)</span>
         </p>
         <p class="vtest-title">{t.headline}</p>

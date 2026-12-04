@@ -17,10 +17,21 @@ const media: Record<string, { src: string; w: number; h: number; cover?: boolean
   what: { src: 'pack-3-bottles.webp', w: 700, h: 667 },
 };
 const m = media[pageKey] ?? media.review;
+// Describes what is in the picture, keyed by file so reused images read the same.
+const alts: Record<string, string> = {
+  'strain-paracasei.webp': 'Vendor illustration of Lactobacillus paracasei',
+  'strain-reuteri.webp': 'Vendor illustration of Lactobacillus reuteri',
+  'strain-bl04.webp': 'Vendor illustration of Bifidobacterium lactis BL-04',
+  'strains-trio.webp': 'Vendor illustrations of three probiotic strains',
+  'pack-3-bottles.webp': 'Three bottles of ProDentim',
+  'pack-6-bottles.webp': 'Six bottles of ProDentim with three ebooks',
+  'product-hero.webp': 'ProDentim bottle with mint leaves and strawberries',
+  'blend.webp': 'Powdered ingredients in measuring scoops',
+};
 ---
 <a class="guide-card" href={href}>
   <div class:list={['guide-media', { cover: m.cover }]}>
-    <img src={`/vendor/${m.src}`} width={m.w} height={m.h} alt="" loading="lazy" decoding="async" />
+    <img src={`/vendor/${m.src}`} width={m.w} height={m.h} alt={alts[m.src]} loading="lazy" decoding="async" />
   </div>
   <div class="guide-body">
     <p class="guide-meta"><span>{category}</span><span aria-hidden="true">·</span><span>{rt(href)}</span></p>
