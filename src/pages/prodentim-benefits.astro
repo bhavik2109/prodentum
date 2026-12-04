@@ -4,8 +4,16 @@ import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
+import Faq from '../components/Faq.astro';
 
-const toc = [{"id": "each-claim-against-the-evidence", "label": "Each claim at a glance"}, {"id": "gums", "label": "Gum health"}, {"id": "breath", "label": "Fresher breath"}, {"id": "teeth", "label": "Cavities and tooth strength"}, {"id": "whitening", "label": "Whiter teeth"}, {"id": "wider", "label": "Immune, sinus, digestive and sleep claims"}, {"id": "realistic-expectations", "label": "Realistic expectations"}, {"id": "refs-h", "label": "References"}];
+const faq = [
+  { q: 'Does ProDentim whiten teeth?', a: 'We found no human trial showing that ProDentim, probiotics or a malic acid tablet whiten teeth. The seller links malic acid to whitening. If tooth colour bothers you, ask a dentist about options that have been tested.' },
+  { q: 'Can ProDentim help with bad breath?', a: 'ProDentim itself has not been tested. Some other probiotics may ease bad breath for four weeks or less, on limited and varied data. Bad breath that lasts needs a dental check.' },
+  { q: 'Does ProDentim help gum health?', a: 'No study of ProDentim exists. Other probiotics showed extra benefit mainly alongside professional treatment for periodontitis, with no significant result in gingivitis. Bleeding gums are a reason to see a dentist.' },
+  { q: 'Can ProDentim prevent cavities?', a: 'We found no evidence that ProDentim prevents decay or strengthens teeth. Brushing with fluoride toothpaste and regular dental care remain the proven basics.' },
+  { q: 'How long before ProDentim shows benefits?', a: 'No tested timeline exists. The vendor says 9 to 12 weeks, but its refund window is 60 days from delivery, so decide before it closes.' },
+];
+const toc = [{"id": "each-claim-against-the-evidence", "label": "Each claim at a glance"}, {"id": "gums", "label": "Gum health"}, {"id": "breath", "label": "Fresher breath"}, {"id": "teeth", "label": "Cavities and tooth strength"}, {"id": "whitening", "label": "Whiter teeth"}, {"id": "wider", "label": "Immune, sinus, digestive and sleep claims"}, {"id": "realistic-expectations", "label": "Realistic expectations"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
   heroArt="strawberry"
@@ -83,6 +91,10 @@ const toc = [{"id": "each-claim-against-the-evidence", "label": "Each claim at a
 
     <p><AffiliateButton text="See ProDentim product information" placement="benefits" alt /></p>
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
   </section>
 
   <section class="art-sec">

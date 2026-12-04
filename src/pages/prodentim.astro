@@ -3,9 +3,17 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
 import { product, checkedOnLabel } from '../data/product';
 
-const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "quality-badges", "label": "Quality badges the seller shows"}, {"id": "the-idea-behind-it", "label": "How ProDentim is meant to work"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}];
+const faq = [
+  { q: 'Is ProDentim a medicine?', a: 'No. It is a dietary supplement, and it is not approved by the FDA to treat any condition.' },
+  { q: 'Is ProDentim a chewable tablet or a capsule?', a: 'The vendor sells a chewable tablet, and the pack image we were shown says 30 soft tablets. Capsules sold under the name on marketplaces are not sold by the vendor.' },
+  { q: 'What is in ProDentim?', a: `The seller lists ${product.strains.join(', ')}, plus ${product.otherIngredients.join(', ').toLowerCase()}. It quotes 3.5 billion bacteria in total, which we have not seen on a bottle label.` },
+  { q: 'Who makes ProDentim?', a: 'The pages we read do not name a manufacturer. Orders are processed through the ClickBank retailer.' },
+  { q: 'Does ProDentim replace toothpaste?', a: 'No. Keep brushing with fluoride toothpaste and keep your dental appointments. At most, treat a supplement as an extra.' },
+];
+const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "label": "What we could and could not verify"}, {"id": "quality-badges", "label": "Quality badges the seller shows"}, {"id": "the-idea-behind-it", "label": "How ProDentim is meant to work"}, {"id": "check-it-yourself", "label": "How to check it yourself"}, {"id": "who-might-consider-it-and-who-should-ask", "label": "Who should ask first"}, {"id": "where-to-go-next", "label": "Where to go next"}, {"id": "faq-h", "label": "FAQ"}];
 ---
 <ArticleLayout
   heroArt="pack3"
@@ -13,7 +21,7 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "la
   description="What is ProDentim? A plain-English explainer of the chewable oral probiotic, plus a fact-by-fact ledger of what the seller states and what we could not verify."
   path="/prodentim/"
   datePublished="2026-11-17"
-  dateModified="2026-11-17"
+  dateModified="2026-12-04"
   schemaHeadline="What is ProDentim? Plain-English explainer and fact check"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'What is ProDentim', path: '/prodentim/' }]}
   h1="What is ProDentim? A plain-English explainer"
@@ -96,5 +104,9 @@ const toc = [{"id": "the-basics", "label": "The basics"}, {"id": "verified", "la
 
     <p><AffiliateButton text="See ProDentim product information" placement="what-is" /></p>
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
   </section>
 </ArticleLayout>

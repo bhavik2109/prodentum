@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
+import Faq from '../components/Faq.astro';
 import PriceCards from '../components/PriceCards.astro';
 import BuyerReports from '../components/BuyerReports.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
@@ -14,7 +15,15 @@ const rows = product.prices.packs.map((p) => {
   const save = p.bottles * base - total;
   return { ...p, total, save, pct: Math.round(((base - p.perBottle) / base) * 100) };
 });
-const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "label": "Bonuses"}, {"id": "discounts", "label": "Discounts and coupon codes"}, {"id": "which-pack", "label": "Which package to choose"}, {"id": "refund", "label": "Refund conditions"}, {"id": "buyers", "label": "What buyers report"}, {"id": "where-to-buy", "label": "Where to buy"}, {"id": "before-you-order", "label": "Before you order"}, {"id": "refs-h", "label": "References"}];
+const faq = [
+  { q: 'How much is ProDentim per bottle?', a: `The offer page showed $${product.prices.packs[0].perBottle} a bottle for 2 bottles, $${product.prices.packs[1].perBottle} each for 3 and $${product.prices.packs[2].perBottle} each for 6, read ${pricesCheckedLabel}. The vendor's main sales page has shown different packs, so confirm the total at checkout.` },
+  { q: 'How much does ProDentim cost per day?', a: `About $${perDay(product.prices.packs[0].perBottle)}, $${perDay(product.prices.packs[1].perBottle)} or $${perDay(product.prices.packs[2].perBottle)} a day for the 2, 3 and 6-bottle packs, before shipping. This assumes 30 tablets a bottle and one a day.` },
+  { q: 'Is ProDentim shipping free?', a: `The offer page shows free shipping on the 3- and 6-bottle packs and $9.99 on the 2-bottle pack. The shipping policy lists US delivery as free and charges $15.95 to the other listed countries. Check the shipping line at checkout.` },
+  { q: 'Is there a ProDentim discount code?', a: 'We did not find a verified code. The saving shown on the offer page is the lower per-bottle price on larger packs.' },
+  { q: 'Is ProDentim a subscription?', a: 'The vendor says every order is a one-time payment with no repeat shipments or charges.' },
+  { q: 'Can I get a refund?', a: `The vendor states a ${product.guaranteeDays}-day window from delivery. You return all bottles with the packing slip and pay the postage, and the refund is processed 5 to 10 days after the vendor receives them.` },
+];
+const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "label": "Bonuses"}, {"id": "discounts", "label": "Discounts and coupon codes"}, {"id": "which-pack", "label": "Which package to choose"}, {"id": "refund", "label": "Refund conditions"}, {"id": "buyers", "label": "What buyers report"}, {"id": "where-to-buy", "label": "Where to buy"}, {"id": "before-you-order", "label": "Before you order"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
   heroArt="pack6"
@@ -105,6 +114,10 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
       <li>Save the order confirmation and tracking email, and note the delivery date, because the {product.guaranteeDays} days start then. Our <PageLink to="support" text="customer service and refund guide" /> has the phone numbers and return steps.</li>
       <li>When the bottle arrives, compare the label with the <PageLink to="what" text="fact ledger" /> and tell us if it differs.</li>
     </ul>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
   </section>
 
   <section class="art-sec">
