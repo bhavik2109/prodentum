@@ -1,15 +1,17 @@
 ---
 import AffiliateButton from './AffiliateButton.astro';
 import PageLink from './PageLink.astro';
+import VendorTestimonials from './VendorTestimonials.astro';
 import { product } from '../data/product';
 const { placement } = Astro.props as { placement: string };
 ---
-<p>We have not collected customer reviews of our own, and we do not reproduce the seller's testimonials. This is what we found on 4 December 2026.</p>
+<p>We have not collected customer reviews of our own. Below are the three testimonials shown on the vendor's sales page alongside what we found on Trustpilot on 4 December 2026.</p>
+<VendorTestimonials />
 <div class="tbl"><table>
   <caption>What is public about buyer experience</caption>
   <thead><tr><th scope="col">Source</th><th scope="col">What it shows</th><th scope="col">The catch</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Vendor sales page</th><td>Three testimonials marked as verified purchases, and a rating "based on 95,000 reviews"</td><td>No source, platform or date is given, so we cannot check either</td></tr>
+    <tr><th scope="row">Vendor sales page</th><td>Three testimonials (Sam Perkin, Portia Thompson, Theo Franklin) marked as verified purchases, and a rating "based on 95,000 reviews"</td><td>No source, platform or date is given, so we cannot check either</td></tr>
     <tr><th scope="row">Trustpilot (prodentim.com)</th><td>1.9 out of 5 from 101 reviews: 81% one star and 11% five stars</td><td>A small, old sample with 2 reviews in the previous 12 months. The profile is unclaimed and the company has not invited reviews</td></tr>
   </tbody>
 </table></div>
