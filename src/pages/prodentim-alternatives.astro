@@ -1,0 +1,129 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'What is the best alternative to ProDentim?', a: 'For preventing decay and gum disease, the options with the strongest evidence are not supplements: brushing twice a day with fluoride toothpaste, cleaning between the teeth, not using tobacco and regular dental check-ups and cleanings.' },
+  { q: 'Is there an oral probiotic with more research than ProDentim?', a: 'Some specific strains have more published trials, notably the L. reuteri strains DSM 17938 and ATCC PTA 5289 used in several gum-disease and breath studies. Those trials were small, used particular products and often added the probiotic to professional cleaning.' },
+  { q: 'Do probiotics work for bad breath?', a: 'A 2022 meta-analysis found probiotics might reduce bad breath in the short term, 4 weeks or less, but the data were limited and varied. Persistent bad breath is worth raising with a dentist.' },
+  { q: 'Is mouthwash an alternative to ProDentim?', a: 'For decay, NIH lists fluoride mouth rinse as one way to get fluoride. For gum disease, a dentist may prescribe a medicated rinse as part of treatment. Ask your dentist which, if any, suits you.' },
+  { q: 'Did you compare ProDentim with ProvaDent?', a: 'Not yet. We could not find ProvaDent\'s own sales page to verify its ingredients and prices, and we do not compare products on unverified details.' },
+];
+const toc = [
+  { id: 'compare', label: 'Options compared' },
+  { id: 'basics', label: 'Daily care with strong evidence' },
+  { id: 'dentist', label: 'Professional treatment' },
+  { id: 'breath', label: 'For bad breath' },
+  { id: 'studied-probiotics', label: 'Probiotic strains with trials' },
+  { id: 'choosing', label: 'How to judge any oral probiotic' },
+  { id: 'where-prodentim-fits', label: 'Where ProDentim fits' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="strains"
+  title="ProDentim Alternatives: What Has Evidence for Gums and Breath"
+  description="ProDentim alternatives ranked by evidence: fluoride, cleaning between teeth, dental treatment, and the oral probiotic strains that have actually been tested."
+  path="/prodentim-alternatives/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim alternatives: what has evidence for gums, teeth and breath"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Alternatives', path: '/prodentim-alternatives/' }]}
+  h1="ProDentim alternatives: what actually has evidence (2026)"
+  category="Evidence"
+  toc={toc}
+  related={['oralProbiotics', 'reuteri', 'works']}
+  art="probiotic"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> the best-supported ways to protect teeth and gums are not supplements. NIH's dental institute recommends <strong>brushing twice a day with fluoride toothpaste, cleaning between the teeth, avoiding tobacco and regular dental check-ups and cleanings</strong>.<sup><a href="#r-nidcrGumDisease">1</a></sup><sup><a href="#r-nidcrDecay">2</a></sup> If you want an oral probiotic, a few specific strains, mainly of <em>L. reuteri</em>, have small trials behind them. ProDentim has no trial of its own, and its <em>L. reuteri</em> strain is not named.</p>
+    <div class="callout" role="note"><p><strong>Not a buying guide.</strong> We do not sell or link to any of the alternatives below, and we earn nothing from them. Our only affiliate link on this page is to ProDentim, as disclosed. If you have symptoms, see a dentist.</p></div>
+  </section>
+
+  <section class="art-sec" id="compare">
+    <h2>Options compared</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim alternatives by strength of evidence</caption>
+      <thead><tr><th scope="col">Option</th><th scope="col">What it is for</th><th scope="col">Evidence</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fluoride toothpaste, twice a day</th><td>Preventing and stopping early tooth decay</td><td>Strong. Recommended by NIH<sup><a href="#r-nidcrDecay">2</a></sup><sup><a href="#r-nidcrFluoride">3</a></sup></td></tr>
+        <tr><th scope="row">Floss or interdental brushes</th><td>Removing plaque between teeth</td><td>Recommended by NIH for preventing gum disease<sup><a href="#r-nidcrGumDisease">1</a></sup></td></tr>
+        <tr><th scope="row">Dental check-up and professional cleaning</th><td>Removing tartar, diagnosing gum disease</td><td>Only a professional cleaning removes tartar<sup><a href="#r-nidcrGumDisease">1</a></sup></td></tr>
+        <tr><th scope="row">Stopping tobacco</th><td>Gum disease risk</td><td>Smoking is the most significant risk factor for gum disease<sup><a href="#r-nidcrGumDisease">1</a></sup></td></tr>
+        <tr><th scope="row"><em>L. reuteri</em> lozenges (named strains)</th><td>Add-on to gum treatment, breath</td><td>Small trials with mixed results<sup><a href="#r-teughels2013">4</a></sup><sup><a href="#r-iniesta2012">5</a></sup><sup><a href="#r-keller2012">6</a></sup></td></tr>
+        <tr><th scope="row">Oral probiotics in general</th><td>Gingivitis, periodontitis, breath</td><td>Modest, short-term effects in reviews of many products<sup><a href="#r-benavides2025">7</a></sup><sup><a href="#r-huang2022">8</a></sup></td></tr>
+        <tr><th scope="row">ProDentim</th><td>Sold for gums, teeth and breath</td><td>No trial of the product. <PageLink to="works" text="Claims checked" /></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="basics">
+    <h2>Daily care with strong evidence</h2>
+    <p>NIH's dental institute says gum disease is usually caused by plaque that builds up when brushing and flossing are not thorough, and that early gum disease can often be reversed by daily brushing and flossing.<sup><a href="#r-nidcrGumDisease">1</a></sup> For decay, it says fluoride can stop or even reverse early decay, from toothpaste, fluoridated tap water or a fluoride mouth rinse.<sup><a href="#r-nidcrDecay">2</a></sup></p>
+    <ul>
+      <li>Brush twice a day with fluoride toothpaste.</li>
+      <li>Clean between your teeth with floss, an interdental brush, a pick or a water flosser recommended by a dental professional.</li>
+      <li>Do not use tobacco, including smokeless tobacco.</li>
+    </ul>
+    <p>The ProDentim sales page suggests ordinary toothpaste and mouthwash harm the mouth's bacteria. It supports this with a magazine article and a dentist's blog. NIH's guidance points the other way, and we would not stop fluoride toothpaste on the strength of a sales page. More on this in <PageLink to="works" text="does ProDentim work?" /></p>
+  </section>
+
+  <section class="art-sec" id="dentist">
+    <h2>Professional treatment</h2>
+    <p>Hardened plaque, called tartar, can only be removed by a dentist or hygienist. For gum disease, treatment may include scaling and root planing, a deep cleaning, and sometimes a prescribed rinse. Advanced cases may need surgery.<sup><a href="#r-nidcrGumDisease">1</a></sup> Signs worth booking an appointment for include gums that bleed easily, are red or swollen, or are pulling away from the teeth.</p>
+    <p>This matters for supplements too. Most of the probiotic trials that found gum benefits gave the probiotic <em>after</em> professional cleaning, not instead of it.</p>
+  </section>
+
+  <section class="art-sec" id="breath">
+    <h2>For bad breath</h2>
+    <p>A 2023 review describes bad breath as having many causes. It names unhealthy eating habits and an imbalance of microbes in the mouth and gut as the main ones, and links tooth decay, gum disease, dry mouth and some digestive disorders to it.<sup><a href="#r-li2023">9</a></sup> Good daily cleaning and treating gum disease come first. If it persists, a dentist can look for a cause.</p>
+    <p>On probiotics, a 2022 meta-analysis found they might reduce bad breath in the short term, 4 weeks or less, with limited and varied data.<sup><a href="#r-huang2022">8</a></sup> A small trial of chewing gum with <em>L. reuteri</em> found lower breath scores than placebo.<sup><a href="#r-keller2012">6</a></sup></p>
+  </section>
+
+  <section class="art-sec" id="studied-probiotics">
+    <h2>Probiotic strains with trials</h2>
+    <p>Probiotic results apply to the strain that was tested, not to the species as a whole.<sup><a href="#r-nccih">10</a></sup> These are the oral-health trials we cite across this site, and what they used:</p>
+    <div class="tbl"><table>
+      <caption>Probiotic strains tested in oral-health trials</caption>
+      <thead><tr><th scope="col">Strain</th><th scope="col">Study</th><th scope="col">Finding</th><th scope="col">In ProDentim?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><em>L. reuteri</em> DSM 17938 and ATCC PTA 5289</th><td>Teughels 2013, 30 people with periodontitis</td><td>More pocket-depth reduction at 12 weeks after cleaning<sup><a href="#r-teughels2013">4</a></sup></td><td>Unknown. ProDentim names no <em>L. reuteri</em> strain</td></tr>
+        <tr><th scope="row"><em>L. reuteri</em> DSM 17938 and ATCC PTA 5289</th><td>Iniesta 2012, gingivitis</td><td>Changes in some bacteria, not in clinical gum measures<sup><a href="#r-iniesta2012">5</a></sup></td><td>Unknown</td></tr>
+        <tr><th scope="row"><em>B. lactis</em> HN019</th><td>Invernici 2018, periodontitis</td><td>Better results as an add-on to treatment<sup><a href="#r-invernici2018">11</a></sup></td><td>No. ProDentim lists BL-04</td></tr>
+        <tr><th scope="row"><em>L. paracasei</em> ET-22</th><td>Wuri 2023, bad breath</td><td>Lower breath sulfur compounds at 4 weeks<sup><a href="#r-wuri2023">12</a></sup></td><td>Unknown. ProDentim names no <em>L. paracasei</em> strain</td></tr>
+      </tbody>
+    </table></div>
+    <p>Full write-ups: <PageLink to="reuteri" text="Lactobacillus reuteri for oral health" />, <PageLink to="bl04" text="B. lactis BL-04" /> and <PageLink to="oralProbiotics" text="what oral probiotics are" />.</p>
+  </section>
+
+  <section class="art-sec" id="choosing">
+    <h2>How to judge any oral probiotic</h2>
+    <ol>
+      <li><strong>Are the strains named in full?</strong> Look for a code after the species, like DSM 17938. Without it you cannot match the product to a study.</li>
+      <li><strong>Is the amount per strain stated?</strong> A single total, or a "proprietary blend", hides it.</li>
+      <li><strong>Has the product itself been tested?</strong> Ask for a published trial, not a list of ingredient articles.</li>
+      <li><strong>Are the claims modest?</strong> Claims to regrow teeth, cure gum disease or fix sleep and allergies are a warning sign.</li>
+      <li><strong>Is the company named?</strong> See <PageLink to="maker" text="who makes ProDentim?" /> for why this matters.</li>
+    </ol>
+  </section>
+
+  <section class="art-sec" id="where-prodentim-fits">
+    <h2>Where ProDentim fits</h2>
+    <p>ProDentim lists three species, but only BL-04 has a strain code, and we found no oral-health trial of BL-04. The trial the vendor cites tested a different strain. It is sold with a {product.guaranteeDays}-day refund, and the vendor says results take 9 to 12 weeks. If you still want to try it, use it alongside the daily care above, not instead of it, and read the <PageLink to="safety" text="safety page" /> first.</p>
+    <p><AffiliateButton text="See ProDentim product information" placement="alternatives" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nidcrGumDisease', 'nidcrDecay', 'nidcrFluoride', 'teughels2013', 'iniesta2012', 'keller2012', 'benavides2025', 'huang2022', 'li2023', 'nccih', 'invernici2018', 'wuri2023']} />
+  </section>
+</ArticleLayout>

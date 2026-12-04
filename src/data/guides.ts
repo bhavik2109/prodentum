@@ -15,4 +15,7 @@ export const guides: { key: PageKey; category: string; title: string; text: stri
   { key: 'whereToBuy', category: 'Buying', title: 'Where to buy ProDentim', text: 'The vendor checkout, marketplace listings, lookalike sites, and how to check you are buying the real product.', kind: 'safety', featured: false },
   { key: 'support', category: 'Buying', title: 'ProDentim customer service and refunds', text: 'Phone numbers, order lookup, tracking and the refund steps, from the vendor pages.', kind: 'faq', featured: false },
   { key: 'bl04', category: 'Ingredient research', title: 'Bifidobacterium lactis BL-04: what the research shows', text: 'Two respiratory trials with different results, a safety study, and no oral-health trial.', kind: 'probiotic', featured: false },
+  { key: 'dosage', category: 'How to use', title: 'How to take ProDentim', text: 'The vendor directions, timing, how long to test it inside the refund window, and what the label must confirm.', kind: 'faq', featured: false },
+  { key: 'maker', category: 'Company', title: 'Who makes ProDentim?', text: 'Who sells it, who takes the payment, where returns go, and which company claims we could not check.', kind: 'safety', featured: false },
+  { key: 'alternatives', category: 'Evidence', title: 'ProDentim alternatives with evidence', text: 'Dental care with strong evidence, studied probiotic strains, and how ProDentim compares.', kind: 'benefits', featured: false },
 ];

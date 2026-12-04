@@ -1,0 +1,127 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'How many ProDentim tablets should I take a day?', a: 'The vendor recommends one tablet a day, chewed slowly in the morning. Follow the directions on the label of the bottle you receive if they differ.' },
+  { q: 'Should I chew ProDentim or swallow it?', a: 'The vendor says to chew it slowly. It describes the tablet as dissolvable, so the idea is that it stays in the mouth for a while rather than being swallowed whole.' },
+  { q: 'Can I take ProDentim at night instead of the morning?', a: 'The vendor only mentions the morning. We found no study of ProDentim at any time of day, so there is no evidence that one time is better than another. If you change the timing, keep it consistent.' },
+  { q: 'Can I take two tablets to get results faster?', a: 'We found no evidence that a higher dose works better or faster, and the vendor does not suggest it. Do not take more than the label says.' },
+  { q: 'How long does one bottle last?', a: `The pack image shows 30 tablets per bottle, which is about 30 days at one tablet a day. The vendor sells packs of 2, 3 and 6 bottles, which it lists as 60, 90 and 180 days.` },
+  { q: 'Can I take ProDentim with antibiotics or other medicine?', a: 'We found no interaction information for ProDentim. The vendor advises showing the bottle to your doctor if you take prescription medicine, and a pharmacist can check your medicines against the label.' },
+];
+const toc = [
+  { id: 'directions', label: 'The vendor directions' },
+  { id: 'routine', label: 'Fitting it into your routine' },
+  { id: 'how-long', label: 'How long to take it' },
+  { id: 'test-plan', label: 'A fair 60-day test' },
+  { id: 'who-should-ask', label: 'Who should ask first' },
+  { id: 'label', label: 'What the label must confirm' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="pack3"
+  title="How to Take ProDentim: Dosage, Timing and How Long to Use"
+  description="How to take ProDentim: the vendor's one-tablet daily directions, best timing, how long one bottle lasts, and how to test it fairly inside the refund window."
+  path="/how-to-take-prodentim/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="How to take ProDentim: dosage, timing and how long to use it"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'How to take it', path: '/how-to-take-prodentim/' }]}
+  h1="How to take ProDentim: dosage, timing and how long (2026)"
+  category="How to use"
+  toc={toc}
+  related={['safety', 'price', 'works']}
+  art="faq"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> the vendor recommends <strong>one tablet a day, chewed slowly in the morning</strong>. A bottle holds 30 tablets, so it lasts about a month. The vendor says results take 9 to 12 weeks and advises using it for at least 3 months, but its refund window is only {product.guaranteeDays} days from delivery. No study has tested ProDentim at any dose or time of day, so these are the seller's directions, not research findings.</p>
+    <div class="callout" role="note"><p><strong>Where this comes from:</strong> the vendor's sales, contact and refund pages, read on 4 December 2026. We have not seen a bottle label. If the label on your bottle says something different, follow the label.</p></div>
+  </section>
+
+  <section class="art-sec" id="directions">
+    <h2>The vendor directions</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim directions as stated by the vendor (4 December 2026)</caption>
+      <tbody>
+        <tr><th scope="row">How many</th><td>One tablet a day</td></tr>
+        <tr><th scope="row">How</th><td>Chew slowly. The vendor calls it a dissolvable tablet.</td></tr>
+        <tr><th scope="row">When</th><td>Every morning</td></tr>
+        <tr><th scope="row">Tablets per bottle</th><td>{product.tabletsPerBottle}, from the pack image (not confirmed on a physical bottle)</td></tr>
+        <tr><th scope="row">How long</th><td>Contact page: results in 9 to 12 weeks. Refund page: use for at least 3 months.</td></tr>
+        <tr><th scope="row">Doctor advice</th><td>Show the bottle to your doctor first if you have a medical condition or take prescription medicine</td></tr>
+      </tbody>
+    </table></div>
+    <p>The vendor does not explain why it recommends the morning. Its idea is that the probiotic strains spend time in the mouth while the tablet dissolves, which is why it says to chew slowly rather than swallow. We found no study that tested this for ProDentim. For what is known about each ingredient, see <PageLink to="ingredients" text="ProDentim ingredients" />.</p>
+  </section>
+
+  <section class="art-sec" id="routine">
+    <h2>Fitting it into your routine</h2>
+    <p>The vendor gives no advice on brushing, food or drink around the tablet. These are practical points, not research findings:</p>
+    <ul>
+      <li><strong>Keep brushing twice a day with fluoride toothpaste.</strong> NIH's dental institute recommends this to prevent tooth decay and gum disease.<sup><a href="#r-nidcrDecay">1</a></sup><sup><a href="#r-nidcrGumDisease">2</a></sup> A supplement does not replace it, whatever the sales page says about toothpaste.</li>
+      <li><strong>Pick a fixed time.</strong> Many people take it after brushing and breakfast, so it is not straight away rinsed off by food or toothpaste. There is no evidence for or against this.</li>
+      <li><strong>Note what you are judging.</strong> Write down how your gums, breath and teeth are before you start, so you can compare later rather than relying on memory.</li>
+      <li><strong>Keep dental appointments.</strong> Only a professional cleaning can remove hardened tartar.<sup><a href="#r-nidcrGumDisease">2</a></sup></li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="how-long">
+    <h2>How long to take it</h2>
+    <p>The vendor's own pages point in two directions. The contact page says supplements take around 9 to 12 weeks to work, and the refund page advises using the product for at least 3 months before judging it. The refund window is {product.guaranteeDays} days from delivery. If you follow the vendor's advice, the window closes before you reach the point it says to judge by.</p>
+    <p>For comparison, published trials of other oral probiotics have often run for 4 to 12 weeks. A 2022 meta-analysis found that probiotics might ease bad breath in the short term, 4 weeks or less, with limited data,<sup><a href="#r-huang2022">3</a></sup> and a small <em>L. reuteri</em> trial in gum disease measured results at 12 weeks.<sup><a href="#r-teughels2013">4</a></sup> Those trials used other products, so they do not tell you how long ProDentim takes. Our <PageLink to="works" text="does ProDentim work?" /> page goes through every claim.</p>
+  </section>
+
+  <section class="art-sec" id="test-plan">
+    <h2>A fair {product.guaranteeDays}-day test</h2>
+    <ol>
+      <li><strong>Day 0:</strong> note the delivery date shown on your tracking page. The refund window starts here.</li>
+      <li><strong>Before the first tablet:</strong> write down your baseline. Do your gums bleed when you brush? How is your breath in the morning?</li>
+      <li><strong>Days 1 to 45:</strong> one tablet a day at the same time, with your normal brushing and flossing unchanged, so any change is easier to judge.</li>
+      <li><strong>Around day 50:</strong> compare with your baseline and decide. That leaves time to email support and post the bottles back.</li>
+      <li><strong>If you return it:</strong> send back every bottle, opened or not, with the packing slip, as the refund page asks. Our <PageLink to="support" text="customer service and refund guide" /> has the steps.</li>
+    </ol>
+    <p>Bleeding gums, loose teeth or tooth pain need a dentist, not a 60-day test.</p>
+  </section>
+
+  <section class="art-sec" id="who-should-ask">
+    <h2>Who should ask a doctor first</h2>
+    <p>The NIH says probiotics have a long history of apparently safe use in healthy people, but the risk of harm is higher in people with severe illness or weakened immune systems.<sup><a href="#r-nccih">5</a></sup> Ask a doctor or pharmacist before starting if you:</p>
+    <ul>
+      <li>have a weakened immune system, a serious illness or a central line;</li>
+      <li>are pregnant or breastfeeding;</li>
+      <li>take prescription medicine;</li>
+      <li>want to give it to a child. The FDA has warned about probiotics in preterm infants and has approved none for infants.<sup><a href="#r-fda2023">6</a></sup></li>
+    </ul>
+    <p>The sales page says ProDentim was designed for all ages and medical conditions. We follow the same page's other advice, to ask a doctor first. More on the <PageLink to="safety" text="side effects and safety" /> page.</p>
+  </section>
+
+  <section class="art-sec" id="label">
+    <h2>What the label must confirm</h2>
+    <p>Because we have not seen a bottle, check these on the one you receive:</p>
+    <ul>
+      <li>The serving size and directions, in case they differ from the sales page.</li>
+      <li>The number of tablets per bottle.</li>
+      <li>The probiotic count and whether it is stated at the time of manufacture or at expiry.</li>
+      <li>Storage instructions, such as whether to keep it below a certain temperature.</li>
+      <li>An allergen statement and the name of the company responsible for the product.</li>
+    </ul>
+    <p>Who stands behind the product is covered in <PageLink to="maker" text="who makes ProDentim?" /></p>
+    <p><AffiliateButton text="See current ProDentim packages" placement="dosage" /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nidcrDecay', 'nidcrGumDisease', 'huang2022', 'teughels2013', 'nccih', 'fda2023']} />
+  </section>
+</ArticleLayout>

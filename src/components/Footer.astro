@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { pages } from '../data/pages';
 import { product, checkedOnLabel } from '../data/product';
 
-const explore = (['review', 'ingredients', 'benefits', 'safety', 'works', 'complaints', 'price', 'whereToBuy', 'support', 'faq'] as const).map((k) => pages[k]).filter((p) => p.live);
+const explore = (['review', 'ingredients', 'benefits', 'safety', 'works', 'complaints', 'price', 'whereToBuy', 'support', 'dosage', 'maker', 'alternatives', 'faq'] as const).map((k) => pages[k]).filter((p) => p.live);
 const guides = [pages.oralProbiotics, pages.microbiome, pages.reuteri, pages.bl04, pages.what].filter((p) => p.live);
 const about = (['about', 'editorial', 'disclosure', 'medical', 'privacy', 'terms', 'contact'] as const).map((k) => pages[k]);
 ---

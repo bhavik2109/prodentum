@@ -1,0 +1,137 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product } from '../data/product';
+
+const faq = [
+  { q: 'Who makes ProDentim?', a: 'The vendor pages we read do not name the manufacturer or the company that owns the brand. The copyright line names only "ProDentim". ClickBank is named as the retailer that takes the payment.' },
+  { q: 'Is ProDentim a real product?', a: 'Yes, in the sense that it can be ordered through a ClickBank checkout, it ships with tracking, and the vendor publishes a refund policy, phone numbers and a returns address. Whether it does what the sales page claims is a separate question, and no trial has tested that.' },
+  { q: 'Is ProDentim FDA approved?', a: 'No. The FDA does not approve dietary supplements before they are sold. The sales page says it is made in an "FDA-approved facility", which we could not check because the facility is not named.' },
+  { q: 'Is ClickBank the company behind ProDentim?', a: 'No. The sales page says ClickBank is the retailer and that its role does not mean it endorses, approves or has reviewed the product or its claims.' },
+  { q: 'Where is ProDentim shipped from?', a: 'The vendor says orders ship from the US. Returns go to an address in Tallmadge, Ohio. The pages do not say whose address that is.' },
+];
+const toc = [
+  { id: 'at-a-glance', label: 'Who does what' },
+  { id: 'seller', label: 'The seller' },
+  { id: 'clickbank', label: 'ClickBank, the retailer' },
+  { id: 'manufacturing', label: 'Manufacturing claims' },
+  { id: 'doctor', label: 'The "doctor-formulated" claim' },
+  { id: 'signals', label: 'What checks out and what does not' },
+  { id: 'protect', label: 'How to protect yourself' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="product"
+  title="Who Makes ProDentim? Seller, Retailer and Factory Claims"
+  description="Who makes ProDentim? What the vendor pages say about the seller, ClickBank's role, the returns address, the FDA facility claim and the unnamed manufacturer."
+  path="/who-makes-prodentim/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="Who makes ProDentim? Seller, retailer and manufacturing claims checked"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Who makes ProDentim?', path: '/who-makes-prodentim/' }]}
+  h1="Who makes ProDentim? Seller, retailer and factory claims (2026)"
+  category="Company"
+  toc={toc}
+  related={['whereToBuy', 'complaints', 'support']}
+  art="safety"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> the vendor pages <strong>do not name the company that makes or owns ProDentim</strong>. Payment goes through ClickBank, a US online retailer, which says its role is not an endorsement of the product. Returns go to an address in Tallmadge, Ohio, and order support has US phone numbers. The sales page says the product is made in an "FDA-approved facility", but the FDA does not approve supplements and the facility is not named. So it is a real, orderable product with a published refund policy, but the company behind it is not identified.</p>
+    <div class="callout" role="note"><p><strong>How we checked:</strong> we read the vendor's sales page, its contact, shipping and refund pages, and the checkout it links to, on 4 December 2026. We have no relationship with the vendor other than as an affiliate. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></div>
+  </section>
+
+  <section class="art-sec" id="at-a-glance">
+    <h2>Who does what</h2>
+    <div class="tbl"><table>
+      <caption>The parties behind a ProDentim order (from the vendor's pages, 4 December 2026)</caption>
+      <thead><tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Named on the vendor pages?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Brand owner and seller</th><td>"ProDentim"</td><td>Brand only. No company name or registered address</td></tr>
+        <tr><th scope="row">Retailer and payment</th><td>ClickBank (Click Sales, Inc.), Boise, Idaho</td><td>Yes</td></tr>
+        <tr><th scope="row">Manufacturer</th><td>Not stated</td><td>No. Described only as an "FDA-approved facility"</td></tr>
+        <tr><th scope="row">Formulator</th><td>"Doctor-formulated"</td><td>No doctor named on the sales page</td></tr>
+        <tr><th scope="row">Returns</th><td>285 Northeast Ave, Tallmadge, OH 44278</td><td>Address only, no company name</td></tr>
+        <tr><th scope="row">Order support</th><td>1-800-390-6035 (US), +1 208-345-4245 (international)</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="seller">
+    <h2>The seller</h2>
+    <p>The sales page our button opens sits on myprodentim101.com, and the same copy appears on prodentim101.com. Its copyright line reads only "ProDentim". The refund and contact pages give phone numbers, a returns address and an email address hidden behind a spam-protection script, but no company name, registration number or head-office address.</p>
+    <p>That is common for supplements sold through affiliate networks, but it means you cannot look the seller up in a company register from the information on the page. If that matters to you, ask the support line which company sells the product before you order, and keep the answer.</p>
+  </section>
+
+  <section class="art-sec" id="clickbank">
+    <h2>ClickBank, the retailer</h2>
+    <p>The sales page footer says ClickBank is the retailer of the products on the site, and names Click Sales, Inc., a Delaware corporation in Boise, Idaho. In practice this means:</p>
+    <ul>
+      <li>the order buttons lead to a payment page ending in <code>pay.clickbank.net</code>;</li>
+      <li>the charge on your card statement comes from ClickBank, not from a company called ProDentim;</li>
+      <li>ClickBank runs its own customer service site, clkbank.com, where you can look up an order.</li>
+    </ul>
+    <p>The same footer also says that ClickBank's role as retailer does not mean it endorses, approves or has reviewed the product or the claims made for it. So ClickBank processing the payment tells you how the sale works, not whether the product does what the sales page says.</p>
+  </section>
+
+  <section class="art-sec" id="manufacturing">
+    <h2>Manufacturing claims</h2>
+    <p>The sales page says ProDentim is made in an "FDA-approved facility" under "sterile, strict and precise standards", and that its ingredients are tested for purity. It also shows non-GMO, gluten-free, no-stimulant and non-habit-forming badges.</p>
+    <p>The FDA says it does not approve dietary supplements for safety or effectiveness before they are marketed, and that the company is responsible for making sure its products are safe and labelled correctly.<sup><a href="#r-fdaSupplementsQa">1</a></sup> Supplement makers must follow manufacturing rules and their facilities can be inspected, but "FDA-approved facility" is not a status the FDA gives. Because the facility is not named, we could not check its inspection record or any certificate.</p>
+    <p>NIH also notes that some probiotic products have been found to contain microbes other than those on the label.<sup><a href="#r-nccih">2</a></sup> We have no evidence of that for ProDentim. It is a reason to buy only through the vendor's own checkout and to compare the label with what was advertised.</p>
+  </section>
+
+  <section class="art-sec" id="doctor">
+    <h2>The "doctor-formulated" claim</h2>
+    <p>The sales page calls ProDentim a "doctor-formulated" mix but does not name the doctor, their specialty or their role. We could not check it. Under US advertising guidance, health claims need competent and reliable scientific evidence,<sup><a href="#r-ftcHealth">3</a></sup> and an unnamed expert is not evidence.</p>
+  </section>
+
+  <section class="art-sec" id="signals">
+    <h2>What checks out and what does not</h2>
+    <div class="cmp">
+      <div class="eval eval-a">
+        <h3>What we could confirm</h3>
+        <ul>
+          <li>Payment through ClickBank's checkout, a large US retailer.</li>
+          <li>Published refund policy: {product.guaranteeDays} days from delivery.</li>
+          <li>US phone numbers and a US returns address.</li>
+          <li>A one-time payment, with no subscription, according to the vendor.</li>
+        </ul>
+      </div>
+      <div class="eval eval-b">
+        <h3>What we could not confirm</h3>
+        <ul>
+          <li>The company name, manufacturer and doctor behind the product.</li>
+          <li>The "FDA-approved facility" and purity-testing claims.</li>
+          <li>The "95,000 reviews" figure. Trustpilot showed 1.9 out of 5 from 101 reviews.<sup><a href="#r-trustpilot">4</a></sup></li>
+          <li>Any clinical trial of ProDentim itself.</li>
+        </ul>
+      </div>
+    </div>
+    <p>Buyer reports are covered in <PageLink to="complaints" text="ProDentim complaints and reviews" />, and the evidence in <PageLink to="works" text="does ProDentim work?" /></p>
+  </section>
+
+  <section class="art-sec" id="protect">
+    <h2>How to protect yourself</h2>
+    <ol>
+      <li>Pay only on a page ending in <code>pay.clickbank.net</code>. See <PageLink to="whereToBuy" text="where to buy ProDentim" />.</li>
+      <li>Save the order confirmation, tracking email and delivery date.</li>
+      <li>Check the bottle label for the name of the company responsible for the product.</li>
+      <li>If something goes wrong, contact order support or ClickBank. Our <PageLink to="support" text="customer service and refund guide" /> has the steps.</li>
+    </ol>
+    <p><AffiliateButton text="See current ProDentim packages" placement="maker" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['fdaSupplementsQa', 'nccih', 'ftcHealth', 'trustpilot']} />
+  </section>
+</ArticleLayout>

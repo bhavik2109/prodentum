@@ -199,4 +199,14 @@ export const citations = {
     text: 'US Food and Drug Administration. Questions and answers on dietary supplements (content current as of 27 August 2026).',
     url: 'https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements',
   },
+  nidcrGumDisease: {
+    id: 'nidcrGumDisease',
+    text: 'National Institute of Dental and Craniofacial Research. Periodontal (gum) disease (read 4 December 2026).',
+    url: 'https://www.nidcr.nih.gov/health-info/gum-disease',
+  },
+  nidcrDecay: {
+    id: 'nidcrDecay',
+    text: 'National Institute of Dental and Craniofacial Research. Tooth decay (read 4 December 2026).',
+    url: 'https://www.nidcr.nih.gov/health-info/tooth-decay',
+  },
 };
