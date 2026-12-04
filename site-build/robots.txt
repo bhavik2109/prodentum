@@ -1,0 +1,3 @@
+# Pre-launch: crawling blocked until written affiliate approval is on file.
+User-agent: *
+Disallow: /
