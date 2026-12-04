@@ -4,6 +4,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
 import PriceCards from '../components/PriceCards.astro';
+import BuyerReports from '../components/BuyerReports.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 
 const base = product.prices.packs[0].perBottle;
@@ -13,7 +14,7 @@ const rows = product.prices.packs.map((p) => {
   const save = p.bottles * base - total;
   return { ...p, total, save, pct: Math.round(((base - p.perBottle) / base) * 100) };
 });
-const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "label": "Bonuses"}, {"id": "discounts", "label": "Discounts and coupon codes"}, {"id": "which-pack", "label": "Which package to choose"}, {"id": "refund", "label": "Refund conditions"}, {"id": "where-to-buy", "label": "Where to buy"}, {"id": "before-you-order", "label": "Before you order"}, {"id": "refs-h", "label": "References"}];
+const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "label": "Bonuses"}, {"id": "discounts", "label": "Discounts and coupon codes"}, {"id": "which-pack", "label": "Which package to choose"}, {"id": "refund", "label": "Refund conditions"}, {"id": "buyers", "label": "What buyers report"}, {"id": "where-to-buy", "label": "Where to buy"}, {"id": "before-you-order", "label": "Before you order"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
   heroArt="pack6"
@@ -79,6 +80,11 @@ const toc = [{"id": "prices", "label": "Prices by package"}, {"id": "bonuses", "
     </ol>
     <p><strong>One inconsistency to be aware of:</strong> the FAQ on the sales page says you can "return what you haven't used", while the refund policy page says to return all bottles whether opened or not. Ask the vendor to confirm in writing before you order, and keep your order confirmation, tracking details and any reply.</p>
     <p>Order support goes through ClickBank, the retailer that processes the sale, and product questions go to the vendor's support email, both listed on the vendor's refund page.</p>
+  </section>
+
+  <section class="art-sec" id="buyers">
+    <h2>What buyers report</h2>
+    <BuyerReports placement="price-buyers" />
   </section>
 
   <section class="art-sec" id="where-to-buy">

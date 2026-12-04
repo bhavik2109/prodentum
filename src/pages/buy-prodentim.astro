@@ -3,6 +3,7 @@ import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
+import BuyerReports from '../components/BuyerReports.astro';
 import { product, pricesCheckedLabel } from '../data/product';
 
 const packs = product.prices.packs;
@@ -21,6 +22,7 @@ const toc = [
   { id: 'checkout', label: 'Step 3: check the checkout' },
   { id: 'after', label: 'Step 4: after you pay' },
   { id: 'refund', label: 'If you want a refund' },
+  { id: 'buyers', label: 'What buyers report' },
   { id: 'faq-h', label: 'FAQ' },
 ];
 ---
@@ -105,6 +107,11 @@ const toc = [
     <p>Email the vendor's support with "Refund Request" in the subject line within {product.guaranteeDays} days of delivery, then post back every bottle, opened or not, with the packing slip. You pay the return postage, and the vendor says it processes the refund 5 to 10 days after the parcel arrives. The sales page says you can return what you have not used, but the refund page says all bottles, so ask support in writing which rule applies to your order. Step-by-step help and phone numbers: <PageLink to="support" text="ProDentim customer service and refunds" />.</p>
     <p><AffiliateButton text="Check current ProDentim packages" placement="buy-bottom" /></p>
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec" id="buyers">
+    <h2>What buyers report</h2>
+    <BuyerReports placement="buy-buyers" />
   </section>
 
   <section class="art-sec">

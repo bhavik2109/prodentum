@@ -8,6 +8,7 @@ import HeroProduct from '../components/HeroProduct.astro';
 import PriceCards from '../components/PriceCards.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
+import BuyerReports from '../components/BuyerReports.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 import { guides } from '../data/guides';
 import { pages } from '../data/pages';
@@ -149,8 +150,13 @@ const faq = [
     <p class="center meta">Details: <PageLink to="safety" text="ProDentim side effects and safety" /></p>
   </div></section>
 
+  <section class="sec sec-white" id="buyers" aria-labelledby="buyers-h"><div class="wrap h2-narrow">
+    <div class="sec-head center"><p class="eyebrow">Buyer feedback</p><h2 id="buyers-h">What ProDentim buyers report</h2></div>
+    <BuyerReports placement="home-buyers" />
+  </div></section>
+
   <!-- 17. FAQ -->
-  <section class="sec sec-white"><div class="wrap"><Faq items={faq} heading="ProDentim FAQ" /></div></section>
+  <section class="sec sec-mint"><div class="wrap"><Faq items={faq} heading="ProDentim FAQ" /></div></section>
 
   <!-- 18. Verdict -->
   <section class="sec h2-verdict" aria-labelledby="verdict-h"><div class="wrap h2-narrow">

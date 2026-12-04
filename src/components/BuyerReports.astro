@@ -1,0 +1,19 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+import PageLink from './PageLink.astro';
+import { product } from '../data/product';
+const { placement } = Astro.props as { placement: string };
+---
+<p>We have not collected customer reviews of our own, and we do not reproduce the seller's testimonials. This is what we found on 4 December 2026.</p>
+<div class="tbl"><table>
+  <caption>What is public about buyer experience</caption>
+  <thead><tr><th scope="col">Source</th><th scope="col">What it shows</th><th scope="col">The catch</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Vendor sales page</th><td>Three testimonials marked as verified purchases, and a rating "based on 95,000 reviews"</td><td>No source, platform or date is given, so we cannot check either</td></tr>
+    <tr><th scope="row">Trustpilot (prodentim.com)</th><td>1.9 out of 5 from 101 reviews: 81% one star and 11% five stars</td><td>A small, old sample with 2 reviews in the previous 12 months. The profile is unclaimed and the company has not invited reviews</td></tr>
+  </tbody>
+</table></div>
+<p>The most common complaints on Trustpilot were no noticeable results, difficulty getting refunds and unanswered messages. A minority of reviewers reported benefits. <a href="https://www.trustpilot.com/review/prodentim.com" rel="noopener noreferrer nofollow" target="_blank">Read the reviews on Trustpilot<span class="sr-only"> (opens in a new tab)</span></a> or our <PageLink to="complaints" text="ProDentim complaints guide" />.</p>
+<p><strong>If you decide to try it,</strong> note your delivery date. To ask for a refund, email the vendor within {product.guaranteeDays} days of delivery and post back every bottle, opened or not, at your own cost. See the <PageLink to="support" text="refund steps and phone numbers" />.</p>
+<p class="buyers-cta"><AffiliateButton text="Check today's price" placement={placement} /></p>
+<p class="cta-note buyers-cta">Affiliate link. We are not the vendor. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
