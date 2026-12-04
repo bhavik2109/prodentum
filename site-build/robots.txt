@@ -1,3 +1,4 @@
-# Pre-launch: crawling blocked until written affiliate approval is on file.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://us-prodentimofficial.com/sitemap-index.xml
