@@ -5,6 +5,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
+import PriceCards from '../components/PriceCards.astro';
 import { product, pricesCheckedLabel } from '../data/product';
 
 const packs = product.prices.packs;
@@ -75,7 +76,7 @@ const toc = [
       <li>Click an order button and look at the address bar before you type anything. The vendor's checkout ends in <code>pay.clickbank.net</code>.</li>
       <li>Scroll to the bottom of the sales page. The vendor's footer says ClickBank is the retailer and names Click Sales, Inc. in Boise, Idaho.</li>
       <li>Open the refund page. The vendor's lists {product.guaranteeDays} days from delivery, the phone numbers 1-800-390-6035 and +1 208-345-4245, and a returns address at 285 Northeast Ave, Tallmadge, Ohio.</li>
-      <li>Compare the offer. The vendor's page sells 30-tablet bottles in packs of 2, 3 or 6, at the prices in the table below.</li>
+      <li>Compare the offer. The vendor's page sells 30-tablet bottles in packs of 2, 3 or 6, at the prices shown below.</li>
       <li>Check the padlock and the spelling of the address. A single extra letter in a domain name is easy to miss.</li>
     </ol>
   </section>
@@ -93,14 +94,9 @@ const toc = [
 
   <section class="art-sec" id="prices">
     <h2>Prices on the vendor page</h2>
-    <div class="tbl"><table>
-      <caption>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026</caption>
-      <thead><tr><th scope="col">Pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">US shipping</th></tr></thead>
-      <tbody>
-        {packs.map((p) => <tr><th scope="row">{p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.shipping}</td></tr>)}
-      </tbody>
-    </table></div>
-    <p class="meta">Totals are our arithmetic. Confirm the final total at checkout. More detail: <PageLink to="price" text="ProDentim price and packages" />.</p>
+    <p>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026.</p>
+    <PriceCards placement="official-site" />
+    <p class="meta">Totals and savings are our arithmetic. Confirm the final total at checkout. More detail: <PageLink to="price" text="ProDentim price and packages" />.</p>
   </section>
 
   <section class="art-sec" id="after">

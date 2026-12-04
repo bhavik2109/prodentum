@@ -30,5 +30,7 @@ Drop the vendor's images here (bottle renders, pack shots, seals, ebook covers).
 | testimonial-theo-franklin.webp | vendor sales page, image "face-theo-franklin.png" | 2026-12-04 |
 | testimonial-stars.webp | vendor sales page, image "stars.png" | 2026-12-04 |
 | vendor-user-photos.webp | vendor sales page, image "vendor-user-photos.png" (resized to 1200px wide) | 2026-12-04 |
+| prodentim-strawberry.webp | vendor text presentation zip, image "imgi_10_prodentim-strawberry.png" | 2026-12-04 |
+| bonuses-trio.webp | vendor text presentation zip, image "imgi_33_bonuses.png" | 2026-12-04 |
 
 Not used on purpose: the "doctor" photo, the news and reference logo wall. They would present unverifiable medical endorsements or media authority as ours.

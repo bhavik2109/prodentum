@@ -62,12 +62,15 @@ const toc = [
 
   <section class="art-sec" id="order">
     <h2>Orders, shipping and tracking</h2>
-    <p>The vendor says each order is a one-time payment, with no recurring shipments or charges. Orders ship the next business day after payment is confirmed, and an email with a tracking number and link arrives within 60 hours. If you entered the wrong address, the vendor asks you to email support as soon as possible.</p>
+    <p class="ship-p"><img class="ship-badge" src="/vendor/free-shipping.webp" width="260" height="260" alt="Fast and free shipping badge from the vendor, which applies to the 3- and 6-bottle packs on the offer page" loading="lazy" decoding="async" />The vendor says each order is a one-time payment, with no recurring shipments or charges. Orders ship the next business day after payment is confirmed, and an email with a tracking number and link arrives within 60 hours. If you entered the wrong address, the vendor asks you to email support as soon as possible.</p>
     <p>Delivery in the US: {product.shipping.us} Other countries: {product.shipping.intl}.</p>
   </section>
 
   <section class="art-sec" id="refund-steps">
-    <h2>How to get a refund</h2>
+    <div class="guar">
+      <img class="seal" src="/vendor/guarantee-60-days.webp" width="260" height="260" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:116px;height:116px" />
+      <div><h2>How to get a refund</h2><p>The vendor offers a {product.guaranteeDays}-day refund window counted from delivery. Follow these steps in order:</p></div>
+    </div>
     <ol>
       <li><strong>Check the date.</strong> You have {product.guaranteeDays} days from the day the order was delivered. Your tracking link shows the delivery date.</li>
       <li><strong>Email support.</strong> Put "Refund Request" in the subject line and say you want a refund.</li>

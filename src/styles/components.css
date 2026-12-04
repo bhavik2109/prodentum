@@ -206,7 +206,10 @@ figure.hero-product figcaption{margin-top:.5rem;font-size:.8125rem;color:#c9ddd8
 .guar-card .seal,.guar .seal{object-fit:contain;flex:none}
 .bonus-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:1rem 0}
 .bonus-img{width:100%;height:auto;border-radius:var(--r-sm);border:1px solid var(--line)}
-@media(max-width:44rem){.bonus-row{grid-template-columns:1fr}}
+.bonus-trio{display:grid;grid-template-columns:13rem 1fr;gap:1.25rem;align-items:center;margin:1.25rem 0;padding:1.1rem 1.25rem;background:var(--mint);border:1px solid var(--line);border-radius:var(--r)}
+.bonus-trio img{display:block;width:100%;height:auto}
+.bonus-trio p{margin:0}
+@media(max-width:44rem){.bonus-row{grid-template-columns:1fr}.bonus-trio{grid-template-columns:1fr;text-align:left}.bonus-trio img{max-width:16rem;margin:0 auto}}
 .ship-p{overflow:hidden}.ship-badge{float:right;width:5.5rem;height:5.5rem;margin:0 0 .5rem 1rem}
 .seller-badges{margin:1.25rem auto;max-width:var(--reading);text-align:center}
 .seller-badges img{display:block;width:100%;height:auto;margin:0 auto .5rem}
@@ -349,6 +352,11 @@ figure.hero-product figcaption{margin-top:.5rem;font-size:.8125rem;color:#c9ddd8
 /* ---------- Early buy box, hero note ---------- */
 .early-cta{margin:1.5rem 0 0;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--mint);text-align:center}
 .early-cta p{margin:0 0 .75rem}.early-cta .cta-note{margin:.6rem 0 0}
+.early-cta.early-cta-prod{display:flex;align-items:center;justify-content:center;gap:1.5rem;text-align:left}
+.early-cta-img{width:7.5rem;height:auto;flex:none;display:block;filter:drop-shadow(0 6px 14px rgba(13,59,42,.15))}
+.early-cta-body{min-width:0}
+.early-cta-prod .btn{margin:.2rem 0 0}
+@media(max-width:38rem){.early-cta.early-cta-prod{flex-direction:column;text-align:center;gap:.75rem}.early-cta-img{width:6.25rem}}
 .hero-aff{font-size:.8125rem;color:#c9ddd8;margin:.6rem 0 0}
 
 /* ---------- Phones: tables stack into rows, no hidden columns ---------- */

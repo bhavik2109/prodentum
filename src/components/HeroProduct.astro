@@ -2,6 +2,7 @@
 const { kind = 'product' } = Astro.props as { kind?: string };
 const imgs: Record<string, { src: string; w: number; h: number; alt: string; cls?: string }> = {
   product: { src: 'product-hero.webp', w: 900, h: 768, alt: 'ProDentim bottle with mint leaves and strawberries' },
+  strawberry: { src: 'prodentim-strawberry.webp', w: 1047, h: 843, alt: 'Two ProDentim bottles with fresh strawberries and strawberry flower' },
   pack3: { src: 'pack-3-bottles.webp', w: 700, h: 667, alt: 'Three bottles of ProDentim' },
   pack6: { src: 'pack-6-bottles.webp', w: 800, h: 611, alt: 'Six bottles of ProDentim with three ebooks' },
   blend: { src: 'blend.webp', w: 640, h: 497, alt: 'Powdered ingredients in measuring scoops', cls: 'hp-card' },

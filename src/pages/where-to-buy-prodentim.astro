@@ -5,6 +5,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
+import PriceCards from '../components/PriceCards.astro';
 import { product, pricesCheckedLabel } from '../data/product';
 
 const packs = product.prices.packs;
@@ -85,16 +86,9 @@ const toc = [
 
   <section class="art-sec" id="price">
     <h2>What it costs from the vendor</h2>
-    <div class="tbl"><table>
-      <caption>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026</caption>
-      <thead><tr><th scope="col">Pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">Supply</th><th scope="col">US shipping</th></tr></thead>
-      <tbody>
-        {packs.map((p) => <tr><th scope="row">{p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.supplyDays} days</td><td>{p.shipping}</td></tr>)}
-      </tbody>
-    </table></div>
-    <p class="meta">Totals are our arithmetic. Prices change, so confirm at checkout. Full comparison: <PageLink to="price" text="ProDentim price and packages" />. Not sure what the product is? Start with <PageLink to="what" text="what is ProDentim?" /></p>
-    <p><AffiliateButton text="Go to the ProDentim sales page" placement="where-to-buy" /></p>
-    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <p>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026.</p>
+    <PriceCards placement="where-to-buy" />
+    <p class="meta">Totals and savings are our arithmetic. Prices change, so confirm at checkout. Full comparison: <PageLink to="price" text="ProDentim price and packages" />. Not sure what the product is? Start with <PageLink to="what" text="what is ProDentim?" /></p>
   </section>
 
   <section class="art-sec">
