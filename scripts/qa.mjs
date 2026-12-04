@@ -103,7 +103,7 @@ if (affCount === 0) fail('affiliate', 'no affiliate links found');
 
 // launch blockers (do not fail the build; listed so they are not forgotten)
 if (!contactEmail) blockers.push('site.contactEmail is empty (contact page has no address)');
-if (!launched) blockers.push('site.launched=false: site is noindex and robots-blocked until written affiliate approval');
+if (!launched) blockers.push('site.launched=false: site is noindex and robots-blocked');
 
 console.log(`Pages checked: ${htmlFiles.length}, affiliate links: ${affCount}`);
 if (warns.length) console.log('\nWARN\n' + warns.map((w) => ' - ' + w).join('\n'));

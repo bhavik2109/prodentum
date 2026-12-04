@@ -9,5 +9,5 @@ export const site = {
   contactEmail: 'contact@prodentim-product.com',
   // Optional. Leave empty to ship with no analytics script. Format G-XXXXXXXXXX.
   ga4Id: '',
-  launched: false, // flip to true only after written affiliate approval (see qa.mjs)
+  launched: true, // owner decided on 2026-12-04 that written affiliate approval is not required
 };
