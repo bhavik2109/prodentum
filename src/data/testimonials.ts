@@ -1,6 +1,6 @@
 export interface VendorTestimonial {
   name: string;
-  initials: string;
+  avatar: string;
   location: string;
   headline: string;
   quote: string;
@@ -18,7 +18,7 @@ export const vendorTestimonialsCheckedLabel = '4 December 2026';
 export const vendorTestimonials: VendorTestimonial[] = [
   {
     name: 'Sam Perkin',
-    initials: 'SP',
+    avatar: 'testimonial-sam-perkin.webp',
     location: 'Dallas, USA',
     headline: 'Sam Perkin is enjoying better oral health...',
     quote:
@@ -28,7 +28,7 @@ export const vendorTestimonials: VendorTestimonial[] = [
   },
   {
     name: 'Portia Thompson',
-    initials: 'PT',
+    avatar: 'testimonial-portia-thompson.webp',
     location: 'Florida, USA',
     headline: 'Portia Thompson loves her fresh breath...',
     quote:
@@ -38,7 +38,7 @@ export const vendorTestimonials: VendorTestimonial[] = [
   },
   {
     name: 'Theo Franklin',
-    initials: 'TF',
+    avatar: 'testimonial-theo-franklin.webp',
     location: 'Chicago, USA',
     headline: "Theo Franklin doesn't spend fortunes on dentists...",
     quote:

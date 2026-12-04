@@ -25,5 +25,10 @@ Drop the vendor's images here (bottle renders, pack shots, seals, ebook covers).
 | bonus-1-bad-breath-gone.webp | vendor offer page, image "bonus1.png" | 2026-11-18 |
 | bonus-2-hollywood-white-teeth.webp | vendor offer page, image "bonus2.png" | 2026-11-18 |
 | bonus-3-at-home-oral-reset.webp | vendor offer page, image "bonus3.png" | 2026-11-18 |
+| testimonial-sam-perkin.webp | vendor sales page, image "face-sam-perkin.png" | 2026-12-04 |
+| testimonial-portia-thompson.webp | vendor sales page, image "face-portia-thompson.png" | 2026-12-04 |
+| testimonial-theo-franklin.webp | vendor sales page, image "face-theo-franklin.png" | 2026-12-04 |
+| testimonial-stars.webp | vendor sales page, image "stars.png" | 2026-12-04 |
+| vendor-user-photos.webp | vendor sales page, image "vendor-user-photos.png" (resized to 1200px wide) | 2026-12-04 |
 
-Not used on purpose: testimonial photos and star ratings, the "doctor" photo, the news and reference logo wall, review collage images. They would present unverifiable proof or endorsements as ours.
+Not used on purpose: the "doctor" photo, the news and reference logo wall. They would present unverifiable medical endorsements or media authority as ours.
