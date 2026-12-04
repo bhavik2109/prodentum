@@ -4,11 +4,12 @@ import { join, relative } from 'node:path';
 
 const dist = 'dist';
 const AFF = 'https://6b119dlfe2jmxi4ayff6vdy9f8.hop.clickbank.net/?&tid=org';
+const AFF_PROVADENT = 'http://dentalsugarhack.com?&shield=43a73fdfj5llj80mum25k9-r7a&tid=org';
 const siteSrc = readFileSync('src/data/site.ts', 'utf8');
 const contactEmail = /contactEmail:\s*'([^']*)'/.exec(siteSrc)?.[1] ?? '';
 const launched = /launched:\s*true/.test(siteSrc);
 const banned = /\b(scam|scams|fraud|legit|legitimate|miracle|breakthrough|official website|limited time|act now|hurry|countdown|only \d+ left)\b/i;
-const vendorHosts = /(prodentim101\.com|myprodentim101\.com|clkbank\.com|pay\.clickbank)/i;
+const vendorHosts = /(prodentim101\.com|myprodentim101\.com|clkbank\.com|pay\.clickbank|dentalsugarhack\.com|getprovadent\.com)/i;
 
 const fails = [], warns = [], blockers = [];
 const fail = (p, m) => fails.push(`${p}: ${m}`);
@@ -62,6 +63,12 @@ for (const f of htmlFiles) {
     if (decoded === AFF) {
       affCount++;
       if (!/rel="[^"]*sponsored/.test(attrs)) fail(url, 'affiliate link missing rel=sponsored');
+      continue;
+    }
+    if (decoded === AFF_PROVADENT) {
+      affCount++;
+      if (!/rel="[^"]*sponsored/.test(attrs)) fail(url, 'ProvaDent affiliate link missing rel=sponsored');
+      if (url !== '/prodentim-vs-provadent/') fail(url, 'ProvaDent affiliate link outside the comparison page');
       continue;
     }
     if (vendorHosts.test(decoded)) { fail(url, `non-affiliate vendor/checkout link: ${decoded}`); continue; }

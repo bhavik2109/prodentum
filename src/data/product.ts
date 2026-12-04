@@ -209,4 +209,9 @@ export const citations = {
     text: 'National Institute of Dental and Craniofacial Research. Tooth decay (read 4 December 2026).',
     url: 'https://www.nidcr.nih.gov/health-info/tooth-decay',
   },
+  riley2015: {
+    id: 'riley2015',
+    text: 'Riley P, Moore D, Ahmed F, Sharif MO, Worthington HV. Xylitol-containing products for preventing dental caries in children and adults. Cochrane Database Syst Rev. 2015;(3):CD010743.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/25809586/',
+  },
 };

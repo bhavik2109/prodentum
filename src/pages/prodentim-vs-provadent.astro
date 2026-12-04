@@ -1,0 +1,172 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product, pricesCheckedLabel } from '../data/product';
+import { provadent, provadentCheckedLabel } from '../data/provadent';
+import { provadentAffiliateUrl, affiliateRel } from '../data/affiliate';
+
+const pd = product.prices.packs;
+const pv = provadent.prices.packs;
+const perDay = (perBottle, days) => (perBottle / days).toFixed(2);
+const faq = [
+  { q: 'Which is better, ProDentim or ProvaDent?', a: 'Neither has been shown to work in a published trial, so neither is proven better. ProDentim names its three probiotic species and one strain code. ProvaDent names none of its four strains. ProvaDent names the company on its bottle, Adem Naturals, while ProDentim names no company. The lowest price, $49 a bottle for six, is the same.' },
+  { q: 'Are ProDentim and ProvaDent made by the same company?', a: 'We cannot say. Both vendors give the same returns address, 285 Northeast Ave in Tallmadge, Ohio. ProvaDent names Adem Naturals at that address, while ProDentim names no company. A shared address may be a shared warehouse and does not prove common ownership.' },
+  { q: 'How many tablets a day do you take?', a: 'ProDentim: one tablet each morning, chewed slowly. ProvaDent: two tablets a day, after breakfast and before bed. Both bottles last about 30 days at those doses.' },
+  { q: 'Which one has xylitol?', a: 'ProvaDent lists organic xylitol. ProDentim does not list it. A 2015 Cochrane review found low-quality evidence that fluoride toothpaste with xylitol may help prevent decay in children, and too little evidence to judge other xylitol products.' },
+  { q: 'Do both have a money-back guarantee?', a: `Both offer 60 days. ProDentim's refund page says the ${product.guaranteeDays} days start at delivery and that all bottles must be returned. ProvaDent's pages do not say when its 60 days start or whether all bottles must go back. Both say you pay return postage.` },
+  { q: 'Are ProDentim or ProvaDent sold on Amazon?', a: 'Both vendors\' affiliate rules forbid reselling on marketplaces such as Amazon and eBay, so listings there are not from the vendors and their refunds would not apply.' },
+];
+const toc = [
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'ingredients', label: 'Ingredients compared' },
+  { id: 'evidence', label: 'Evidence' },
+  { id: 'price', label: 'Price compared' },
+  { id: 'refund', label: 'Refunds and support' },
+  { id: 'company', label: 'Who is behind each' },
+  { id: 'claims', label: 'Claims to treat with care' },
+  { id: 'verdict', label: 'Which to choose' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="strains"
+  title="ProDentim vs ProvaDent: Ingredients, Price and Evidence"
+  description="ProDentim vs ProvaDent compared from both vendor pages: probiotic strains, other ingredients, dose, price per day, refund terms and the company behind each."
+  path="/prodentim-vs-provadent/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim vs ProvaDent: ingredients, price, refunds and evidence compared"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'ProDentim vs ProvaDent', path: '/prodentim-vs-provadent/' }]}
+  h1="ProDentim vs ProvaDent: which oral probiotic? (2026)"
+  category="Comparison"
+  toc={toc}
+  related={['alternatives', 'ingredients', 'works']}
+  art="probiotic"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> neither ProDentim nor ProvaDent has a published clinical trial, so neither has been shown to work. <strong>ProDentim discloses more about its probiotics</strong>: three named species and one strain code, BL-04, against ProvaDent's four unnamed strains. <strong>ProvaDent discloses more about its company</strong>: Adem Naturals is on the bottle. Both cost $49 a bottle in the 6-bottle pack, both last about 30 days a bottle, both offer 60 days to ask for a refund, and both send returns to the same address in Ohio.</p>
+    <div class="callout" role="note"><p><strong>Disclosure:</strong> we are an independent review site, not the vendor of either product. We have affiliate links for both, so we may earn a commission whichever you buy, at no extra cost to you. We read both vendors' sales, refund and shipping pages through those links on {provadentCheckedLabel}. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></div>
+  </section>
+
+  <section class="art-sec" id="at-a-glance">
+    <h2>At a glance</h2>
+    <div class="tbl"><table>
+      <caption>ProDentim vs ProvaDent, from each vendor's pages ({provadentCheckedLabel})</caption>
+      <thead><tr><th scope="col"></th><th scope="col">ProDentim</th><th scope="col">ProvaDent</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Form</th><td>Chewable soft tablet</td><td>Chewable tablet</td></tr>
+        <tr><th scope="row">Tablets per bottle</th><td>{product.tabletsPerBottle}</td><td>{provadent.tabletsPerBottle}</td></tr>
+        <tr><th scope="row">Daily dose</th><td>1 tablet each morning</td><td>2 tablets, after breakfast and before bed</td></tr>
+        <tr><th scope="row">Probiotics</th><td>3 species named, 1 strain code (BL-04), 3.5 billion total</td><td>"4 strains", none named, no count</td></tr>
+        <tr><th scope="row">Other ingredients</th><td>Inulin, malic acid, tricalcium phosphate, peppermint</td><td>Xylitol, cranberry extract, purple carrot powder, "BioFresh Clean Complex"</td></tr>
+        <tr><th scope="row">Lowest price</th><td>${pd[pd.length - 1].perBottle} a bottle (6 bottles)</td><td>${pv[pv.length - 1].perBottle} a bottle (6 bottles)</td></tr>
+        <tr><th scope="row">Smallest order</th><td>{pd[0].bottles} bottles, ${pd[0].perBottle * pd[0].bottles} + $9.99 shipping</td><td>{pv[0].bottles} bottle, ${pv[0].perBottle * pv[0].bottles}</td></tr>
+        <tr><th scope="row">Refund window</th><td>{product.guaranteeDays} days from delivery</td><td>{provadent.guaranteeDays} days, start not stated</td></tr>
+        <tr><th scope="row">Company named</th><td>No</td><td>Adem Naturals</td></tr>
+        <tr><th scope="row">Published trial of the product</th><td>None found</td><td>None found</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="art-sec" id="ingredients">
+    <h2>Ingredients compared</h2>
+    <h3>Probiotics</h3>
+    <p>ProDentim lists <em>Lactobacillus paracasei</em>, <em>Lactobacillus reuteri</em> and <em>Bifidobacterium lactis</em> BL-04, with a total of 3.5 billion. Only BL-04 has a strain code, and we found no oral-health trial of BL-04. ProvaDent says it contains "4 strains of probiotics" and that some of them act against <em>Streptococcus mutans</em>, the bacterium most linked to tooth decay, but its sales page and affiliate page name no strains and give no count.</p>
+    <p>This matters because probiotic research applies to the strain tested, not to the species in general.<sup><a href="#r-nccih">1</a></sup> With ProDentim you can at least look up its species. With ProvaDent you cannot match anything to a study until you see a label. See <PageLink to="ingredients" text="ProDentim ingredients" /> for each ingredient in detail.</p>
+    <h3>Other ingredients</h3>
+    <ul>
+      <li><strong>Xylitol (ProvaDent).</strong> A sugar alcohol used in sugar-free gum and toothpaste. A 2015 Cochrane review found low-quality evidence that fluoride toothpaste containing xylitol may prevent more decay in children's permanent teeth than fluoride-only toothpaste, and said the evidence for other xylitol products, in children or adults, was too weak to judge.<sup><a href="#r-riley2015">2</a></sup> That review did not test ProvaDent, and the amount per tablet is not stated.</li>
+      <li><strong>"BioFresh Clean Complex" (ProvaDent).</strong> A proprietary blend that the vendor says destroys biofilm. Its contents are not listed, so it cannot be checked.</li>
+      <li><strong>Cranberry extract and purple carrot powder (ProvaDent).</strong> The sales page makes general claims for both. We did not find an oral-health trial of either in a tablet like this.</li>
+      <li><strong>Inulin, malic acid, tricalcium phosphate and peppermint (ProDentim).</strong> We found no human trial showing an oral-health benefit from any of them in a tablet. Malic acid is an acid, and acids can wear tooth surface in lab tests.<sup><a href="#r-meurman1991">3</a></sup></li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="evidence">
+    <h2>Evidence</h2>
+    <p>A PubMed search on 4 December 2026 found no study of ProvaDent, and our earlier searches found none of ProDentim. Reviews of many different oral probiotics have found modest benefits, mostly when added to professional gum treatment and over short periods.<sup><a href="#r-benavides2025">4</a></sup><sup><a href="#r-huang2022">5</a></sup> Those results do not transfer to either product. Under US advertising guidance, health claims need competent and reliable scientific evidence, usually trials in people.<sup><a href="#r-ftcHealth">6</a></sup></p>
+    <p>For teeth and gums, the measures with strong evidence are brushing twice a day with fluoride toothpaste, cleaning between the teeth and regular dental care.<sup><a href="#r-nidcrGumDisease">7</a></sup> See <PageLink to="alternatives" text="ProDentim alternatives" /> and <PageLink to="works" text="does ProDentim work?" /></p>
+  </section>
+
+  <section class="art-sec" id="price">
+    <h2>Price compared</h2>
+    <div class="tbl"><table>
+      <caption>Prices on each vendor's page (ProDentim read {pricesCheckedLabel} and re-checked 4 December 2026; ProvaDent read {provadentCheckedLabel})</caption>
+      <thead><tr><th scope="col">Product and pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">Supply</th><th scope="col">Per day</th></tr></thead>
+      <tbody>
+        {pd.map((p) => <tr><th scope="row">ProDentim, {p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}{p.shipping !== 'Free' ? ` + ${p.shipping}` : ''}</td><td>{p.supplyDays} days</td><td>${perDay(p.perBottle, 30)}</td></tr>)}
+        {pv.map((p) => <tr><th scope="row">ProvaDent, {p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.supplyDays} days</td><td>${perDay(p.perBottle, 30)}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p class="meta">Totals and per-day costs are our arithmetic at each vendor's stated dose, which gives about 30 days a bottle for both. Both pages show crossed-out "regular" prices that we cannot verify, so we do not repeat them. ProvaDent's price cards show free US shipping on 3 and 6 bottles, and its shipping page lists US delivery as free. Confirm the total at checkout.</p>
+    <p>ProvaDent lets you start with a single bottle for $69, while ProDentim's smallest pack on the page our link opens is two bottles. At six bottles the price is the same. ProDentim adds three ebooks to its 6-bottle pack, and ProvaDent adds two to its 3- and 6-bottle packs. More on ProDentim's packs: <PageLink to="price" text="ProDentim price" />.</p>
+  </section>
+
+  <section class="art-sec" id="refund">
+    <h2>Refunds and support</h2>
+    <div class="tbl"><table>
+      <caption>Refund and support terms from each vendor's pages</caption>
+      <thead><tr><th scope="col"></th><th scope="col">ProDentim</th><th scope="col">ProvaDent</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Window</th><td>{product.guaranteeDays} days from delivery</td><td>60 days, start not stated</td></tr>
+        <tr><th scope="row">What to send back</th><td>All bottles, opened or not, with the packing slip (refund page). Sales page says "what you haven't used"</td><td>Not stated. Sales page says a refund applies even if you did not use it</td></tr>
+        <tr><th scope="row">Return postage</th><td>You pay</td><td>You pay, or refuse the package on delivery</td></tr>
+        <tr><th scope="row">Phone</th><td>1-800-390-6035, +1 208-345-4245</td><td>{provadent.phone}</td></tr>
+        <tr><th scope="row">Returns address</th><td>285 Northeast Ave, Tallmadge, OH 44278</td><td>{provadent.returnsAddress}</td></tr>
+        <tr><th scope="row">International shipping</th><td>{product.shipping.intl}</td><td>{provadent.shipping.intl}</td></tr>
+      </tbody>
+    </table></div>
+    <p>Payment for both goes through ClickBank, which names itself as the retailer on both sales pages. ProDentim's full refund steps are in our <PageLink to="support" text="customer service and refund guide" />. For ProvaDent, ask support in writing when the 60 days start and which bottles must be returned, and keep the reply.</p>
+  </section>
+
+  <section class="art-sec" id="company">
+    <h2>Who is behind each</h2>
+    <p>ProvaDent's bottle image shows the brand Adem Naturals, and its shipping and refund pages say items ship from and return to Adem Naturals at 285 Northeast Ave, Tallmadge, Ohio. ProDentim's refund page gives the same street address but no company name, and its pages name no manufacturer. A shared address is consistent with a shared warehouse or fulfilment service, and on its own it does not show who owns either brand. See <PageLink to="maker" text="who makes ProDentim?" /></p>
+    <p>Both sales pages show quality badges. ProvaDent's say GMP certified, third-party tested and made in USA. ProDentim's say non-GMO and gluten-free and claim an "FDA-approved facility". Neither page names the facility or shows a certificate, so we could not check them. The FDA does not approve dietary supplements before they are sold.<sup><a href="#r-fdaSupplementsQa">8</a></sup></p>
+  </section>
+
+  <section class="art-sec" id="claims">
+    <h2>Claims to treat with care</h2>
+    <ul>
+      <li><strong>ProvaDent:</strong> it says all its ingredients "have been proven to be safe in clinical trials", but with the strains unnamed that cannot be checked. Testimonials say bleeding gums stopped within days. Bleeding gums are a sign of gum disease and need a dentist.<sup><a href="#r-nidcrGumDisease">7</a></sup> The browser-tab title of its sales page mentions a red dental foam, which does not match the tablet on sale.</li>
+      <li><strong>ProDentim:</strong> it calls its ingredients clinically proven, says it helps sinuses, allergies, sleep and digestion, and says it suits all ages and medical conditions. We found no evidence for these, and the trial it cites tested a different strain. Details in <PageLink to="works" text="does ProDentim work?" /></li>
+      <li><strong>Both:</strong> suggest ordinary toothpaste or mouthwash fall short. NIH's dental institute recommends fluoride toothpaste twice a day.<sup><a href="#r-nidcrGumDisease">7</a></sup></li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="verdict">
+    <h2>Which to choose</h2>
+    <p>On evidence, there is nothing to separate them: neither has been tested. If you still want to try one, these differences may decide it:</p>
+    <ul>
+      <li><strong>Want to know which probiotics you are taking?</strong> ProDentim names its species and one strain. ProvaDent names none.</li>
+      <li><strong>Want a named company?</strong> ProvaDent's bottle names Adem Naturals.</li>
+      <li><strong>Want to start small?</strong> ProvaDent sells a single bottle for $69. ProDentim starts at two bottles for $158 plus shipping.</li>
+      <li><strong>Prefer one tablet a day?</strong> ProDentim is one; ProvaDent is two.</li>
+      <li><strong>Want a clearly written refund policy?</strong> ProDentim's pages give more detail, though its sales and refund pages disagree on what to return.</li>
+    </ul>
+    <p>Whichever you choose, use it alongside brushing, flossing and dental visits, and read the <PageLink to="safety" text="safety information" /> first, especially if you are pregnant, immunocompromised or take medicine.</p>
+    <div class="cmp">
+      <div class="eval eval-a">
+        <h3>ProDentim</h3>
+        <p><AffiliateButton text="See ProDentim packages" placement="vs-provadent" /></p>
+      </div>
+      <div class="eval eval-b">
+        <h3>ProvaDent</h3>
+        <p><a class="btn alt" href={provadentAffiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="vs-provadent-pv">See ProvaDent packages<span class="sr-only"> (opens the ProvaDent vendor's sales page in a new tab; affiliate link)</span></a></p>
+      </div>
+    </div>
+    <p class="cta-note">Both are affiliate links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nccih', 'riley2015', 'meurman1991', 'benavides2025', 'huang2022', 'ftcHealth', 'nidcrGumDisease', 'fdaSupplementsQa']} />
+  </section>
+</ArticleLayout>

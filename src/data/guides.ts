@@ -18,4 +18,5 @@ export const guides: { key: PageKey; category: string; title: string; text: stri
   { key: 'dosage', category: 'How to use', title: 'How to take ProDentim', text: 'The vendor directions, timing, how long to test it inside the refund window, and what the label must confirm.', kind: 'faq', featured: false },
   { key: 'maker', category: 'Company', title: 'Who makes ProDentim?', text: 'Who sells it, who takes the payment, where returns go, and which company claims we could not check.', kind: 'safety', featured: false },
   { key: 'alternatives', category: 'Evidence', title: 'ProDentim alternatives with evidence', text: 'Dental care with strong evidence, studied probiotic strains, and how ProDentim compares.', kind: 'benefits', featured: false },
+  { key: 'vsProvadent', category: 'Comparison', title: 'ProDentim vs ProvaDent', text: 'Strains, other ingredients, dose, price per day, refunds and the company behind each, from both vendor pages.', kind: 'probiotic', featured: false },
 ];

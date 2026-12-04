@@ -16,6 +16,7 @@ export const pages = {
   dosage: { path: '/how-to-take-prodentim/', label: 'How to take ProDentim', live: true },
   maker: { path: '/who-makes-prodentim/', label: 'Who makes ProDentim?', live: true },
   alternatives: { path: '/prodentim-alternatives/', label: 'ProDentim alternatives', live: true },
+  vsProvadent: { path: '/prodentim-vs-provadent/', label: 'ProDentim vs ProvaDent', live: true },
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: true },
   oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: true },
   reuteri: { path: '/lactobacillus-reuteri-oral-health/', label: 'Lactobacillus reuteri for oral health', live: true },
