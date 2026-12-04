@@ -124,7 +124,7 @@ body.has-sticky{padding-bottom:4.5rem}
 .rv-jump a{display:flex;align-items:center;min-height:44px;white-space:nowrap;padding:.4rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--teal-900);text-decoration:none;border:1px solid var(--line);background:var(--cream)}
 .rv-jump a:hover{background:var(--mint)}
 .rv-author{padding:2rem 0 2.5rem}
-.legal-body{background:#fff;padding:clamp(1.5rem,4vw,3rem) 0 4rem}
+.legal-body{background:#fff;padding:clamp(1.5rem,4vw,3rem) 1.25rem 4rem}
 .ing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin:1.75rem 0}
 .ing-card{text-align:center;padding:0 0 1.25rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .ing-emblem{width:5.5rem;height:5.5rem;margin:1.5rem auto 1rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#8FC9AE,#1f9d55);color:#fff;font:400 1.9rem var(--font-head);border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}
