@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
@@ -43,6 +44,7 @@ const toc = [
   <section class="art-sec">
     <p><strong>Quick answer:</strong> the vendor recommends <strong>one tablet a day, chewed slowly in the morning</strong>. A bottle holds 30 tablets, so it lasts about a month. The vendor says results take 9 to 12 weeks and advises using it for at least 3 months, but its refund window is only {product.guaranteeDays} days from delivery. No study has tested ProDentim at any dose or time of day, so these are the seller's directions, not research findings.</p>
     <div class="callout" role="note"><p><strong>Where this comes from:</strong> the vendor's sales, contact and refund pages, read on 4 December 2026. We have not seen a bottle label. If the label on your bottle says something different, follow the label.</p></div>
+    <EarlyCta placement="dosage-top" />
   </section>
 
   <section class="art-sec" id="directions">

@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
@@ -23,6 +24,7 @@ const toc = [{"id": "use", "label": "Using ProDentim"}, {"id": "what", "label": 
 >
   <section class="art-sec">
     <p>Quick answers to common questions, grouped by topic. Where we could not confirm something, we say so instead of guessing. Details and sources are in the <PageLink to="review" text="full ProDentim review" />.</p>
+    <EarlyCta placement="faq-top" />
   </section>
 
   <section class="art-sec">

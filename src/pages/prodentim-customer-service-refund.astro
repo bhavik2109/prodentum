@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import EarlyCta from '../components/EarlyCta.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
@@ -41,6 +42,7 @@ const toc = [
   <section class="art-sec">
     <p><strong>Quick answer:</strong> for order questions, the vendor lists <strong>1-800-390-6035</strong> (US toll-free) and <strong>+1 208-345-4245</strong> (international). ClickBank, which processes the payment, runs its own order lookup site. To get a refund you must be within {product.guaranteeDays} days of delivery, email support with "Refund Request" in the subject, and post back all bottles with the packing slip at your own cost. The refund is processed 5 to 10 days after the vendor receives them.</p>
     <div class="callout" role="note"><p><strong>We are not ProDentim's customer service.</strong> We are not the vendor and cannot look up or change orders. Everything below comes from the vendor's sales, contact, shipping and refund pages, read on 4 December 2026. Terms can change.</p></div>
+    <EarlyCta placement="support-top" />
   </section>
 
   <section class="art-sec" id="contacts">
