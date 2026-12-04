@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the site, copy dist/ into site-build/ on master, commit and push master.
 # Only one branch (master) exists. On the Hostinger server, run:
-#   cd ~/prodentum-site && git fetch origin && git checkout -B master origin/master && cp -a site-build/. ~/domains/us-prodentimofficial.com/public_html/
+#   cd ~/prodentum-site && git remote set-branches origin master && git fetch origin && git checkout -f -B master origin/master && cp -a site-build/. ~/domains/us-prodentimofficial.com/public_html/
 # Usage (from the prodentim folder):  bash scripts/deploy-hostinger.sh
 set -euo pipefail
 
