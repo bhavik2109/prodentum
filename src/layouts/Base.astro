@@ -38,6 +38,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {site.bingVerify && <meta name="msvalidate.01" content={site.bingVerify} />}
+  {site.googleVerify && <meta name="google-site-verification" content={site.googleVerify} />}
   {!site.launched && <meta name="robots" content="noindex, nofollow" />}
   <link rel="preload" as="font" type="font/woff2" href={serifFont} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
