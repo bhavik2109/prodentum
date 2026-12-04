@@ -9,7 +9,7 @@ const faq = [
   { q: 'What is the ProDentim customer service phone number?', a: 'The vendor lists 1-800-390-6035 as its toll-free order support line in the US and +1 208-345-4245 for international callers. We read these on its contact page on 4 December 2026.' },
   { q: 'Is ProDentim a subscription?', a: 'The vendor says each order is a one-time payment with no recurring shipments or charges. Check your order confirmation, and contact order support if you see a charge you do not recognise.' },
   { q: 'How do I track my ProDentim order?', a: 'The vendor says orders ship the next business day and that a tracking email with a link arrives within 60 hours. If it does not, check your spam folder, then contact order support or look up the order on ClickBank\'s customer service site.' },
-  { q: 'Do I have to send back opened bottles to get a refund?', a: 'The refund policy page says to send back all bottles, empty or full, opened or not. The sales page FAQ says to return what you have not used. The pages conflict, so ask support in writing before you order if this matters to you.' },
+  { q: 'Do I have to send back opened bottles to get a refund?', a: 'The refund policy page says to send back all bottles, empty or full, opened or not. The sales page FAQ says to return what you have not used. The pages conflict, so ask support in writing before you order and keep the reply.' },
   { q: 'Is the original shipping cost refunded?', a: 'The vendor pages we read do not say. They do say that you pay the cost of return postage.' },
   { q: 'Is there a ProDentim login or account?', a: 'We found no customer account or login on the vendor pages. Orders are handled by email, the tracking link and ClickBank order lookup.' },
 ];
@@ -60,13 +60,8 @@ const toc = [
 
   <section class="art-sec" id="order">
     <h2>Orders, shipping and tracking</h2>
-    <ul>
-      <li><strong>One-time payment.</strong> The vendor says there are no recurring shipments or charges.</li>
-      <li><strong>Dispatch.</strong> Orders ship the next business day after payment is confirmed.</li>
-      <li><strong>Tracking.</strong> An email with a tracking number and link arrives within 60 hours.</li>
-      <li><strong>Delivery times and costs.</strong> US: {product.shipping.us} {product.shipping.intl}.</li>
-      <li><strong>Wrong address?</strong> The vendor asks you to email support as soon as possible.</li>
-    </ul>
+    <p>The vendor says each order is a one-time payment, with no recurring shipments or charges. Orders ship the next business day after payment is confirmed, and an email with a tracking number and link arrives within 60 hours. If you entered the wrong address, the vendor asks you to email support as soon as possible.</p>
+    <p>Delivery in the US: {product.shipping.us} Other countries: {product.shipping.intl}.</p>
   </section>
 
   <section class="art-sec" id="refund-steps">

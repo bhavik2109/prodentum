@@ -2,7 +2,7 @@
 import type { PageKey } from './pages';
 
 export const guides: { key: PageKey; category: string; title: string; text: string; kind: 'microbiome' | 'probiotic' | 'reuteri' | 'faq' | 'safety' | 'benefits'; featured?: boolean }[] = [
-  { key: 'microbiome', category: 'Oral health', title: 'The oral microbiome explained', text: 'What lives in your mouth, how balance relates to gum disease, and what actually protects it.', kind: 'microbiome' },
+  { key: 'microbiome', category: 'Oral health', title: 'The oral microbiome explained', text: 'What lives in your mouth, how balance relates to gum disease, and what protects it.', kind: 'microbiome' },
   { key: 'oralProbiotics', category: 'Oral probiotics', title: 'What are oral probiotics?', text: 'Types, what research has looked at, and how to judge any oral probiotic label.', kind: 'probiotic' },
   { key: 'reuteri', category: 'Ingredient research', title: 'Lactobacillus reuteri for oral health', text: 'Five studies compared: gums, breath and cavities, and why results do not carry over to ProDentim.', kind: 'reuteri' },
   { key: 'safety', category: 'Safety', title: 'ProDentim side effects and safety', text: 'Who should ask a clinician first, and what research says about probiotic risks.', kind: 'safety' },
