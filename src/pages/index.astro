@@ -1,230 +1,304 @@
 ---
 import Base from '../layouts/Base.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
-import Disclosure from '../components/Disclosure.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
 import HeroProduct from '../components/HeroProduct.astro';
-import ResearchCard from '../components/ResearchCard.astro';
 import PriceCards from '../components/PriceCards.astro';
-import StrainCards from '../components/StrainCards.astro';
-import FeatureArt from '../components/FeatureArt.astro';
 import GuideCard from '../components/GuideCard.astro';
-import VerdictBox from '../components/VerdictBox.astro';
 import StickyCta from '../components/StickyCta.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
-import { affiliateUrl, affiliateRel } from '../data/affiliate';
 import { guides } from '../data/guides';
 import { pages } from '../data/pages';
 
+const packs = product.prices.packs;
+const low = Math.min(...packs.map((p) => p.perBottle));
+const perDay = (low / product.tabletsPerBottle).toFixed(2);
+
+const glance = [
+  { q: 'What is it?', a: 'A chewable tablet sold as an oral probiotic. The seller lists three bacterial strains plus inulin, malic acid, tricalcium phosphate and peppermint.', to: 'what', link: 'What ProDentim is' },
+  { q: 'Does it work?', a: 'Nobody has published a trial of ProDentim itself. Some of its strains have small studies in other products, with mixed results.', to: 'works', link: 'The evidence, claim by claim' },
+  { q: 'Is it safe?', a: 'Probiotics have a long record of apparently safe use in healthy adults. People who are seriously ill, immunocompromised or pregnant should ask a doctor first.', to: 'safety', link: 'Side effects and safety' },
+  { q: 'What does it cost?', a: `$${packs[0].perBottle} to $${low} a bottle depending on the pack, read ${pricesCheckedLabel}. That is about $${perDay} a day at the lowest price.`, to: 'price', link: 'Price and packages' },
+  { q: 'How do I take it?', a: 'The vendor says one tablet a day, chewed slowly in the morning. A bottle holds 30 tablets.', to: 'dosage', link: 'Dosage and timing' },
+  { q: 'Can I get a refund?', a: `Yes, within ${product.guaranteeDays} days of delivery. You post every bottle back at your own cost and wait 5 to 10 days for the money.`, to: 'support', link: 'Refund steps and phone numbers' },
+];
+
 const faq = [
-  { q: 'Is there clinical proof that ProDentim works?', a: 'We found no clinical trial of ProDentim itself on PubMed or ClinicalTrials.gov (searched 17 November 2026). Some individual probiotic strains have been studied for oral health, but in other products and usually alongside professional dental treatment.' },
-  { q: 'Is this the official ProDentim website?', a: 'No. This is an information site, not the vendor. We earn a commission if you buy through our links, which is why we disclose it on every page.' },
-  { q: 'Who should talk to a clinician first?', a: 'Anyone with a weakened immune system or serious illness, and anyone who is pregnant, nursing or taking medication. Authoritative guidance on probiotic safety is in the references below.' },
+  { q: 'What is ProDentim?', a: 'An oral probiotic sold as a chewable tablet. The seller says each tablet holds 3.5 billion bacteria from three strains, along with inulin, malic acid, tricalcium phosphate and peppermint. We have not checked those figures against a bottle label.' },
+  { q: 'Is there clinical proof that ProDentim works?', a: `No. We searched PubMed and ClinicalTrials.gov on ${checkedOnLabel} and found no trial of the finished product. Studies on some of its strains used other products, often alongside professional dental treatment.` },
+  { q: 'How long before I notice anything?', a: `The vendor's contact page says 9 to 12 weeks, and its refund page says to use it for at least 3 months. The refund window is ${product.guaranteeDays} days from delivery, so plan your decision before day 60.` },
+  { q: 'Can ProDentim replace brushing or the dentist?', a: 'No. NIH recommends brushing twice a day with fluoride toothpaste and regular dental care. Only a professional cleaning removes hardened tartar.' },
+  { q: 'Does ProDentim contain fluoride?', a: 'Fluoride is not on the ingredient list the seller publishes, so keep using a fluoride toothpaste.' },
+  { q: 'What side effects have been reported?', a: 'We found no safety data for ProDentim itself. Probiotics and inulin can cause gas or bloating in some people, and peppermint can cause heartburn. Stop and ask a doctor if anything worries you.' },
+  { q: 'Who should not take it without advice?', a: 'Anyone with a weakened immune system or serious illness, anyone pregnant or breastfeeding, anyone on prescription medicine, and children.' },
+  { q: 'Is it a subscription?', a: 'The vendor says every order is a one-time payment with no repeat shipments or charges.' },
+  { q: 'Which pack is the best value?', a: `The 6-bottle pack is cheapest per bottle at $${low} and adds three ebooks, but it puts more money at risk before you know whether you like it.` },
+  { q: 'Where should I buy it?', a: 'Through the vendor\'s sales page, which takes payment on a ClickBank checkout ending in pay.clickbank.net. Marketplace listings are not covered by the vendor\'s refund.' },
+  { q: 'Is this site run by the seller?', a: 'No. We are an independent review site. Our buttons are affiliate links, so we may earn a commission if you buy, at no extra cost to you.' },
+  { q: 'How do I contact ProDentim support?', a: 'The vendor\'s refund page lists 1-800-390-6035 for US callers and +1 208-345-4245 for international callers, read on 4 December 2026.' },
 ];
 ---
 <Base
-  title="ProDentim: Ingredients, Evidence and Safety Overview"
-  description="A look at ProDentim: what is in it, what research does and does not show, safety notes and how the 60-day guarantee works. Not the vendor's site."
+  title="ProDentim Review 2026: Ingredients, Price, Evidence, Refund"
+  description="ProDentim reviewed: the three strains and what research found, prices per pack, how to take it, who should be careful, and how the 60-day refund works."
   path="/"
   type="article"
   datePublished="2026-11-17"
-  dateModified="2026-11-17"
-  schemaHeadline="ProDentim: a review of ingredients, evidence and safety"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim review 2026: ingredients, price, evidence and refund terms"
   bleed
 >
-  <!-- Hero -->
-  <section class="hero hero-dark" aria-labelledby="h1"><div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Dental wellness &amp; oral health</p>
-      <h1 id="h1">ProDentim: a look at the ingredients, evidence and safety</h1>
-      <p class="hero-sub">An independent check of the seller's claims</p>
-      <p class="lead">What is in ProDentim, what the research on its strains found, who should be careful, and what the refund terms say, with sources for each.</p>
-      <div class="hero-actions">
-        <a class="btn" href={pages.review.path}>Explore the review</a>
-        <a class="btn alt" href={pages.ingredients.path}>Understand the ingredients</a>
-        <a class="hero-seller" href={affiliateUrl} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="home-hero">Check the current price<span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+  <!-- 1. Hero -->
+  <section class="h2-hero" aria-labelledby="h1"><div class="wrap h2-hero-grid">
+    <div class="h2-hero-copy">
+      <p class="h2-kicker">Independent review · updated 4 December 2026</p>
+      <h1 id="h1">ProDentim review 2026: ingredients, price and what the research shows</h1>
+      <p class="h2-lede">ProDentim is a chewable oral probiotic sold online through ClickBank. We read the sales page, the refund terms and the studies behind each strain, so you can decide with the facts in front of you.</p>
+      <div class="h2-actions">
+        <AffiliateButton text="Check today's ProDentim price" placement="home-hero" />
+        <a class="btn btn-ghost" href="#glance">Start with the quick answers</a>
       </div>
-      <p class="hero-verdict"><strong>Short answer:</strong> no clinical trial of ProDentim itself exists. Research on some of its individual strains is mixed, and the seller's claims go further than that research. <a href={pages.review.path}>Read the full verdict</a></p>
-      <p class="hero-facts"><strong>From ${product.prices.packs[2].perBottle} per bottle</strong> · {product.guaranteeDays}-day refund policy · free shipping on 3- and 6-bottle packs <span><a href={pages.price.path}>Price and refund details</a></span></p>
-      <ul class="hero-badges" aria-label="What this site does">
-        <li>Sources linked</li><li>Claims checked</li><li>Prices dated</li><li>Refund explained</li><li>Safety notes</li>
+      <ul class="h2-chips" aria-label="Key points">
+        <li>3 named probiotic strains</li>
+        <li>1 chewable tablet a day</li>
+        <li>{product.guaranteeDays}-day refund from delivery</li>
       </ul>
+      <p class="h2-aff">Independent review site, not the vendor. Affiliate link: we may earn a commission at no extra cost to you. <a href="/affiliate-disclosure/">Disclosure</a></p>
     </div>
     <HeroProduct />
   </div></section>
 
-  <div class="wrap disc-strip"><Disclosure /></div>
-  <div class="wrap"><VerdictBox placement="home-verdict" /></div>
+  <!-- 2. Fact strip -->
+  <section class="h2-strip" aria-label="What the vendor states"><div class="wrap">
+    <ul>
+      <li><span class="ic" aria-hidden="true">1</span><span><strong>One tablet</strong> a day, chewed</span></li>
+      <li><span class="ic" aria-hidden="true">3</span><span><strong>Three strains</strong> named</span></li>
+      <li><span class="ic" aria-hidden="true">$</span><span><strong>One-time</strong> payment</span></li>
+      <li><span class="ic" aria-hidden="true">US</span><span><strong>Ships</strong> from the US</span></li>
+      <li><span class="ic" aria-hidden="true">60</span><span><strong>{product.guaranteeDays}-day</strong> refund</span></li>
+    </ul>
+    <p class="h2-strip-note">As stated by the vendor. We have not inspected a bottle.</p>
+  </div></section>
 
-  <!-- Key finding (pre-sell style block) -->
-  <section class="sec sec-white presell"><div class="wrap presell-grid">
-    <div class="presell-frame"><FeatureArt /></div>
-    <div>
-      <p class="presell-kicker">Key finding · searched {checkedOnLabel}</p>
-      <h2>No clinical trial of ProDentim itself exists</h2>
-      <p><strong>We found none in PubMed or ClinicalTrials.gov</strong> (searched {checkedOnLabel}). The vendor's sales page cites a periodontitis trial as support, but that 2018 study tested a different Bifidobacterium strain (HN019), not BL-04.<sup><a href="#r-invernici2018">1</a></sup></p>
-      <p><a class="btn" href={pages.review.path}>See how we checked</a></p>
+  <!-- 3. At a glance -->
+  <section class="sec sec-mint" id="glance" aria-labelledby="glance-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Quick answers</p><h2 id="glance-h">ProDentim at a glance</h2><p>The six questions most buyers ask, answered in two lines each.</p></div>
+    <div class="h2-glance">
+      {glance.map((g, i) => (
+        <article class="h2-qcard">
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <h3>{g.q}</h3>
+          <p>{g.a}</p>
+          <a href={pages[g.to as keyof typeof pages].path}>{g.link} →</a>
+        </article>
+      ))}
     </div>
   </div></section>
 
-  <!-- What it is + product overview -->
-  <section class="sec sec-white"><div class="wrap split">
+  <!-- 4. Key facts -->
+  <section class="sec sec-white" aria-labelledby="facts-h"><div class="wrap h2-narrow">
+    <div class="sec-head center"><p class="eyebrow">Key facts</p><h2 id="facts-h">ProDentim key facts</h2></div>
+    <div class="tbl"><table>
+      <caption class="sr-only">ProDentim key facts from the vendor's pages</caption>
+      <tbody>
+        <tr><th scope="row">Product type</th><td>Oral probiotic supplement</td></tr>
+        <tr><th scope="row">Format</th><td>Chewable tablet, 30 per bottle</td></tr>
+        <tr><th scope="row">Named strains</th><td>{product.strains.join(', ')}</td></tr>
+        <tr><th scope="row">Other ingredients</th><td>{product.otherIngredients.join(', ')}</td></tr>
+        <tr><th scope="row">Bacteria count</th><td>{product.strainTotal}</td></tr>
+        <tr><th scope="row">Directions</th><td>One tablet a day, chewed slowly in the morning</td></tr>
+        <tr><th scope="row">Price</th><td>${packs[0].perBottle} to ${low} a bottle ({pricesCheckedLabel})</td></tr>
+        <tr><th scope="row">Refund</th><td>{product.guaranteeDays} days from delivery, bottles posted back at your cost</td></tr>
+        <tr><th scope="row">Retailer</th><td>{product.retailer}</td></tr>
+        <tr><th scope="row">Trial of the product</th><td>None published that we could find</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <!-- 5. What is it -->
+  <section class="sec sec-mint" aria-labelledby="what-h"><div class="wrap h2-split">
+    <figure class="h2-figure"><img src="/vendor/blend.webp" width="640" height="497" alt="Powdered supplement ingredients in measuring scoops, image from the vendor" loading="lazy" decoding="async" /></figure>
     <div>
       <p class="eyebrow">The basics</p>
-      <h2>What ProDentim is</h2>
-      <p>ProDentim is marketed as an oral-health probiotic. The seller describes a "melting" tablet taken once a day. This site is for people deciding whether it is worth a closer look, such as someone comparing oral probiotics or checking the vendor's claims before buying.</p>
-      <p>Below are the ingredients with the research behind each one, safety notes, and the price, shipping and refund terms. The <PageLink to="review" text="full ProDentim review" /> has the detail.</p>
-      <p><a class="btn alt" href={pages.what.path}>What is ProDentim? The plain-English explainer</a></p>
-    </div>
-    <aside class="prodcard" aria-labelledby="po-h">
-      <p class="eyebrow">Product overview</p>
-      <h2 id="po-h">ProDentim</h2>
-      <p class="cat">Oral probiotic supplement</p>
-      <dl>
-        <div><dt>Format</dt><dd>{product.format}</dd></div>
-        <div><dt>Named strains</dt><dd>{product.strains.join('; ')}</dd></div>
-        <div><dt>Other ingredients listed</dt><dd>{product.otherIngredients.join(', ')}</dd></div>
-        <div><dt>Total count</dt><dd>{product.strainTotal}</dd></div>
-        <div><dt>Sold by</dt><dd>The vendor, through {product.retailer}</dd></div>
-      </dl>
-      <p class="meta">All of the above is the seller's description. We have not yet confirmed it against a physical bottle label, and sources disagree on how some ingredients are classified.</p>
-      <p><a class="btn" href={pages.review.path}>Read the full review</a></p>
-    </aside>
-  </div></section>
-
-  <!-- Explore the research -->
-  <section class="sec sec-mint" aria-labelledby="explore-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Explore</p><h2 id="explore-h">Explore the research</h2><p>Three places to start, each with sources and a clear note on what is still unknown.</p></div>
-    <div class="grid grid-3">
-      <ResearchCard icon="capsule" href={pages.ingredients.path} title="Ingredients and formula" text="Each listed ingredient, what research exists for it, and what the seller does not disclose." />
-      <ResearchCard icon="flask" href={pages.oralProbiotics.path} title="Oral probiotic research" text="What oral probiotics are and what trials and reviews show for gums, breath and cavities." />
-      <ResearchCard icon="scale" href={pages.benefits.path} title="Benefits and limitations" text="Every claimed benefit checked against the evidence, including the ones nobody has tested." />
+      <h2 id="what-h">What is ProDentim?</h2>
+      <p>ProDentim is a tablet you chew rather than swallow. The seller's idea is that while it dissolves, its bacteria spend time in your mouth, where they might shift the balance of the microbes that live on teeth and gums. That idea comes from research on oral probiotics in general. It has not been tested for this product.</p>
+      <p>The seller does not name the company that makes it. Payment goes through ClickBank, which says its role as retailer is not an endorsement. More in <PageLink to="maker" text="who makes ProDentim?" /></p>
+      <p><a class="btn alt" href={pages.what.path}>Read the plain-English explainer</a></p>
     </div>
   </div></section>
 
-  <!-- Ingredients -->
-  <section class="sec sec-white" aria-labelledby="ing-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Ingredient breakdown</p><h2 id="ing-h">Ingredients and what research shows</h2><p>The seller lists three probiotic strains and four other ingredients. Here is what published research says about each. The list comes from the seller's sales page, and we have not confirmed it against a bottle label.</p></div>
-    <StrainCards nums={[5, 6, 7]} />
-    <div class="ing-note ing-note-wide">
-        <h3>Questions to ask the vendor before buying</h3>
-        <ul>
-          <li>Which exact strains of L. reuteri and L. paracasei are used, and at what dose?</li>
-          <li>What are the amounts of each ingredient in the "proprietary blend"?</li>
-          <li>Can you provide the current Supplement Facts panel and the manufacturer's name?</li>
-          <li>Is there any clinical study of the finished product?</li>
-        </ul>
-    </div>
-    <p class="meta" style="margin-top:1.5rem">More detail on the <PageLink to="ingredients" text="ProDentim ingredients" /> page.</p>
+  <!-- 6. How it is meant to work -->
+  <section class="sec sec-white" aria-labelledby="how-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">The seller's explanation</p><h2 id="how-h">How ProDentim is meant to work</h2><p>Four steps, as the sales page describes them, with our note on each.</p></div>
+    <ol class="h2-steps">
+      <li><h3>You chew one tablet</h3><p>It dissolves slowly instead of going straight to the stomach. No study has measured how long the strains stay in the mouth.</p></li>
+      <li><h3>The strains reach teeth and gums</h3><p>L. reuteri and L. paracasei have been studied in the mouth in other products. BL-04 has mostly been studied for gut and immune outcomes.</p></li>
+      <li><h3>Inulin feeds the bacteria</h3><p>Inulin is a prebiotic fibre. Whether it helps bacteria settle in the mouth is untested.</p></li>
+      <li><h3>Results build over weeks</h3><p>The vendor says 9 to 12 weeks. Published probiotic trials ran 4 to 12 weeks, with other products.</p></li>
+    </ol>
+    <p class="center meta">Full breakdown: <PageLink to="works" text="does ProDentim work?" /></p>
   </div></section>
 
-  <!-- What this site checks -->
-  <section class="sec sec-cream"><div class="wrap">
-    <div class="feat-panel">
-      <h2>How every page on this site is built</h2>
-      <ul class="feat-grid">
-        <li>Every product claim is labelled as a seller claim, label fact, research or unknown</li>
-        <li>Research is linked to its source</li>
-        <li>Prices carry the date we read them</li>
-        <li>Refund conditions are spelled out, including the awkward ones</li>
-        <li>No invented reviews, ratings or testimonials</li>
-        <li>Affiliate links are disclosed next to the button</li>
-      </ul>
-    </div>
-  </div></section>
-
-  <!-- Research -->
-  <section class="sec sec-mint" aria-labelledby="sci-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Evidence</p><h2 id="sci-h">What the research shows</h2></div>
-    <div class="grid grid-3">
-      <div class="ev-card"><h3>Gum health</h3><p>A 2025 meta-analysis of 24 trials found lower plaque when probiotics were added to professional treatment in periodontitis, and lower bleeding mainly in shorter follow-up.<sup><a href="#r-benavides2025">2</a></sup></p><span class="lim">Limit: gingivitis results were not statistically significant, and these were other products.</span></div>
-      <div class="ev-card"><h3>Bad breath</h3><p>A 2022 meta-analysis found probiotics may ease bad breath in the short term, four weeks or less.<sup><a href="#r-huang2022">3</a></sup></p><span class="lim">Limit: data were limited and varied.</span></div>
-      <div class="ev-card"><h3>The vendor's cited study</h3><p>Published in 2018, not 2012 as the sales page lists, and tested B. lactis HN019 lozenges in 41 people alongside professional treatment.<sup><a href="#r-invernici2018">1</a></sup></p><span class="lim">Limit: a different strain from BL-04.</span></div>
-    </div>
-    <p style="margin-top:1.5rem">Probiotics in general have been studied for gum health in reviews and trials, with mixed results that depend on the strain and the product. The studies used other formulas, so they cannot be treated as proof for ProDentim.</p>
-  </div></section>
-
-  <!-- Evaluation -->
-  <section class="sec sec-white" aria-labelledby="eval-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Product evaluation</p><h2 id="eval-h">Benefits and limitations</h2></div>
-    <div class="grid grid-2">
-      <div class="eval eval-a">
-        <h3>What the product offers</h3>
-        <ul>
-          <li>A simple once-a-day format (seller description).</li>
-          <li>Strains that have some oral research in other products.</li>
-          <li>A stated {product.guaranteeDays}-day guarantee.</li>
-          <li>Multi-bottle packages with bonus items, per the vendor.</li>
-        </ul>
-      </div>
-      <div class="eval eval-b">
-        <h3>What visitors should consider</h3>
-        <ul>
-          <li>No product-specific clinical evidence.</li>
-          <li>Related studies were small and mostly used the probiotic alongside professional treatment.</li>
-          <li>Results for any individual are unknown, and we make no promise of any outcome.</li>
-          <li>Refunds require posting bottles back at your own cost.</li>
-          <li>Ask a clinician first if you are ill, pregnant, nursing or take medicine.</li>
-        </ul>
-      </div>
-    </div>
-    <p style="margin-top:1.25rem">More on the <PageLink to="benefits" text="possible benefits and limits" />.</p>
-  </div></section>
-
-  <!-- Safety -->
-  <section class="sec sec-cream"><div class="wrap prose-narrow">
-    <p class="eyebrow">Before you decide</p>
-    <h2>Safety information</h2>
-        <p>The US National Institutes of Health describes probiotics as having a long history of apparent safety in healthy people. Risk is higher for people with severe illness or weakened immune systems.<sup><a href="#r-nccih">4</a></sup> If you have a medical condition, take medication, or are pregnant or nursing, ask a doctor or pharmacist before starting any supplement. Details are on the <PageLink to="safety" text="ProDentim safety" /> page.</p>
-  </div></section>
-
-  <!-- Pricing, shipping and guarantee -->
-  <section class="sec sec-white" id="pricing" aria-labelledby="price-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Price and packages</p><h2 id="price-h">Pricing, shipping and guarantee</h2></div>
+  <!-- 7. Price -->
+  <section class="sec sec-mint" id="pricing" aria-labelledby="price-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Packages</p><h2 id="price-h">ProDentim price and packages</h2><p>Prices on the vendor's offer page, read {pricesCheckedLabel} and re-checked 4 December 2026. Confirm the total at checkout.</p></div>
     <PriceCards placement="home" />
     <div class="guar-card">
       <img class="seal" src="/vendor/guarantee-60-days.webp" width="260" height="260" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:124px;height:124px" />
       <div>
-        <h3>The refund window, in plain terms</h3>
-        <p>{product.guaranteeDays} days from delivery. Return all bottles with the packing slip; you pay return shipping. The vendor's refund page advises using the product for 3 months, which is longer than the window.</p>
+        <h3>The refund, in plain terms</h3>
+        <p>{product.guaranteeDays} days from delivery. Return every bottle with the packing slip, and pay the return postage yourself. The vendor advises 3 months of use, which is longer than the window.</p>
         <p><strong>US shipping:</strong> {product.shipping.us}</p>
-        <p><strong>Other regions:</strong> {product.shipping.intl}</p>
-        <p><AffiliateButton text="Check current ProDentim packages" placement="pricing" /></p>
-        <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
       </div>
     </div>
   </div></section>
 
+  <!-- 8. Ingredients -->
+  <section class="sec sec-white" aria-labelledby="ing-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Ingredients</p><h2 id="ing-h">ProDentim ingredients and the research behind them</h2><p>The seller's list, with what studies tested and the catch in each case.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Ingredient</th><th scope="col">What studies tested</th><th scope="col">The catch</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lactobacillus reuteri</th><td>A small trial added L. reuteri lozenges to deep cleaning for chronic periodontitis and measured gums at 12 weeks.<sup><a href="#r-teughels2013">1</a></sup></td><td>The exact strain in ProDentim is not named</td></tr>
+        <tr><th scope="row">Lactobacillus paracasei</th><td>One strain, ET-22, cut breath sulfur compounds over four weeks in a lozenge trial.<sup><a href="#r-wuri2023">2</a></sup></td><td>ProDentim names the species only, not the strain</td></tr>
+        <tr><th scope="row">B. lactis BL-04</th><td>Two respiratory trials gave opposite answers.<sup><a href="#r-west2014">3</a></sup><sup><a href="#r-turner2022">4</a></sup></td><td>Not oral-health studies. The sales page cites an HN019 trial instead<sup><a href="#r-invernici2018">5</a></sup></td></tr>
+        <tr><th scope="row">Inulin</th><td>A prebiotic fibre widely used in foods.</td><td>Can cause gas or bloating</td></tr>
+        <tr><th scope="row">Malic acid</th><td>The seller links it to whitening.</td><td>We found no human whitening trial</td></tr>
+        <tr><th scope="row">Tricalcium phosphate</th><td>A common mineral additive.</td><td>Amount not disclosed</td></tr>
+        <tr><th scope="row">Peppermint</th><td>Flavour and freshness.</td><td>Can cause heartburn in some people</td></tr>
+      </tbody>
+    </table></div>
+    <p class="center meta">Every ingredient in detail: <PageLink to="ingredients" text="ProDentim ingredients" /></p>
+  </div></section>
+
+  <!-- 9. Benefits -->
+  <section class="sec sec-mint" aria-labelledby="ben-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Claims checked</p><h2 id="ben-h">Claimed benefits and what the evidence says</h2></div>
+    <div class="h2-ben">
+      <article><h3>Healthier gums</h3><p class="claim">Seller claim</p><p>A 2025 meta-analysis found probiotics helped mainly as an add-on to professional treatment for periodontitis, not in gingivitis.<sup><a href="#r-benavides2025">6</a></sup></p><span class="tag-ev mid">Some evidence, other products</span></article>
+      <article><h3>Fresher breath</h3><p class="claim">Seller claim</p><p>Probiotics may ease bad breath for up to four weeks, on limited and varied data.<sup><a href="#r-huang2022">7</a></sup></p><span class="tag-ev mid">Short-term signal</span></article>
+      <article><h3>Fewer cavities</h3><p class="claim">Seller claim</p><p>The study we found measured bacteria levels in children, not cavities, with a different strain.</p><span class="tag-ev low">Unsupported</span></article>
+      <article><h3>Whiter teeth</h3><p class="claim">Seller claim</p><p>We found no human trial of a probiotic or malic-acid tablet for whitening.</p><span class="tag-ev low">Unsupported</span></article>
+      <article><h3>Immune and sinus</h3><p class="claim">Seller claim</p><p>BL-04 respiratory trials disagree, and neither looked at the mouth.</p><span class="tag-ev low">Mixed, off-topic</span></article>
+      <article><h3>Digestion</h3><p class="claim">Seller claim</p><p>Inulin is a known prebiotic fibre. No digestive outcome has been tested for ProDentim.</p><span class="tag-ev low">Untested</span></article>
+    </div>
+    <p class="center meta">More: <PageLink to="benefits" text="ProDentim benefits and limits" /></p>
+  </div></section>
+
+  <!-- 10. Timeline -->
+  <section class="sec sec-white" aria-labelledby="tl-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Timeline</p><h2 id="tl-h">A realistic {product.guaranteeDays}-day test plan</h2><p>No one can promise results. This plan helps you judge fairly and still claim the refund if it does nothing for you.</p></div>
+    <ol class="h2-tl">
+      <li><span class="when">Day 0</span><h3>Note the delivery date</h3><p>The refund window starts here. Write down how your gums and breath are today.</p></li>
+      <li><span class="when">Weeks 1–2</span><h3>Keep everything else the same</h3><p>Same toothpaste, same flossing, one tablet a day. Any change is then easier to judge.</p></li>
+      <li><span class="when">Weeks 4–6</span><h3>Compare with your notes</h3><p>Look at bleeding when you brush and morning breath, not at memory or mood.</p></li>
+      <li><span class="when">Day 45–50</span><h3>Decide</h3><p>Keep going, or email support for a refund with time to post the bottles back.</p></li>
+    </ol>
+  </div></section>
+
+  <!-- 11. How to take -->
+  <section class="sec sec-mint" aria-labelledby="take-h"><div class="wrap h2-split">
+    <div>
+      <p class="eyebrow">Directions</p>
+      <h2 id="take-h">How to take ProDentim</h2>
+      <ol class="h2-numlist">
+        <li>Read the label on your bottle. If it differs from the sales page, follow the label.</li>
+        <li>Take one tablet a day, in the morning, as the vendor suggests.</li>
+        <li>Chew it slowly and let it dissolve rather than swallowing it whole.</li>
+        <li>Keep brushing twice a day with fluoride toothpaste.<sup><a href="#r-nidcrDecay">8</a></sup></li>
+        <li>Do not double up. There is no evidence more works faster.</li>
+        <li>Keep your dental check-ups. Only a professional cleaning removes tartar.<sup><a href="#r-nidcrGumDisease">9</a></sup></li>
+      </ol>
+      <p><a class="btn alt" href={pages.dosage.path}>Full dosage guide</a></p>
+    </div>
+    <figure class="h2-figure"><img src="/vendor/pack-3-bottles.webp" width="700" height="667" alt="Three bottles of ProDentim, image from the vendor" loading="lazy" decoding="async" /></figure>
+  </div></section>
+
+  <!-- 12. Comparison -->
+  <section class="sec sec-white" aria-labelledby="cmp-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Compare</p><h2 id="cmp-h">ProDentim vs other ways to look after your mouth</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Option</th><th scope="col">Evidence</th><th scope="col">Typical cost</th><th scope="col">Best for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Brushing with fluoride + flossing</th><td>Strong. Recommended by NIH to prevent decay and gum disease<sup><a href="#r-nidcrDecay">8</a></sup></td><td>A few dollars a month</td><td>Everyone, every day</td></tr>
+        <tr><th scope="row">Dental check-up and cleaning</th><td>Strong. The only way to remove hardened tartar<sup><a href="#r-nidcrGumDisease">9</a></sup></td><td>Varies with insurance</td><td>Bleeding gums, pain, lasting bad breath</td></tr>
+        <tr><th scope="row">ProDentim</th><td>No trial of the product. Some strain research in other products</td><td>${low} to ${packs[0].perBottle} a month</td><td>People who want to try an oral probiotic on top of normal care</td></tr>
+        <tr><th scope="row">Other oral probiotics</th><td>Varies. Some L. reuteri products have small trials<sup><a href="#r-teughels2013">1</a></sup></td><td>Varies</td><td>Buyers who want a product with its own published study</td></tr>
+      </tbody>
+    </table></div>
+    <p class="center meta">See also <PageLink to="alternatives" text="ProDentim alternatives" /> and <PageLink to="vsProvadent" text="ProDentim vs ProvaDent" />.</p>
+  </div></section>
+
+  <!-- 13. Safety -->
+  <section class="sec sec-mint" aria-labelledby="safe-h"><div class="wrap h2-narrow">
+    <div class="sec-head center"><p class="eyebrow">Before you buy</p><h2 id="safe-h">Is ProDentim safe?</h2></div>
+    <p>The US National Institutes of Health says probiotics have a long history of apparently safe use in healthy people, and that the risk is higher for people with severe illness or weakened immune systems.<sup><a href="#r-nccih">10</a></sup> The FDA has warned against probiotics for preterm infants.<sup><a href="#r-fda2023">11</a></sup></p>
+    <div class="h2-two">
+      <div class="h2-box ok"><h3>Usually fine to try</h3><ul><li>Healthy adults</li><li>People already brushing and flossing well</li><li>People who accept there is no product trial</li></ul></div>
+      <div class="h2-box warn"><h3>Ask a doctor first</h3><ul><li>Pregnant or breastfeeding</li><li>Weakened immune system or serious illness</li><li>Taking prescription medicine</li><li>Children</li></ul></div>
+    </div>
+    <p class="center meta">Details: <PageLink to="safety" text="ProDentim side effects and safety" /></p>
+  </div></section>
+
+  <!-- 14. Bonuses -->
+  <section class="sec sec-white" aria-labelledby="bonus-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Extras</p><h2 id="bonus-h">The three ebooks with the 6-bottle pack</h2><p>The vendor adds these digital guides to the largest pack. We have not read them, and they are not a reason on their own to buy more bottles.</p></div>
+    <div class="h2-bonus">
+      <figure><img src="/vendor/bonus-1-bad-breath-gone.webp" width="420" height="304" alt="Ebook cover: Bad Breath Gone, One Day Detox" loading="lazy" decoding="async" /><figcaption>Bad Breath Gone</figcaption></figure>
+      <figure><img src="/vendor/bonus-2-hollywood-white-teeth.webp" width="420" height="304" alt="Ebook cover: Hollywood White Teeth at Home" loading="lazy" decoding="async" /><figcaption>Hollywood White Teeth at Home</figcaption></figure>
+      <figure><img src="/vendor/bonus-3-at-home-oral-reset.webp" width="420" height="304" alt="Ebook cover: At-Home Oral Reset" loading="lazy" decoding="async" /><figcaption>At-Home Oral Reset</figcaption></figure>
+    </div>
+  </div></section>
+
+  <!-- 15. Refund steps -->
+  <section class="sec sec-mint" aria-labelledby="ref-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Refunds</p><h2 id="ref-h">How to get a ProDentim refund</h2></div>
+    <ol class="h2-steps">
+      <li><h3>Check the date</h3><p>You have {product.guaranteeDays} days from delivery, not from the order date.</p></li>
+      <li><h3>Email support</h3><p>Put "Refund Request" in the subject line and keep a copy.</p></li>
+      <li><h3>Post the bottles back</h3><p>All of them, opened or not, with the packing slip. You pay postage.</p></li>
+      <li><h3>Wait for the money</h3><p>The vendor says 5 to 10 days after the parcel arrives.</p></li>
+    </ol>
+    <p class="center meta">Phone numbers and returns address: <PageLink to="support" text="customer service and refunds" /></p>
+  </div></section>
+
+  <!-- 16. Where to buy -->
+  <section class="sec sec-white" aria-labelledby="buy-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">Buying</p><h2 id="buy-h">Where to buy ProDentim</h2><p>The vendor sells it through its own sales page with a ClickBank checkout. The payment page should end in <code>pay.clickbank.net</code>. Amazon, eBay and Walmart listings are not sold by the vendor and are not covered by its refund.</p></div>
+    <PriceCards placement="home-buy" />
+    <p class="center meta">Step by step: <PageLink to="buy" text="how to buy ProDentim" /> · <PageLink to="officialSite" text="how to find the real sales page" /> · <PageLink to="whereToBuy" text="where to buy" /></p>
+  </div></section>
+
+  <!-- 17. FAQ -->
+  <section class="sec sec-mint"><div class="wrap"><Faq items={faq} heading="ProDentim FAQ" /></div></section>
+
+  <!-- 18. Verdict -->
+  <section class="sec h2-verdict" aria-labelledby="verdict-h"><div class="wrap h2-narrow">
+    <p class="eyebrow">Our verdict</p>
+    <h2 id="verdict-h">Is ProDentim worth trying?</h2>
+    <p>ProDentim may suit a healthy adult who wants to try an oral probiotic on top of good brushing and dental visits, and who is comfortable with the fact that the product itself has never been tested in a published trial. The {product.guaranteeDays}-day refund lowers the risk, as long as you plan the return before the window closes.</p>
+    <p>It is not a treatment. If your gums bleed, a tooth hurts or bad breath will not go away, see a dentist first.</p>
+    <p><AffiliateButton text="Check today's ProDentim price" placement="home-verdict" /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <p class="h2-med"><strong>Medical notice:</strong> general information only, not medical or dental advice. These statements have not been evaluated by the FDA. ProDentim is not intended to diagnose, treat, cure or prevent any disease. Read our <PageLink to="medical" text="medical disclaimer" /> and <PageLink to="editorial" text="editorial policy" />.</p>
+  </div></section>
+
   <!-- Guides -->
   <section class="sec sec-white" aria-labelledby="guides-h"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Read more</p><h2 id="guides-h">Featured guides</h2><p>Sourced explainers on oral probiotics and the ingredients behind ProDentim.</p></div>
+    <div class="sec-head center"><p class="eyebrow">Read more</p><h2 id="guides-h">More ProDentim guides</h2></div>
     <div class="grid grid-3">{guides.filter((g) => g.featured !== false).map((g) => <GuideCard pageKey={g.key} category={g.category} title={g.title} text={g.text} kind={g.kind} />)}</div>
   </div></section>
 
-  <section class="sec sec-white"><div class="wrap"><figure class="seller-badges"><img src="/vendor/seller-badges.webp" width="1200" height="202" alt="Five badges the seller shows: GMP certified, made in a FDA registered facility, 100 percent natural ingredients, made in USA, GMO free" loading="lazy" decoding="async" /><figcaption>Badges the seller shows. We have not verified any of them.</figcaption></figure></div></section>
-
-  <!-- FAQ -->
-  <section class="sec sec-mint"><div class="wrap"><Faq items={faq} /></div></section>
-
-  <!-- Conclusion -->
-  <section class="sec sec-white"><div class="wrap prose-narrow">
-    <h2>Our editorial conclusion</h2>
-    <p>ProDentim may suit someone who wants to try an oral probiotic as an addition to proper dental care and accepts that its own evidence is limited. It is hard to justify expecting specific results, because no trial of the product exists and its headline citation concerns a different strain. If you have gum disease, bleeding gums, or persistent bad breath, see a dentist first.</p>
-    <div class="callout warn" role="note"><p><strong>Medical notice:</strong> This site is for general information only and is not medical or dental advice. Statements about supplements have not been evaluated by the FDA. A supplement is not intended to diagnose, treat, cure or prevent any disease. Read our <PageLink to="medical" text="medical disclaimer" /> and <PageLink to="editorial" text="editorial policy" />.</p></div>
+  <!-- 19. References -->
+  <section class="sec sec-mint"><div class="wrap h2-narrow">
+    <Refs ids={['teughels2013', 'wuri2023', 'west2014', 'turner2022', 'invernici2018', 'benavides2025', 'huang2022', 'nidcrDecay', 'nidcrGumDisease', 'nccih', 'fda2023']} />
   </div></section>
 
-  <!-- Final CTA -->
-  <section class="sec cta-final" aria-labelledby="cta-h"><div class="wrap">
-    <h2 id="cta-h">Want to see the current ProDentim product details?</h2>
-    <p>Packages and current prices are on the vendor's sales page.</p>
-    <p><AffiliateButton text="Check current ProDentim packages" placement="conclusion" /></p>
-    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
-  </div></section>
-
-  <section class="sec sec-cream"><div class="wrap prose-narrow">
-    <Refs ids={['invernici2018', 'benavides2025', 'huang2022', 'nccih', 'teughels2013', 'west2014', 'turner2022']} />
-  </div></section>
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 12l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <script is:inline>
+  (function(){var b=document.getElementById('to-top');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<900},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
+  </script>
   <StickyCta />
 </Base>
