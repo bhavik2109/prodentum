@@ -17,6 +17,24 @@ function labelCells(html) {
   });
 }
 
+// Adds FAQPage JSON-LD to the FAQ page from its rendered "question heading + answer" pairs.
+function faqPageSchema() {
+  return {
+    name: 'faq-page-schema',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const file = join(fileURLToPath(dir), 'prodentim-faq', 'index.html');
+        const html = readFileSync(file, 'utf8');
+        const plain = (s) => s.replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+        const pairs = [...html.matchAll(/<h3\b[^>]*>((?:(?!<\/h3>)[\s\S])*\?)<\/h3>\s*((?:<p\b[^>]*>(?:(?!<\/p>)[\s\S])*<\/p>\s*)+)/g)];
+        if (!pairs.length) throw new Error('faq-page-schema: no question headings found on /prodentim-faq/');
+        const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pairs.map((m) => ({ '@type': 'Question', name: plain(m[1]), acceptedAnswer: { '@type': 'Answer', text: plain((m[2].match(/<p\b[\s\S]*?<\/p>/g) || []).filter((p) => !/data-affiliate|cta-note/.test(p)).join(' ')) } })) }).replace(/</g, '\\u003c');
+        writeFileSync(file, html.replace('</head>', () => `<script type="application/ld+json">${ld}</script></head>`));
+      },
+    },
+  };
+}
+
 // Replaces @@RT:/path/@@ tokens with a reading time counted from that page's rendered text.
 function readingTime() {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
@@ -52,5 +70,5 @@ export default defineConfig({
   site: 'https://us-prodentimofficial.com',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  integrations: [sitemap(), readingTime()],
+  integrations: [sitemap(), readingTime(), faqPageSchema()],
 });

@@ -1,5 +1,9 @@
 ---
 const { items, heading = 'Frequently asked questions' } = Astro.props as { items: { q: string; a: string }[]; heading?: string };
+const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+// Built from the same array as the visible answers, so the two cannot drift apart.
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: plain(f.q), acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) }).replace(/</g, '\\u003c');
 ---
 <section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">{heading}</h2>
 {items.map((f) => <details><summary><span>{f.q}</span><svg class="chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><p set:html={f.a} /></details>)}</section>
+<script is:inline type="application/ld+json" set:html={ld} />

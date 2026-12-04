@@ -5,6 +5,7 @@ import AffiliateButton from '../components/AffiliateButton.astro';
 import PageLink from '../components/PageLink.astro';
 import Faq from '../components/Faq.astro';
 import Refs from '../components/Refs.astro';
+import StrainCards from '../components/StrainCards.astro';
 import { product, checkedOnLabel } from '../data/product';
 
 const faq = [
@@ -12,7 +13,9 @@ const faq = [
   { q: 'Are the probiotic strains in ProDentim clinically proven?', a: 'No product-specific trial exists. Some other strains and products have been studied, but a result for one strain does not carry over to another.' },
   { q: 'How many probiotics are in each tablet?', a: 'The seller quotes a total of 3.5 billion. We have not seen it confirmed on a bottle label, and the per-strain amounts were not given on the sales page we read.' },
 ];
-const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance"}, {"id": "why-strain-names-matter", "label": "Why strain names matter"}, {"id": "reuteri", "label": "Lactobacillus reuteri"}, {"id": "paracasei", "label": "Lactobacillus paracasei"}, {"id": "bl04", "label": "Bifidobacterium lactis BL-04"}, {"id": "inulin", "label": "Inulin"}, {"id": "malic", "label": "Malic acid"}, {"id": "tcp", "label": "Tricalcium phosphate"}, {"id": "peppermint", "label": "Peppermint"}, {"id": "questions-to-ask-the-vendor-before-buyin", "label": "Questions to ask the vendor before buying"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
+const listed = [['Lactobacillus reuteri', 'reuteri'], ['Lactobacillus paracasei', 'paracasei'], ['Bifidobacterium lactis BL-04', 'bl04'], ['Inulin', 'inulin'], ['Malic acid', 'malic'], ['Tricalcium phosphate', 'tcp'], ['Peppermint', 'peppermint']];
+const listLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'ProDentim ingredients listed by the seller', itemListElement: listed.map(([name, id], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `https://us-prodentimofficial.com/prodentim-ingredients/#${id}` })) });
+const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients list"}, {"id": "pictures", "label": "Strains in pictures"}, {"id": "blis", "label": "BLIS K-12 and M-18"}, {"id": "why-strain-names-matter", "label": "Why strain names matter"}, {"id": "reuteri", "label": "Lactobacillus reuteri"}, {"id": "paracasei", "label": "Lactobacillus paracasei"}, {"id": "bl04", "label": "Bifidobacterium lactis BL-04"}, {"id": "inulin", "label": "Inulin"}, {"id": "malic", "label": "Malic acid"}, {"id": "tcp", "label": "Tricalcium phosphate"}, {"id": "peppermint", "label": "Peppermint"}, {"id": "questions-to-ask-the-vendor-before-buyin", "label": "Questions to ask the vendor before buying"}, {"id": "faq-h", "label": "FAQ"}, {"id": "refs-h", "label": "References"}];
 ---
 <ArticleLayout
   heroArt="blend"
@@ -20,7 +23,7 @@ const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance
   description="ProDentim ingredients explained: three probiotic strains plus inulin, malic acid, tricalcium phosphate and peppermint, with research behind each and the gaps."
   path="/prodentim-ingredients/"
   datePublished="2026-11-17"
-  dateModified="2026-11-17"
+  dateModified="2026-12-04"
   schemaHeadline="ProDentim ingredients: strains, evidence and unknowns"
   crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim review', path: '/prodentim-review/' }, { name: 'Ingredients', path: '/prodentim-ingredients/' }]}
   h1="ProDentim ingredients: strains, evidence and unknowns"
@@ -35,7 +38,8 @@ const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance
   </section>
 
   <section class="art-sec" id="ingredients-at-a-glance">
-    <h2>Ingredients at a glance</h2>
+    <h2>ProDentim ingredients list at a glance</h2>
+    <p><strong>Short answer:</strong> the seller lists seven ingredients: <em>Lactobacillus reuteri</em>, <em>Lactobacillus paracasei</em>, <em>Bifidobacterium lactis</em> BL-04, inulin, malic acid, tricalcium phosphate and peppermint. It quotes 3.5 billion bacteria across the three strains and gives no amount for the other four.</p>
     <div class="tbl"><table>
       <thead><tr><th>Ingredient</th><th>What the seller lists</th><th>Evidence for oral health</th></tr></thead>
       <tbody>
@@ -52,6 +56,18 @@ const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance
     <div class="callout warn">
       <p><strong>What we could not confirm.</strong> The list above comes from the seller's sales page. We have not seen a bottle label. A third-party article says the label lists some of these under "other ingredients" rather than as active ones, and older versions of the product are reported to have contained other strains. Because the four non-probiotic ingredients are sold as a "proprietary blend", we did not see their individual amounts. Always read the Supplement Facts panel on the bottle you receive.</p>
     </div>
+  </section>
+
+  <section class="art-sec" id="pictures">
+    <h2>The ingredients in pictures</h2>
+    <p>The images below are the vendor's illustrations. The notes under each one separate what the seller says from what we found.</p>
+    <StrainCards nums={[4, 7, 8]} />
+  </section>
+
+  <section class="art-sec" id="blis">
+    <h2>Does ProDentim contain BLIS K-12 or M-18?</h2>
+    <p><strong>Short answer:</strong> not according to the vendor page we read. On 4 December 2026 the offer page named <em>L. paracasei</em>, <em>L. reuteri</em> and <em>B. lactis</em> BL-04. It did not list BLIS K-12 or BLIS M-18, which are strains of a different bacterium, <em>Streptococcus salivarius</em>.</p>
+    <p>If another article or shop listing names them, do not assume it describes the bottle sold today. We could not confirm either strain, so check the Supplement Facts panel on the bottle you receive.</p>
   </section>
 
   <section class="art-sec" id="why-strain-names-matter">
@@ -109,6 +125,8 @@ const toc = [{"id": "ingredients-at-a-glance", "label": "Ingredients at a glance
     <p><AffiliateButton text="See ProDentim product information" placement="ingredients" /></p>
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={listLd} />
 
   <section class="art-sec">
     <Faq items={faq} />

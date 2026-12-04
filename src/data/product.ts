@@ -149,6 +149,11 @@ export const citations = {
     text: 'Meurman JH, Drysdale T, Frank RM. Experimental erosion of dentin. Scand J Dent Res. 1991;99(6):457-462.',
     url: 'https://pubmed.ncbi.nlm.nih.gov/1763281/',
   },
+  bonnema2010: {
+    id: 'bonnema2010',
+    text: 'Bonnema AL, Kolberg LW, Thomas W, Slavin JL. Gastrointestinal tolerance of chicory inulin products. J Am Diet Assoc. 2010;110(6):865-868.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/20497775/',
+  },
   doron2015: {
     id: 'doron2015',
     text: 'Doron S, Snydman DR. Risk and safety of probiotics. Clin Infect Dis. 2015;60 Suppl 2:S129-S134.',

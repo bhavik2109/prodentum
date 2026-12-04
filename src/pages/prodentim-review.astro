@@ -2,6 +2,7 @@
 import ArticleLayout from '../layouts/ArticleLayout.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import PriceCards from '../components/PriceCards.astro';
+import Faq from '../components/Faq.astro';
 import StrainCards from '../components/StrainCards.astro';
 import PageLink from '../components/PageLink.astro';
 import Refs from '../components/Refs.astro';
@@ -11,6 +12,17 @@ import StudyCard from '../components/StudyCard.astro';
 import VendorTestimonials from '../components/VendorTestimonials.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 
+const packs = product.prices.packs;
+const faq = [
+  { q: 'Is ProDentim worth the money?', a: `That depends on what you expect. It costs $${packs[2].perBottle} to $${packs[0].perBottle} a bottle and no trial of the product exists, so you are paying for an untested formula with a ${product.guaranteeDays}-day refund. For a dental problem, see a dentist first.` },
+  { q: 'Has ProDentim been clinically tested?', a: 'We found no clinical trial of ProDentim itself in PubMed or ClinicalTrials.gov. Some of its strains have been studied in other products, and the study the vendor cites tested a different strain.' },
+  { q: 'What do ProDentim reviews on Trustpilot say?', a: 'On 4 December 2026 the Trustpilot page for prodentim.com showed 1.9 out of 5 from 101 reviews, with 81% one star and 11% five star. Common complaints concerned results, refunds and unanswered messages. We cannot verify individual reviews.' },
+  { q: 'Is ProDentim safe?', a: 'We found no safety study of ProDentim itself. Probiotics have a long record of apparently safe use in healthy people. Ask a doctor first if you are pregnant, breastfeeding, seriously ill, immunocompromised or on prescription medicine.' },
+  { q: 'How much does ProDentim cost?', a: `The offer page showed $${packs[0].perBottle} a bottle for 2 bottles, $${packs[1].perBottle} each for 3 and $${packs[2].perBottle} each for 6, read ${pricesCheckedLabel}. The 2-bottle pack adds shipping. Confirm the total at checkout.` },
+  { q: 'How long before I notice anything?', a: `The vendor's contact page says 9 to 12 weeks and its refund page advises at least 3 months. The refund window is ${product.guaranteeDays} days from delivery, so decide before it closes.` },
+  { q: 'Can I buy ProDentim on Amazon or Walmart?', a: 'Listings there that use the name are not sold by the vendor, and many we saw were capsules rather than the chewable tablet. The vendor refund terms would not cover them.' },
+  { q: 'Is this review written by the seller?', a: 'No. We are not the vendor and do not sell the product. Our buttons are affiliate links, so we may earn a commission if you buy, at no extra cost to you.' },
+];
 const jump = [
   { id: 'summary', label: 'Summary' },
   { id: 'ingredients', label: 'Ingredients' },
@@ -20,6 +32,7 @@ const jump = [
   { id: 'pricing', label: 'Price' },
   { id: 'shipping', label: 'Guarantee' },
   { id: 'assessment', label: 'Verdict' },
+  { id: 'faq-h', label: 'FAQ' },
 ];
 const toc = [
   { id: 'summary', label: 'Summary' },
@@ -35,7 +48,9 @@ const toc = [
   { id: 'customer-feedback', label: 'What customers report elsewhere' },
   { id: 'pricing', label: 'Pricing and packages' },
   { id: 'shipping', label: 'Shipping and guarantee' },
+  { id: 'checklist', label: 'Buyer checklist' },
   { id: 'assessment', label: 'Our assessment' },
+  { id: 'faq-h', label: 'FAQ' },
   { id: 'refs-h', label: 'References' },
 ];
 ---
@@ -220,11 +235,26 @@ const toc = [
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
   </section>
 
+  <section class="art-sec" id="checklist">
+    <h2>Buyer checklist: four things to check before ordering</h2>
+    <ol class="h2-numlist">
+      <li><strong>The checkout address.</strong> The payment page should end in <code>pay.clickbank.net</code>.</li>
+      <li><strong>The product.</strong> The vendor sells chewable tablets, 30 to a bottle, in packs of 2, 3 or 6. Capsules sold under the name are a different product.</li>
+      <li><strong>The refund date.</strong> Note the delivery day. You have {product.guaranteeDays} days, you must return every bottle, and you pay the postage.</li>
+      <li><strong>Your health.</strong> Ask a doctor first if you are pregnant, breastfeeding, seriously ill, immunocompromised or on prescription medicine.</li>
+    </ol>
+    <p>More detail: <PageLink to="buy" text="how to buy ProDentim" />.</p>
+  </section>
+
   <section class="art-sec art-dark" id="assessment">
     <h2>Our assessment</h2>
     <p>ProDentim is a plausible product to consider as an extra, not a replacement for dental care, if you accept that its own evidence is thin. The most honest summary is that the ingredients have some research behind them, the finished product has none, and the vendor's main citation is for a different strain. If you have gum disease, bleeding gums or persistent bad breath, book a dentist appointment first. For every sales-page claim set against the research, see <PageLink to="works" text="does ProDentim work?" /> For options with stronger evidence, see <PageLink to="alternatives" text="ProDentim alternatives" />; for a side-by-side with a similar product, <PageLink to="vsProvadent" text="ProDentim vs ProvaDent" />; and for who is behind the product, <PageLink to="maker" text="who makes ProDentim?" /></p>
     <p><AffiliateButton text="See ProDentim product information" placement="review-conclusion" /></p>
     <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} heading="ProDentim review FAQ" />
   </section>
 
   <section class="art-sec">

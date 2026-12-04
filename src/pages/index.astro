@@ -27,7 +27,10 @@ const glance = [
 ];
 
 const faq = [
-  { q: 'What is ProDentim?', a: 'An oral probiotic sold as a chewable tablet. The seller says each tablet holds 3.5 billion bacteria from three strains, along with inulin, malic acid, tricalcium phosphate and peppermint.' },
+  { q: 'What is ProDentim chewable?', a: 'An oral probiotic sold as a chewable tablet. The seller says each tablet holds 3.5 billion bacteria from three strains, along with inulin, malic acid, tricalcium phosphate and peppermint.' },
+  { q: 'What is ProDentim and how does it work?', a: 'It is a supplement you chew once a day. The seller says its bacteria support the balance of the mouth and that inulin supports the good bacteria. No published trial has tested whether ProDentim itself does this.' },
+  { q: 'Is ProDentim safe?', a: 'We found no safety study of ProDentim itself. Probiotics have a long record of apparently safe use in healthy people. Ask a doctor first if you are pregnant, breastfeeding, seriously ill, immunocompromised or on prescription medicine.' },
+  { q: 'Is ProDentim a good alternative to traditional oral health products?', a: 'No, treat it only as a possible extra. Nothing we found shows it can replace fluoride toothpaste, flossing or dental visits. NIH recommends brushing twice a day with fluoride toothpaste and getting regular dental care.' },
   { q: 'How long before I notice anything?', a: `The vendor's contact page says 9 to 12 weeks, and its refund page says to use it for at least 3 months. The refund window is ${product.guaranteeDays} days from delivery, so plan your decision before day 60.` },
   { q: 'Can ProDentim replace brushing or the dentist?', a: 'No. NIH recommends brushing twice a day with fluoride toothpaste and regular dental care. Only a professional cleaning removes hardened tartar.' },
   { q: 'What side effects have been reported?', a: 'We found no safety data for ProDentim itself. Probiotics and inulin can cause gas or bloating in some people, and peppermint can cause heartburn. Stop and ask a doctor if anything worries you.' },
@@ -105,10 +108,23 @@ const faq = [
       </div>
     </div>
     <p class="center meta">Buying: <PageLink to="buy" text="how to buy ProDentim" /> · <PageLink to="officialSite" text="how to find the real sales page" /> · <PageLink to="whereToBuy" text="where to buy" />. The payment page should end in <code>pay.clickbank.net</code>.</p>
+    <div class="callout warn" role="note"><p><strong>Amazon, eBay and Walmart:</strong> listings there that use the ProDentim name are not sold by the vendor, and many we saw on 4 December 2026 were capsules rather than the chewable tablet. The vendor's refund would not cover them. <PageLink to="whereToBuy" text="See where to buy ProDentim" />.</p></div>
+  </div></section>
+
+  <!-- How it is meant to work -->
+  <section class="sec sec-mint" aria-labelledby="how-h"><div class="wrap">
+    <div class="sec-head center"><p class="eyebrow">The seller's explanation</p><h2 id="how-h">How ProDentim is meant to work</h2><p>Four steps as the vendor describes them. No published trial has tested whether ProDentim works this way.</p></div>
+    <ol class="h2-steps">
+      <li><h3>Chew one a day</h3><p>The seller says to chew one tablet slowly every morning.</p></li>
+      <li><h3>It dissolves in the mouth</h3><p>The idea is that the three bacterial strains spend time around your teeth and gums.</p></li>
+      <li><h3>Inulin comes along</h3><p>Inulin is a prebiotic fibre. The seller says it supports the good bacteria.</p></li>
+      <li><h3>Give it time</h3><p>The vendor says 9 to 12 weeks. The refund window closes {product.guaranteeDays} days after delivery.</p></li>
+    </ol>
+    <p class="center meta">What the research shows: <PageLink to="works" text="does ProDentim work?" /> · <PageLink to="dosage" text="how to take ProDentim" /></p>
   </div></section>
 
   <!-- 8. Ingredients -->
-  <section class="sec sec-mint" aria-labelledby="ing-h"><div class="wrap">
+  <section class="sec sec-white" aria-labelledby="ing-h"><div class="wrap">
     <div class="sec-head center"><p class="eyebrow">Ingredients</p><h2 id="ing-h">ProDentim ingredients and the research behind them</h2><p>The seller's list, with what studies tested and the catch in each case.</p></div>
     <div class="tbl"><table>
       <thead><tr><th scope="col">Ingredient</th><th scope="col">What studies tested</th><th scope="col">The catch</th></tr></thead>
@@ -126,7 +142,7 @@ const faq = [
   </div></section>
 
   <!-- 9. Benefits -->
-  <section class="sec sec-white" aria-labelledby="ben-h"><div class="wrap">
+  <section class="sec sec-mint" aria-labelledby="ben-h"><div class="wrap">
     <div class="sec-head center"><p class="eyebrow">Claims checked</p><h2 id="ben-h">Claimed benefits and what the evidence says</h2></div>
     <div class="h2-ben">
       <article><h3>Healthier gums</h3><p class="claim">Seller claim</p><p>A 2025 meta-analysis found probiotics helped mainly as an add-on to professional treatment for periodontitis, not in gingivitis.<sup><a href="#r-benavides2025">6</a></sup></p><span class="tag-ev mid">Some evidence, other products</span></article>
@@ -140,7 +156,7 @@ const faq = [
   </div></section>
 
   <!-- 13. Safety -->
-  <section class="sec sec-mint" aria-labelledby="safe-h"><div class="wrap h2-narrow">
+  <section class="sec sec-white" aria-labelledby="safe-h"><div class="wrap h2-narrow">
     <div class="sec-head center"><p class="eyebrow">Before you buy</p><h2 id="safe-h">Is ProDentim safe?</h2></div>
     <p>The US National Institutes of Health says probiotics have a long history of apparently safe use in healthy people, and that the risk is higher for people with severe illness or weakened immune systems.<sup><a href="#r-nccih">8</a></sup> The FDA has warned against probiotics for preterm infants.<sup><a href="#r-fda2023">9</a></sup></p>
     <div class="h2-two">
@@ -150,13 +166,13 @@ const faq = [
     <p class="center meta">Details: <PageLink to="safety" text="ProDentim side effects and safety" /></p>
   </div></section>
 
-  <section class="sec sec-white" id="buyers" aria-labelledby="buyers-h"><div class="wrap h2-narrow">
+  <section class="sec sec-mint" id="buyers" aria-labelledby="buyers-h"><div class="wrap h2-narrow">
     <div class="sec-head center"><p class="eyebrow">Buyer feedback</p><h2 id="buyers-h">What ProDentim buyers report</h2></div>
     <BuyerReports placement="home-buyers" />
   </div></section>
 
   <!-- 17. FAQ -->
-  <section class="sec sec-mint"><div class="wrap"><Faq items={faq} heading="ProDentim FAQ" /></div></section>
+  <section class="sec sec-white"><div class="wrap"><Faq items={faq} heading="ProDentim FAQ" /></div></section>
 
   <!-- 18. Verdict -->
   <section class="sec h2-verdict" aria-labelledby="verdict-h"><div class="wrap h2-narrow">
