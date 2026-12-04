@@ -104,7 +104,7 @@ body.has-sticky{padding-bottom:4.5rem}
 
 /* ---------- all pages: vendor-style structure in our palette ---------- */
 .art-body.art-bands{max-width:none;padding:0}
-.art-body.art-bands>*{padding-inline:max(1.25rem,calc((100% - 54rem)/2))}
+.art-body.art-bands>*{padding-inline:max(1.25rem,calc((100% - var(--reading))/2))}
 .art-body.art-bands>section.art-sec{margin:0;border:0;padding-block:clamp(2.25rem,4.5vw,3.5rem);background:#fff}
 .art-body.art-bands>section.art-sec:nth-of-type(even){background:var(--cream)}
 .art-body.art-bands>section.art-sec:first-child{padding-top:clamp(2.25rem,4.5vw,3.5rem)}

@@ -338,3 +338,10 @@ figure.hero-product figcaption{margin-top:.5rem;font-size:.8125rem;color:#c9ddd8
 .to-top[hidden]{display:none}
 .to-top:hover{background:var(--cta)}
 @media(max-width:61.99rem){.to-top{bottom:6.5rem}}
+
+/* ---------- One content width everywhere (var(--reading) = 54rem / 864px) ---------- */
+.wrap.disc-strip .callout,.rv-author .author{max-width:var(--reading);margin-inline:auto}
+.hero-compact .wrap{max-width:calc(var(--reading) + 2.5rem)}
+.wrap.h2-narrow{max-width:calc(var(--reading) + 2.5rem)}
+.sec .tbl{max-width:var(--reading);margin-inline:auto}
+.cta-final h2{max-width:var(--reading);margin-inline:auto}
