@@ -17,6 +17,9 @@ export const pages = {
   maker: { path: '/who-makes-prodentim/', label: 'Who makes ProDentim?', live: true },
   alternatives: { path: '/prodentim-alternatives/', label: 'ProDentim alternatives', live: true },
   vsProvadent: { path: '/prodentim-vs-provadent/', label: 'ProDentim vs ProvaDent', live: true },
+  // Label avoids the phrase "official website": QA allows it only on the page itself.
+  officialSite: { path: '/prodentim-official-website/', label: 'How to find the real ProDentim sales page', live: true },
+  buy: { path: '/buy-prodentim/', label: 'How to buy ProDentim', live: true },
   microbiome: { path: '/oral-microbiome/', label: 'the oral microbiome', live: true },
   oralProbiotics: { path: '/oral-probiotics/', label: 'oral probiotics', live: true },
   reuteri: { path: '/lactobacillus-reuteri-oral-health/', label: 'Lactobacillus reuteri for oral health', live: true },

@@ -1,0 +1,118 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import Refs from '../components/Refs.astro';
+import { product, pricesCheckedLabel } from '../data/product';
+
+const packs = product.prices.packs;
+const faq = [
+  { q: 'What is the ProDentim official website?', a: 'The vendor sells ProDentim through its own sales pages, and payment goes through ClickBank. On 4 December 2026 the sales page our button opens was on myprodentim101.com, and its order buttons led to a checkout on prodentim.pay.clickbank.net. The vendor can change these addresses.' },
+  { q: 'Is this site the ProDentim official website?', a: 'No. This is an independent review site. We do not sell ProDentim and cannot see or change orders. Our buttons are affiliate links to the vendor\'s sales page, and we may earn a commission if you buy.' },
+  { q: 'Why are there so many ProDentim websites?', a: 'The vendor pays commission to affiliates who send it buyers, so many sites use the product name in their address. Most link to the same vendor checkout. Some call themselves official without being the vendor.' },
+  { q: 'How do I know I am on the real checkout?', a: 'Check the address bar when you reach the payment form. The vendor\'s order buttons lead to a ClickBank page ending in pay.clickbank.net, and the sales page footer names ClickBank as the retailer.' },
+  { q: 'Is ProDentim on Amazon the official product?', a: 'No. The vendor\'s affiliate rules forbid selling on marketplaces, and the listings we saw were mostly capsules at much lower prices. The vendor refund would not apply to them.' },
+  { q: 'What is the ProDentim official phone number?', a: 'The vendor\'s refund page lists 1-800-390-6035 for US order support and +1 208-345-4245 for international callers, read on 4 December 2026.' },
+];
+const toc = [
+  { id: 'where', label: 'Where the vendor sells it' },
+  { id: 'why-so-many', label: 'Why so many sites look official' },
+  { id: 'check', label: 'How to check you are on the real one' },
+  { id: 'signs', label: 'Signs you are not' },
+  { id: 'prices', label: 'Prices on the vendor page' },
+  { id: 'after', label: 'After you order' },
+  { id: 'faq-h', label: 'FAQ' },
+  { id: 'refs-h', label: 'References' },
+];
+---
+<ArticleLayout
+  heroArt="product"
+  title="ProDentim Official Website Guide: How to Find the Real One"
+  description="ProDentim official website guide: where the vendor sells it, how to check you are on the real sales page and ClickBank checkout, and how to avoid lookalikes."
+  path="/prodentim-official-website/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="ProDentim official website guide: how to find the real sales page"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Where to buy', path: '/where-to-buy-prodentim/' }, { name: 'Official website guide', path: '/prodentim-official-website/' }]}
+  h1="ProDentim official website guide: how to find the real sales page (2026)"
+  category="Buying"
+  toc={toc}
+  related={['whereToBuy', 'buy', 'maker']}
+  art="safety"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> the ProDentim official website is the vendor's own sales page, and the payment page that follows it is run by ClickBank. On 4 December 2026 the sales page our button opens was on <strong>myprodentim101.com</strong>, and its order buttons went to <strong>prodentim.pay.clickbank.net</strong>. Many other sites use the name in their address and call themselves official. What matters is where you pay: if the payment page does not end in pay.clickbank.net, it is not the vendor's checkout.</p>
+    <div class="callout warn" role="note"><p><strong>This site is not the ProDentim official website.</strong> We are an independent review site, not the vendor. We do not sell the product and cannot look up orders. Our buttons are affiliate links to the vendor's sales page, so we may earn a commission if you buy. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p></div>
+  </section>
+
+  <section class="art-sec" id="where">
+    <h2>Where the vendor sells it</h2>
+    <div class="tbl"><table>
+      <caption>The vendor's own addresses, checked 4 December 2026</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Address</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sales page (our button opens it)</th><td>myprodentim101.com</td><td>Text presentation with prices and order buttons</td></tr>
+        <tr><th scope="row">Checkout</th><td>prodentim.pay.clickbank.net</td><td>ClickBank's payment page. ClickBank is the retailer</td></tr>
+        <tr><th scope="row">Help pages</th><td>/help/refunds.php, /help/contact-us.php, /help/shipping.php on the sales domain</td><td>Refund, contact and shipping terms</td></tr>
+        <tr><th scope="row">Order lookup</th><td>clkbank.com</td><td>ClickBank customer service, for any ClickBank order</td></tr>
+      </tbody>
+    </table></div>
+    <p>The vendor has used more than one page. In November its main sales page showed different pack sizes from the offer page our link opens, so two vendor pages can show different offers on the same day. Addresses can change too. The checkout address is the part that stays the same.</p>
+  </section>
+
+  <section class="art-sec" id="why-so-many">
+    <h2>Why so many sites look official</h2>
+    <p>Search for ProDentim and most of the first page is websites with the product name in their address. Many have "official" in their title, and some use a domain that differs from the vendor's by one letter. When we opened them during our research, most sent buyers on to a ClickBank checkout through an affiliate link, the same way our buttons do, but without saying so plainly. Some showed star ratings and review counts we could not trace.</p>
+    <p>Our own domain contains the word "official" too, which is one more reason to judge a site by where it takes your payment, not by its name. Our <PageLink to="whereToBuy" text="where to buy guide" /> covers marketplace listings, and <PageLink to="maker" text="who makes ProDentim?" /> covers what the vendor pages say about the company.</p>
+  </section>
+
+  <section class="art-sec" id="check">
+    <h2>How to check you are on the real one</h2>
+    <ol>
+      <li>Click an order button and look at the address bar before you type anything. The vendor's checkout ends in <code>pay.clickbank.net</code>.</li>
+      <li>Scroll to the bottom of the sales page. The vendor's footer says ClickBank is the retailer and names Click Sales, Inc. in Boise, Idaho.</li>
+      <li>Open the refund page. The vendor's lists {product.guaranteeDays} days from delivery, the phone numbers 1-800-390-6035 and +1 208-345-4245, and a returns address at 285 Northeast Ave, Tallmadge, Ohio.</li>
+      <li>Compare the offer. The vendor's page sells 30-tablet bottles in packs of 2, 3 or 6, at the prices in the table below.</li>
+      <li>Check the padlock and the spelling of the address. A single extra letter in a domain name is easy to miss.</li>
+    </ol>
+  </section>
+
+  <section class="art-sec" id="signs">
+    <h2>Signs you are not on the vendor's page</h2>
+    <ul>
+      <li>The payment form is on a different site, or asks for a bank transfer, gift card or cryptocurrency.</li>
+      <li>The price is far below ${packs[packs.length - 1].perBottle} a bottle, or the product is sold as capsules or in counts other than 30.</li>
+      <li>The site sells it through Amazon, eBay or Walmart. The vendor's affiliate rules forbid marketplace selling.</li>
+      <li>There is no refund page, or it gives no address or phone number.</li>
+    </ul>
+    <p>NIH has noted that some probiotic products contain microbes other than those on the label,<sup><a href="#r-nccih">1</a></sup> which is one more reason to buy only through the vendor's checkout.</p>
+  </section>
+
+  <section class="art-sec" id="prices">
+    <h2>Prices on the vendor page</h2>
+    <div class="tbl"><table>
+      <caption>Vendor prices, read {pricesCheckedLabel} and re-checked 4 December 2026</caption>
+      <thead><tr><th scope="col">Pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">US shipping</th></tr></thead>
+      <tbody>
+        {packs.map((p) => <tr><th scope="row">{p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.shipping}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p class="meta">Totals are our arithmetic. Confirm the final total at checkout. More detail: <PageLink to="price" text="ProDentim price and packages" />.</p>
+  </section>
+
+  <section class="art-sec" id="after">
+    <h2>After you order</h2>
+    <p>The vendor says orders ship the next business day and that a tracking email arrives within 60 hours. Your card statement will show ClickBank, not ProDentim. Keep the order confirmation and note the delivery date, because the {product.guaranteeDays}-day refund window starts then. Our <PageLink to="buy" text="step-by-step buying guide" /> and <PageLink to="support" text="customer service and refund guide" /> cover the rest.</p>
+    <p><AffiliateButton text="Go to the ProDentim sales page" placement="official-website" /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+
+  <section class="art-sec">
+    <Refs ids={['nccih']} />
+  </section>
+</ArticleLayout>

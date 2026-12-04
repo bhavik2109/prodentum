@@ -55,7 +55,9 @@ for (const f of htmlFiles) {
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) fail(url, 'img without alt');
   // banned wording (visible text approximation)
   const text = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
-  const b = banned.exec(text); if (b) fail(url, `banned phrase "${b[0]}"`);
+  // "official website" is allowed ONLY on the official-website guide (owner decision 2026-12-04); everything else stays banned.
+  const textForBan = url === '/prodentim-official-website/' ? text.replace(/official website/gi, '') : text;
+  const b = banned.exec(textForBan); if (b) fail(url, `banned phrase "${b[0]}"`);
   // links
   for (const m of h.matchAll(/<a\b([^>]*)>/g)) {
     const attrs = m[1]; const href = /href="([^"]*)"/.exec(attrs)?.[1]; if (!href) continue;

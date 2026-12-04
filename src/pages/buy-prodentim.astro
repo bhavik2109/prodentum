@@ -1,0 +1,113 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import AffiliateButton from '../components/AffiliateButton.astro';
+import PageLink from '../components/PageLink.astro';
+import Faq from '../components/Faq.astro';
+import { product, pricesCheckedLabel } from '../data/product';
+
+const packs = product.prices.packs;
+const faq = [
+  { q: 'Where can I buy ProDentim?', a: 'From the vendor\'s sales page, with payment through ClickBank. Our buttons open that page. Marketplace listings on Amazon, eBay or Walmart are not sold by the vendor and are not covered by its refund.' },
+  { q: 'Which ProDentim pack should I buy?', a: `The 6-bottle pack is cheapest per bottle at $${packs[packs.length - 1].perBottle}, but it puts the most money at risk before you know whether you like it. The refund window is ${product.guaranteeDays} days from delivery, so many people start with the smallest pack.` },
+  { q: 'Is buying ProDentim a subscription?', a: 'The vendor says each order is a one-time payment with no recurring shipments or charges.' },
+  { q: 'How long does ProDentim take to arrive?', a: `The vendor says orders ship the next business day. ${product.shipping.us} ${product.shipping.intl}.` },
+  { q: 'Can I buy one bottle of ProDentim?', a: 'Not on the offer page our button opens, where the smallest pack is 2 bottles. Another vendor page has shown single bottles at $69, but we cannot say which page you will see.' },
+  { q: 'What will show on my card statement?', a: 'ClickBank, which processes the payment, rather than a company called ProDentim.' },
+];
+const toc = [
+  { id: 'before', label: 'Before you buy' },
+  { id: 'choose', label: 'Step 1: choose a pack' },
+  { id: 'open', label: 'Step 2: open the sales page' },
+  { id: 'checkout', label: 'Step 3: check the checkout' },
+  { id: 'after', label: 'Step 4: after you pay' },
+  { id: 'refund', label: 'If you want a refund' },
+  { id: 'faq-h', label: 'FAQ' },
+];
+---
+<ArticleLayout
+  heroArt="pack6"
+  title="Buy ProDentim: Step-by-Step Ordering Guide and What to Check"
+  description="How to buy ProDentim step by step: choosing a pack, reaching the vendor's ClickBank checkout safely, delivery and tracking, and how the 60-day refund works."
+  path="/buy-prodentim/"
+  datePublished="2026-12-04"
+  dateModified="2026-12-04"
+  schemaHeadline="How to buy ProDentim: step-by-step ordering guide"
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'ProDentim price', path: '/prodentim-price/' }, { name: 'Buy ProDentim', path: '/buy-prodentim/' }]}
+  h1="How to buy ProDentim: a step-by-step ordering guide (2026)"
+  category="Buying"
+  toc={toc}
+  related={['price', 'officialSite', 'support']}
+  art="safety"
+>
+  <section class="art-sec">
+    <p><strong>Quick answer:</strong> ProDentim is sold through the vendor's sales page, and payment goes through ClickBank. Use the button below to open the sales page, pick a pack of 2, 3 or 6 bottles (${packs.map((p) => p.perBottle).join(', $')} a bottle on {pricesCheckedLabel}), and pay on the checkout page, whose address should end in <code>pay.clickbank.net</code>. It is a one-time payment. You get a tracking email within 60 hours, and you have {product.guaranteeDays} days from delivery to ask for a refund.</p>
+    <p><AffiliateButton text="Open the ProDentim sales page" placement="buy-top" /></p>
+    <p class="cta-note">Affiliate link: we may earn a commission at no extra cost to you. We are an independent review site, not the vendor. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec" id="before">
+    <h2>Before you buy</h2>
+    <ul>
+      <li>Read the <PageLink to="safety" text="safety page" />. Ask a doctor or pharmacist first if you are pregnant, breastfeeding, seriously ill, immunocompromised or take medicine.</li>
+      <li>Know what you are buying. No clinical trial of ProDentim itself has been published; see <PageLink to="works" text="does ProDentim work?" /></li>
+      <li>See a dentist first for bleeding gums, tooth pain or bad breath that lasts.</li>
+    </ul>
+  </section>
+
+  <section class="art-sec" id="choose">
+    <h2>Step 1: choose a pack</h2>
+    <div class="tbl"><table>
+      <caption>Packs on the vendor's offer page, read {pricesCheckedLabel} and re-checked 4 December 2026</caption>
+      <thead><tr><th scope="col">Pack</th><th scope="col">Per bottle</th><th scope="col">Total</th><th scope="col">Supply</th><th scope="col">US shipping</th></tr></thead>
+      <tbody>
+        {packs.map((p) => <tr><th scope="row">{p.label}</th><td>${p.perBottle}</td><td>${p.perBottle * p.bottles}</td><td>{p.supplyDays} days</td><td>{p.shipping}</td></tr>)}
+      </tbody>
+    </table></div>
+    <p>The 6-bottle pack costs least per bottle and comes with three ebooks. It also means more money spent, and more bottles to post back, before you can judge the product. The vendor advises using it for at least 3 months, longer than the {product.guaranteeDays}-day refund window. If you are unsure, the smallest pack keeps the risk lowest. Full comparison: <PageLink to="price" text="ProDentim price and packages" />.</p>
+  </section>
+
+  <section class="art-sec" id="open">
+    <h2>Step 2: open the sales page</h2>
+    <p>Our button opens the vendor's sales page in a new tab. On 4 December 2026 it opened on myprodentim101.com. Scroll to the packages, check the prices match the table above, and click the order button under the pack you want.</p>
+    <p><AffiliateButton text="Go to the ProDentim packages" placement="buy-step2" alt /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec" id="checkout">
+    <h2>Step 3: check the checkout before you pay</h2>
+    <ol>
+      <li>Look at the address bar. The vendor's checkout ends in <code>pay.clickbank.net</code>. If it does not, stop.</li>
+      <li>Check the order summary: the pack, the bottle count and the total, including any shipping.</li>
+      <li>Enter your shipping address carefully. The vendor asks you to email support straight away if you make a mistake.</li>
+      <li>Take a screenshot of the final total before you pay.</li>
+    </ol>
+    <p>Never pay for ProDentim by bank transfer, gift card or cryptocurrency. For more on lookalike sites, see <PageLink to="officialSite" text="how to find the real ProDentim sales page" />.</p>
+  </section>
+
+  <section class="art-sec" id="after">
+    <h2>Step 4: after you pay</h2>
+    <div class="tbl"><table>
+      <caption>What the vendor says happens after an order</caption>
+      <tbody>
+        <tr><th scope="row">Confirmation</th><td>An order email. Your card statement shows ClickBank</td></tr>
+        <tr><th scope="row">Dispatch</th><td>Next business day after payment is confirmed</td></tr>
+        <tr><th scope="row">Tracking</th><td>Email with a tracking link within 60 hours</td></tr>
+        <tr><th scope="row">US delivery</th><td>{product.shipping.us}</td></tr>
+        <tr><th scope="row">Other countries</th><td>{product.shipping.intl}</td></tr>
+        <tr><th scope="row">Billing</th><td>One-time payment, no recurring charges</td></tr>
+      </tbody>
+    </table></div>
+    <p>Note the delivery date shown on the tracking page, because the refund window starts then. When the bottles arrive, read the label for the directions, and see <PageLink to="dosage" text="how to take ProDentim" />.</p>
+  </section>
+
+  <section class="art-sec" id="refund">
+    <h2>If you want a refund</h2>
+    <p>Email the vendor's support with "Refund Request" in the subject line within {product.guaranteeDays} days of delivery, then post back every bottle, opened or not, with the packing slip. You pay the return postage, and the vendor says it processes the refund 5 to 10 days after the parcel arrives. The sales page says you can return what you have not used, but the refund page says all bottles, so ask support in writing which rule applies to your order. Step-by-step help and phone numbers: <PageLink to="support" text="ProDentim customer service and refunds" />.</p>
+    <p><AffiliateButton text="Check current ProDentim packages" placement="buy-bottom" /></p>
+    <p class="cta-note">Affiliate link. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+  </section>
+
+  <section class="art-sec">
+    <Faq items={faq} />
+  </section>
+</ArticleLayout>

@@ -19,4 +19,6 @@ export const guides: { key: PageKey; category: string; title: string; text: stri
   { key: 'maker', category: 'Company', title: 'Who makes ProDentim?', text: 'Who sells it, who takes the payment, where returns go, and which company claims we could not check.', kind: 'safety', featured: false },
   { key: 'alternatives', category: 'Evidence', title: 'ProDentim alternatives with evidence', text: 'Dental care with strong evidence, studied probiotic strains, and how ProDentim compares.', kind: 'benefits', featured: false },
   { key: 'vsProvadent', category: 'Comparison', title: 'ProDentim vs ProvaDent', text: 'Strains, other ingredients, dose, price per day, refunds and the company behind each, from both vendor pages.', kind: 'probiotic', featured: false },
+  { key: 'buy', category: 'Buying', title: 'How to buy ProDentim, step by step', text: 'Choosing a pack, checking the ClickBank checkout, delivery and tracking, and the refund steps.', kind: 'faq', featured: false },
+  { key: 'officialSite', category: 'Buying', title: 'How to find the real ProDentim sales page', text: 'Where the vendor sells it, why so many sites look like the vendor, and how to check before you pay.', kind: 'safety', featured: false },
 ];
