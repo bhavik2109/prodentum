@@ -456,3 +456,24 @@ sup+sup{margin-left:.25em}
 }
 @media(max-width:43.99rem){.h2-strip li:last-child{grid-column:1/-1;justify-content:center}}
 .vtest-strip img{aspect-ratio:1200/324}
+/* bottom-left offer card, desktop only; the sticky bar sits bottom-right */
+.offer-toast{position:fixed;bottom:1.25rem;left:1.25rem;z-index:60;display:flex;align-items:center;gap:.75rem;width:calc(100% - 2.5rem);max-width:20.5rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:.75rem 2.25rem .75rem .75rem;box-shadow:0 8px 28px rgba(13,59,42,.16);text-align:left}
+.offer-toast[hidden]{display:none}
+.offer-toast .ot-img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:var(--mint);border:1px solid var(--line);flex:none;margin:0}
+.offer-toast .ot-body{min-width:0;flex:1}
+.offer-toast p{margin:0}
+.offer-toast .ot-kicker{display:flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;color:var(--teal-900)}
+.offer-toast .ot-dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;flex:none}
+.offer-toast .ot-slides{display:grid;margin:.2rem 0 .3rem}
+.offer-toast .ot-slide{grid-area:1/1;font-size:.82rem;line-height:1.35;font-weight:600;color:#1d2b25;opacity:0;visibility:hidden;transform:translateY(4px)}
+.offer-toast .ot-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.offer-toast .ot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .4rem;font-size:.76rem}
+.offer-toast .ot-link{font-weight:700;color:var(--teal-900);text-decoration:underline;text-underline-offset:3px}
+.offer-toast .ot-tag{font-size:.62rem;color:#4d6359;border:1px solid var(--line);border-radius:999px;padding:0 .35rem;white-space:nowrap}
+.offer-toast .ot-close{position:absolute;top:.25rem;right:.25rem;min-width:32px;min-height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:#4d6359;font-size:1.25rem;line-height:1;cursor:pointer}
+.offer-toast .ot-close:hover{background:var(--mint);color:var(--teal-900)}
+.offer-toast .ot-close:focus-visible,.offer-toast .ot-link:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.offer-toast .ot-slide,.offer-toast .ot-slide.on{transition:none;transform:none}}
+@media(max-width:61.99rem){.offer-toast{display:none}}
+/* leave room for the offer card on narrower desktops */
+@media(min-width:62rem){.sticky-cta:has(~ .offer-toast:not([hidden])){max-width:min(52rem,calc(100vw - 24.5rem))}}

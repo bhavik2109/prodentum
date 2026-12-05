@@ -8,6 +8,7 @@ import HeroProduct from '../components/HeroProduct.astro';
 import PriceCards from '../components/PriceCards.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
+import OfferToast from '../components/OfferToast.astro';
 import BuyerReports from '../components/BuyerReports.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 import { guides } from '../data/guides';
@@ -206,4 +207,5 @@ const faq = [
   (function(){var b=document.getElementById('to-top');if(!b)return;window.addEventListener('scroll',function(){b.hidden=window.scrollY<900},{passive:true});b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();
   </script>
   <StickyCta />
+  <OfferToast />
 </Base>

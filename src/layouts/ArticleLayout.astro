@@ -8,6 +8,7 @@ import HeroProduct from '../components/HeroProduct.astro';
 import AuthorPanel from '../components/AuthorPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
+import OfferToast from '../components/OfferToast.astro';
 import AffiliateButton from '../components/AffiliateButton.astro';
 import { pages } from '../data/pages';
 import { site } from '../data/site';
@@ -79,4 +80,5 @@ const relatedGuides = related.map((k) => guides.find((g) => g.key === k)).filter
     </div></section>
   )}
   <StickyCta />
+  <OfferToast />
 </Base>

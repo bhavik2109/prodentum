@@ -1,0 +1,49 @@
+---
+import { affiliateUrlFor, affiliateRel } from '../data/affiliate';
+import { product } from '../data/product';
+const packs = product.prices.packs;
+const low = Math.min(...packs.map((p) => p.perBottle));
+const big = packs[packs.length - 1];
+// Facts only, all from product.ts. No names, activity notices or stock claims.
+const slides = [
+  `${big.bottles}-bottle pack · Free US shipping · One-time payment (per vendor)`,
+  `${product.guaranteeDays}-day money-back guarantee · Via ClickBank checkout`,
+  `${product.tabletsPerBottle} chewable tablets per bottle · ${product.strains.length} named probiotic strains`,
+];
+---
+<aside class="offer-toast" id="offer-toast" aria-label="ProDentim offer card" hidden>
+  <img class="ot-img" src="/vendor/product-hero.webp" width="900" height="768" alt="ProDentim bottle with mint leaves and strawberries" loading="lazy" decoding="async" />
+  <div class="ot-body">
+    <p class="ot-kicker"><span class="ot-dot" aria-hidden="true"></span>ProDentim · From ${low}/bottle</p>
+    <div class="ot-slides">
+      {slides.map((s, i) => <p class:list={['ot-slide', { on: i === 0 }]}>{s}</p>)}
+    </div>
+    <p class="ot-actions">
+      <a class="ot-link" href={affiliateUrlFor(Astro.url.pathname)} rel={affiliateRel} target="_blank" data-affiliate="true" data-placement="offer-toast">Check today's price <span aria-hidden="true">→</span><span class="sr-only"> (affiliate link, opens the vendor's sales page in a new tab)</span></a>
+      <span class="ot-tag">Affiliate link</span>
+    </p>
+  </div>
+  <button type="button" class="ot-close" aria-label="Dismiss offer card">&times;</button>
+</aside>
+<script is:inline>
+(function(){
+  var box=document.getElementById('offer-toast');if(!box)return;
+  try{if(sessionStorage.getItem('ot-off')==='1')return}catch(e){}
+  var slides=box.querySelectorAll('.ot-slide'),i=0,show,spin,ready=false,off=false;
+  var hero=document.querySelector('.h2-hero,.rv-hero');
+  // Shown only once the top section has scrolled away, so it never covers the first screen's buttons or disclosure.
+  function place(){if(!off)box.hidden=!(ready&&(!hero||hero.getBoundingClientRect().bottom<=120))}
+  window.addEventListener('scroll',place,{passive:true});
+  show=setTimeout(function(){
+    ready=true;place();
+    spin=setInterval(function(){
+      if(box.hidden||document.hidden||box.matches(':hover')||box.contains(document.activeElement))return;
+      slides[i].classList.remove('on');i=(i+1)%slides.length;slides[i].classList.add('on');
+    },7000);
+  },3000);
+  box.querySelector('.ot-close').addEventListener('click',function(){
+    off=true;clearTimeout(show);clearInterval(spin);box.hidden=true;
+    try{sessionStorage.setItem('ot-off','1')}catch(e){}
+  });
+})();
+</script>
