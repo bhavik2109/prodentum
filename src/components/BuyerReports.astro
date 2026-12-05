@@ -4,6 +4,9 @@ import PageLink from './PageLink.astro';
 import VendorTestimonials from './VendorTestimonials.astro';
 import { product } from '../data/product';
 const { placement } = Astro.props as { placement: string };
+const [small] = product.prices.packs;
+const low = Math.min(...product.prices.packs.map((p) => p.perBottle));
+const perDay = (low / product.tabletsPerBottle).toFixed(2);
 ---
 <VendorTestimonials />
 <div class="tbl"><table>
@@ -15,6 +18,16 @@ const { placement } = Astro.props as { placement: string };
   </tbody>
 </table></div>
 <p>The most common complaints on Trustpilot were no noticeable results, difficulty getting refunds and unanswered messages. A minority of reviewers reported benefits. <a href="https://www.trustpilot.com/review/prodentim.com" rel="noopener noreferrer nofollow" target="_blank">Read the reviews on Trustpilot<span class="sr-only"> (opens in a new tab)</span></a> or our <PageLink to="complaints" text="ProDentim complaints guide" />.</p>
+<div class="h2-box ok buyers-plus">
+  <h3>What works in a buyer's favour</h3>
+  <ul>
+    <li>One chewable tablet a day, made to dissolve in the mouth, so there is no capsule to swallow.</li>
+    <li>The vendor says each order is a one-time payment with no auto-ship.</li>
+    <li>US shipping is free on the 3- and 6-bottle packs, and the 6-bottle rate works out to about ${perDay} a day.</li>
+    <li>Payment runs through the retailer ClickBank, which has its own order lookup site (clkbank.com), and the vendor offers a {product.guaranteeDays}-day refund.</li>
+    <li>The {small.bottles}-bottle pack puts the least money at risk if you want to try it first. It adds {small.shipping} shipping.</li>
+  </ul>
+</div>
 <p><strong>If you decide to try it,</strong> note your delivery date. To ask for a refund, email the vendor within {product.guaranteeDays} days of delivery and post back every bottle, opened or not, at your own cost. See the <PageLink to="support" text="refund steps and phone numbers" />.</p>
 <p class="buyers-cta"><AffiliateButton text="Check today's price" placement={placement} /></p>
 <p class="cta-note buyers-cta">Affiliate link. We are not the vendor. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
