@@ -69,6 +69,6 @@ function readingTime() {
 export default defineConfig({
   site: 'https://us-prodentimofficial.com',
   trailingSlash: 'always',
-  build: { format: 'directory', inlineStylesheets: 'auto' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [sitemap(), readingTime(), faqPageSchema()],
 });

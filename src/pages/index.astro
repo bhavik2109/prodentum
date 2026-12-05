@@ -9,6 +9,7 @@ import PriceCards from '../components/PriceCards.astro';
 import GuideCard from '../components/GuideCard.astro';
 import StickyCta from '../components/StickyCta.astro';
 import OfferToast from '../components/OfferToast.astro';
+import { heroSrcset, homeHeroSizes } from '../data/images';
 import BuyerReports from '../components/BuyerReports.astro';
 import { product, checkedOnLabel, pricesCheckedLabel } from '../data/product';
 import { guides } from '../data/guides';
@@ -40,6 +41,7 @@ const faq = [
 ];
 ---
 <Base
+  preloadHero={{ srcset: heroSrcset, sizes: homeHeroSizes }}
   title="ProDentim Review 2026: Ingredients, Price, Evidence, Refund"
   description="ProDentim reviewed: the three strains and what research found, prices per pack, how to take it, who should be careful, and how the 60-day refund works."
   path="/"
@@ -70,7 +72,7 @@ const faq = [
       </dl>
       <p class="h2-aff">This site is not the vendor. Affiliate link: we may earn a commission at no extra cost to you. <a href="/affiliate-disclosure/">Disclosure</a></p>
     </div>
-    <HeroProduct />
+    <HeroProduct sizes={homeHeroSizes} />
   </div></section>
 
   <!-- 2. Fact strip -->
@@ -91,7 +93,7 @@ const faq = [
     <div class="h2-glance">
       {glance.map((g, i) => (
         <article class="h2-qcard">
-          <span class="num" aria-hidden="true">{i + 1}</span>
+          <span class="num" data-n={i + 1} aria-hidden="true"></span>
           <h3>{g.q}</h3>
           <p>{g.a}</p>
           <a href={pages[g.to as keyof typeof pages].path}>{g.link} →</a>
@@ -105,7 +107,7 @@ const faq = [
     <div class="sec-head center"><p class="eyebrow">Packages</p><h2 id="price-h">ProDentim price and packages</h2><p>Prices on the vendor's offer page, read {pricesCheckedLabel} and re-checked 4 December 2026. Confirm the total at checkout.</p></div>
     <PriceCards placement="home" />
     <div class="guar-card">
-      <img class="seal" src="/vendor/guarantee-60-days.webp" width="260" height="260" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:124px;height:124px" />
+      <img class="seal" src="/vendor/guarantee-60-days-248.webp" width="248" height="248" alt="60-day money-back guarantee badge from the vendor" loading="lazy" decoding="async" style="width:124px;height:124px" />
       <div>
         <h3>The refund, in plain terms</h3>
         <p>{product.guaranteeDays} days from delivery. Return every bottle with the packing slip, and pay the return postage yourself. The vendor advises 3 months of use, which is longer than the window.</p>

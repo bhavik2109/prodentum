@@ -477,3 +477,5 @@ sup+sup{margin-left:.25em}
 @media(max-width:61.99rem){.offer-toast{display:none}}
 /* leave room for the offer card on narrower desktops */
 @media(min-width:62rem){.sticky-cta:has(~ .offer-toast:not([hidden])){max-width:min(52rem,calc(100vw - 24.5rem))}}
+/* decorative card numbers: drawn by CSS so they are not read as low-contrast text */
+.h2-qcard .num::before{content:attr(data-n)}

@@ -105,6 +105,8 @@ else {
   for (const u of known) if (u !== '/404' && !sm.includes(`https://us-prodentimofficial.com${u}</loc>`)) fail('sitemap', `missing ${u}`);
   if (sm.includes('/404/')) fail('sitemap', 'contains 404');
 }
+if (!existsSync(join(dist, 'llms.txt'))) fail('llms.txt', 'missing');
+else { const b = banned.exec(readFileSync(join(dist, 'llms.txt'), 'utf8')); if (b) fail('llms.txt', `banned phrase "${b[0]}"`); }
 if (!existsSync(join(dist, 'og-default.png'))) fail('og-default.png', 'missing');
 if (affCount === 0) fail('affiliate', 'no affiliate links found');
 

@@ -32,5 +32,11 @@ Drop the vendor's images here (bottle renders, pack shots, seals, ebook covers).
 | vendor-user-photos.webp | vendor sales page, image "vendor-user-photos.png" (resized to 1200px wide) | 2026-12-04 |
 | prodentim-strawberry.webp | vendor text presentation zip, image "imgi_10_prodentim-strawberry.png" | 2026-12-04 |
 | bonuses-trio.webp | vendor text presentation zip, image "imgi_33_bonuses.png" | 2026-12-04 |
+| product-hero-480.webp | resized from product-hero.webp for smaller screens | 2026-12-05 |
+| product-hero-640.webp | resized from product-hero.webp for smaller screens | 2026-12-05 |
+| pack-6-bottles-380.webp | resized from pack-6-bottles.webp for smaller screens | 2026-12-05 |
+| pack-3-bottles-380.webp | resized from pack-3-bottles.webp for smaller screens | 2026-12-05 |
+| pack-2-bottles-320.webp | resized from pack-2-bottles.webp for smaller screens | 2026-12-05 |
+| guarantee-60-days-248.webp | resized from guarantee-60-days.webp for smaller screens | 2026-12-05 |
 
 Not used on purpose: the "doctor" photo, the news and reference logo wall. They would present unverifiable medical endorsements or media authority as ours.

@@ -4,10 +4,10 @@ import { product } from '../data/product';
 const { placement = 'price-card' } = Astro.props as { placement?: string };
 const base = product.prices.packs[0].perBottle;
 const perDay = (n: number) => (n / product.tabletsPerBottle).toFixed(2);
-const packImg: Record<number, { src: string; w: number; h: number }> = {
-  2: { src: 'pack-2-bottles.webp', w: 372, h: 446 },
-  3: { src: 'pack-3-bottles.webp', w: 700, h: 667 },
-  6: { src: 'pack-6-bottles.webp', w: 800, h: 611 },
+const packImg: Record<number, { src: string; w: number; h: number; small: string; sw: number; sizes: string }> = {
+  2: { src: 'pack-2-bottles.webp', w: 372, h: 446, small: 'pack-2-bottles-320.webp', sw: 320, sizes: '(max-width:40rem) 93px, 120px' },
+  3: { src: 'pack-3-bottles.webp', w: 700, h: 667, small: 'pack-3-bottles-380.webp', sw: 380, sizes: '(max-width:40rem) 118px, 151px' },
+  6: { src: 'pack-6-bottles.webp', w: 800, h: 611, small: 'pack-6-bottles-380.webp', sw: 380, sizes: '(max-width:40rem) 147px, 189px' },
 };
 const rows = product.prices.packs.map((p) => {
   const total = p.bottles * p.perBottle;
@@ -21,7 +21,7 @@ const rows = product.prices.packs.map((p) => {
       <p class="pcard-tag">{r.tag}</p>
       <h3 id={`${placement}-h-${i}`}>{r.label}</h3>
       <p class="pcard-supply">{r.bottles} bottles · {r.supplyDays}-day supply</p>
-      {packImg[r.bottles] && <img class="pcard-img" src={`/vendor/${packImg[r.bottles].src}`} width={packImg[r.bottles].w} height={packImg[r.bottles].h} alt={`${r.bottles} bottles of ProDentim, product image from the vendor`} loading="lazy" decoding="async" />}
+      {packImg[r.bottles] && <img class="pcard-img" src={`/vendor/${packImg[r.bottles].small}`} srcset={`/vendor/${packImg[r.bottles].small} ${packImg[r.bottles].sw}w, /vendor/${packImg[r.bottles].src} ${packImg[r.bottles].w}w`} sizes={packImg[r.bottles].sizes} width={packImg[r.bottles].w} height={packImg[r.bottles].h} alt={`${r.bottles} bottles of ProDentim, product image from the vendor`} loading="lazy" decoding="async" />}
       <p class="pcard-price"><span class="amt">${r.perBottle}</span><span class="per"> per bottle</span></p>
       <dl class="pcard-facts">
         <div><dt>Total</dt><dd>${r.total}</dd></div>

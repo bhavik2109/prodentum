@@ -6,6 +6,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import serifFont from '@fontsource/playfair-display/files/playfair-display-latin-800-normal.woff2?url';
+import serifBoldFont from '@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2?url';
 import sansFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -18,8 +19,9 @@ interface Props {
   crumbs?: { name: string; path: string }[];
   schemaHeadline?: string;
   bleed?: boolean;
+  preloadHero?: { srcset: string; sizes: string };
 }
-const { title, description, path, type = 'website', datePublished, dateModified, crumbs, schemaHeadline, bleed = false } = Astro.props;
+const { title, description, path, type = 'website', datePublished, dateModified, crumbs, schemaHeadline, bleed = false, preloadHero } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og-default.png', site.url).href;
 const org = { '@type': 'Organization', '@id': site.url + '/#org', name: site.name, url: site.url };
@@ -41,7 +43,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   {site.googleVerify && <meta name="google-site-verification" content={site.googleVerify} />}
   {!site.launched && <meta name="robots" content="noindex, nofollow" />}
   <link rel="preload" as="font" type="font/woff2" href={serifFont} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={serifBoldFont} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={sansFont} crossorigin />
+  {preloadHero && <link rel="preload" as="image" imagesrcset={preloadHero.srcset} imagesizes={preloadHero.sizes} fetchpriority="high" />}
   <meta name="theme-color" content="#0d3b2a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content={type} />

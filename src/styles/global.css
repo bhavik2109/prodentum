@@ -8,7 +8,7 @@
 :root{
   /* colour */
   --teal-900:#0d3b2a;--teal:#157a40;--mint:#f2faf5;--cream:#f7fbf8;--white:#fff;
-  --ink:#10281c;--muted:#3f5f4e;--gold:#C49A54;--gold-l:#E3C688;--line:#d3eadb;--cta:#1f9d55;--cta-d:#157a40;
+  --ink:#10281c;--muted:#3f5f4e;--gold:#C49A54;--gold-l:#E3C688;--line:#d3eadb;--cta:#14753d;--cta-d:#0f5c30;
   --warn-bg:#FFF6E0;--warn-line:#C49A54;
   /* legacy aliases used by existing pages */
   --bg:var(--cream);--surface:var(--white);--teal-d:var(--teal-900);--sage:var(--mint);

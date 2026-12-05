@@ -1,5 +1,6 @@
 ---
-const { kind = 'product' } = Astro.props as { kind?: string };
+import { heroSrcset, heroSizes, packSrcset } from '../data/images';
+const { kind = 'product', sizes = heroSizes } = Astro.props as { kind?: string; sizes?: string };
 const imgs: Record<string, { src: string; w: number; h: number; alt: string; cls?: string }> = {
   product: { src: 'product-hero.webp', w: 900, h: 768, alt: 'ProDentim bottle with mint leaves and strawberries' },
   strawberry: { src: 'prodentim-strawberry.webp', w: 1047, h: 843, alt: 'Two ProDentim bottles with fresh strawberries and strawberry flower' },
@@ -11,7 +12,9 @@ const imgs: Record<string, { src: string; w: number; h: number; alt: string; cls
   bl04: { src: 'strain-bl04.webp', w: 280, h: 280, alt: 'Vendor illustration of Bifidobacterium lactis BL-04', cls: 'hp-small' },
 };
 const i = imgs[kind] ?? imgs.product;
+const responsive = i === imgs.product;
+const srcset = responsive ? heroSrcset : i === imgs.pack3 ? packSrcset(3) : i === imgs.pack6 ? packSrcset(6) : undefined;
 ---
 <figure class="hero-art hero-product">
-  <img class={i.cls} src={`/vendor/${i.src}`} width={i.w} height={i.h} alt={i.alt} loading="eager" decoding="async" fetchpriority="high" />
+  <img class={i.cls} src={responsive ? '/vendor/product-hero-640.webp' : `/vendor/${i.src}`} srcset={srcset} sizes={srcset ? sizes : undefined} width={i.w} height={i.h} alt={i.alt} loading="eager" decoding="async" fetchpriority="high" />
 </figure>
